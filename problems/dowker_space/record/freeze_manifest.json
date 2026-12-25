@@ -1,0 +1,32 @@
+{
+  "problem_id": "P01",
+  "namespace": "dowker_space",
+  "freeze_type": "AUTO_FROZEN",
+  "frozen_at": "2026-12-26T07:31:00+09:00",
+  "selected_candidate": "B",
+  "rejected_candidates": {
+    "A": "CountablyParacompactSpace を class 定義・同添字 shrinking 形式で記述。論理的には同値だが、型クラス汚染回避と SPEC 直接対応の点で B を優先。",
+    "C": "細分添字を ℕ に制限し、未使用の Paracompact import を含む。論理的には同値だが、一般添字 β : Type u の直接定義である B を優先。"
+  },
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.96,
+  "sha256_status": "PENDING_VM_COMPUTATION (フェーズA実行時にクラウドVMシェルデーモン一時不通のため、次回ラウンドまたはCI/Colabで実ファイルから算出予定)",
+  "files": {
+    "lean/Defs.lean": {
+      "frozen": true,
+      "sha256": "PENDING_VM_COMPUTATION"
+    },
+    "lean/Problem.lean": {
+      "frozen": true,
+      "sha256": "PENDING_VM_COMPUTATION"
+    },
+    "lean/Check.lean": {
+      "frozen": true,
+      "sha256": "PENDING_VM_COMPUTATION"
+    },
+    "lean/CheckNeg.lean": {
+      "frozen": true,
+      "sha256": "PENDING_VM_COMPUTATION"
+    }
+  }
+}
