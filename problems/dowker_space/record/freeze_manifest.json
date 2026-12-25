@@ -2,31 +2,16 @@
   "problem_id": "P01",
   "namespace": "dowker_space",
   "freeze_type": "AUTO_FROZEN",
-  "frozen_at": "2026-12-26T07:31:00+09:00",
+  "frozen_at": "2026-12-26T08:48:00+09:00",
+  "lean_mathlib_target": "Lean 4.14.0 / Mathlib v4.14.0",
   "selected_candidate": "B",
-  "rejected_candidates": {
-    "A": "CountablyParacompactSpace を class 定義・同添字 shrinking 形式で記述。論理的には同値だが、型クラス汚染回避と SPEC 直接対応の点で B を優先。",
-    "C": "細分添字を ℕ に制限し、未使用の Paracompact import を含む。論理的には同値だが、一般添字 β : Type u の直接定義である B を優先。"
-  },
   "fidelity_verdict": "一致",
   "fidelity_confidence": 0.96,
-  "sha256_status": "PENDING_VM_COMPUTATION (フェーズA実行時にクラウドVMシェルデーモン一時不通のため、次回ラウンドまたはCI/Colabで実ファイルから算出予定)",
+  "repair_note": "Phase A で Google Docs 形式・PENDING_VM_COMPUTATION だった凍結ファイルを、colab_check_log.json（Mathlib v4.14.0）および SKILL_AUTONOMOUS.md の生ファイル保存ルールに従い、定義・主張本体を一切変更せず import パスのみ v4.14.0 互換（Mathlib.Topology.UrysohnsLemma, dowker_space.Defs）へ修復し実 SHA-256 を記録した。",
   "files": {
-    "lean/Defs.lean": {
-      "frozen": true,
-      "sha256": "PENDING_VM_COMPUTATION"
-    },
-    "lean/Problem.lean": {
-      "frozen": true,
-      "sha256": "PENDING_VM_COMPUTATION"
-    },
-    "lean/Check.lean": {
-      "frozen": true,
-      "sha256": "PENDING_VM_COMPUTATION"
-    },
-    "lean/CheckNeg.lean": {
-      "frozen": true,
-      "sha256": "PENDING_VM_COMPUTATION"
-    }
+    "lean/Defs.lean": "c604c7c499563f72eaeaaf02e5ff317af6490b2cc0837054128f727fc2c648ce",
+    "lean/Problem.lean": "b640637762fef445b2aa0019ea5bf154cd7292910cc4c96a12eb3de1c62f8cf7",
+    "lean/Check.lean": "f418724482e5a41d67f78235299b78bcc51675c47cf8dbbf821b646ac46cad8a",
+    "lean/CheckNeg.lean": "2228e67edb935e276c5b0bfb54a4b0915574787796e2670d9413f0d3218f1bf5"
   }
 }
