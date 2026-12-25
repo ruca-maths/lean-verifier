@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-25T23:22:19.489971+00:00",
+  "problem": "dowker_space",
+  "ns": "dowker_space",
+  "mode": "build",
+  "versions": {
+    "lean": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "mathlib_tag": "v4.14.0"
+  },
+  "freeze_ok": false,
+  "freeze_errors": [
+    "TAMPERED frozen file: lean/Defs.lean",
+    "TAMPERED frozen file: lean/Problem.lean",
+    "TAMPERED frozen file: lean/Check.lean",
+    "TAMPERED frozen file: lean/CheckNeg.lean"
+  ],
+  "forbidden_hits": [],
+  "build_targets": [
+    "dowker_space.Defs",
+    "dowker_space.Problem",
+    "dowker_space.DefsTest"
+  ],
+  "build_exit_code": 1,
+  "lemmas_verified": [],
+  "final_verified": false,
+  "axioms": {},
+  "axioms_ok": false,
+  "status": "FAIL",
+  "stdout_tail": "✖ [654/1270] Running Mathlib.Topology.Separation.Regular\nerror: no such file or directory (error code: 2)\n  file: ././.lake/packages/mathlib/././Mathlib/Topology/Separation/Regular.lean\n✖ [686/1270] Running dowker_space.Defs\nerror: ././././dowker_space/Defs.lean: bad import 'Mathlib.Topology.Separation.Regular'\n✖ [894/1270] Running dowker_space.Problem\nerror: ././././dowker_space/Problem.lean: bad import 'dowker_space.Defs'\n✖ [1270/1270] Running dowker_space.DefsTest\nerror: ././././dowker_space/DefsTest.lean: bad import 'dowker_space.Defs'\nerror: ././././dowker_space/DefsTest.lean: bad import 'dowker_space.Problem'\nSome required builds logged failures:\n- Mathlib.Topology.Separation.Regular\n- dowker_space.Defs\n- dowker_space.Problem\n- dowker_space.DefsTest\n",
+  "stderr_tail": "error: build failed\n"
+}
