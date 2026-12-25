@@ -1,0 +1,301 @@
+name: Autonomous Lean 4 Kernel Verification
+
+on:
+  push:
+    paths:
+      - 'problems/**'
+  workflow_dispatch:
+    inputs:
+      problem:
+        description: 'Specific problem folder under problems/ (leave empty to verify all)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lean-verify-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-lean:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Install elan (Lean 4)
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+
+      - name: Cache Mathlib & Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            /tmp/lean_ws/.lake
+            ~/.elan
+          key: lean4-mathlib-v4.14.0-${{ hashFiles('problems/**/meta.json') }}
+          restore-keys: |
+            lean4-mathlib-v4.14.0-
+
+      - name: Verify changed problem(s) with Lean 4 + Mathlib
+        env:
+          INPUT_PROBLEM: ${{ github.event.inputs.problem || '' }}
+        run: |
+          python3 - << 'PYEOF'
+          import os, re, json, shutil, hashlib, datetime, subprocess, textwrap
+          from pathlib import Path
+
+          REPO = Path.cwd()
+          PROBLEMS_DIR = REPO / 'problems'
+          RESULTS_DIR = REPO / 'results'
+          RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+
+          # Identify which problem folders to verify
+          targets = []
+          if os.environ.get('INPUT_PROBLEM'):
+              p = PROBLEMS_DIR / os.environ['INPUT_PROBLEM']
+              if p.is_dir():
+                  targets = [p]
+          else:
+              diff = subprocess.run(
+                  ['git', 'diff', '--name-only', 'HEAD~1', 'HEAD'],
+                  capture_output=True, text=True
+              )
+              if diff.returncode == 0 and diff.stdout.strip():
+                  names = set()
+                  for line in diff.stdout.splitlines():
+                      parts = Path(line).parts
+                      if len(parts) >= 2 and parts[0] == 'problems':
+                          names.add(parts[1])
+                  targets = [PROBLEMS_DIR / n for n in sorted(names) if (PROBLEMS_DIR / n).is_dir()]
+              if not targets and PROBLEMS_DIR.is_dir():
+                  targets = [p for p in sorted(PROBLEMS_DIR.iterdir()) if p.is_dir()]
+
+          if not targets:
+              print("No problem folders found under problems/. Exiting cleanly.")
+              raise SystemExit(0)
+
+          ALLOWED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
+          FORBIDDEN = [
+              r'\bsorry\b', r'\badmit\b', r'\baxiom\b', r'\bnative_decide\b',
+              r'\bimplemented_by\b', r'\bextern\b', r'#eval\b', r'\brun_cmd\b',
+              r'\binitialize\b', r'\bunsafe\b'
+          ]
+
+          def sha256_file(p: Path) -> str:
+              h = hashlib.sha256()
+              with p.open('rb') as f:
+                  for chunk in iter(lambda: f.read(65536), b''):
+                      h.update(chunk)
+              return h.hexdigest()
+
+          def scan_forbidden(paths, base_dir):
+              hits = []
+              for p in paths:
+                  if not p.exists():
+                      continue
+                  for i, ln in enumerate(p.read_text(encoding='utf-8', errors='replace').splitlines(), 1):
+                      clean = re.sub(r'--.*$', '', ln)
+                      for pat in FORBIDDEN:
+                          if re.search(pat, clean):
+                              hits.append({'file': str(p.relative_to(base_dir)), 'line': i, 'pattern': pat})
+              return hits
+
+          def run(cmd, cwd):
+              r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True)
+              return r.returncode, r.stdout, r.stderr
+
+          for prob_dir in targets:
+              prob_name = prob_dir.name
+              meta_path = prob_dir / 'meta.json'
+              meta = json.loads(meta_path.read_text(encoding='utf-8')) if meta_path.exists() else {}
+              ns = meta.get('ns', prob_name)
+              mathlib_tag = meta.get('mathlib_tag', 'v4.14.0')
+              print(f"=== Verifying {prob_name} (ns={ns}, mathlib={mathlib_tag}) ===")
+
+              ws = Path('/tmp/lean_ws')
+              ws.mkdir(parents=True, exist_ok=True)
+              (ws / 'lean-toolchain').write_text(f'leanprover/lean4:{mathlib_tag}\n', encoding='utf-8')
+              lakefile = textwrap.dedent(f'''\
+                  import Lake
+                  open Lake DSL
+
+                  package «math_research_ws» where
+                    leanOptions := #[⟨`autoImplicit, false⟩]
+
+                  require mathlib from git
+                    "https://github.com/leanprover-community/mathlib4.git" @ "{mathlib_tag}"
+
+                  @[default_target]
+                  lean_lib «{ns}» where
+              ''')
+              (ws / 'lakefile.lean').write_text(lakefile, encoding='utf-8')
+              if not (ws / '.lake' / 'packages' / 'mathlib').exists():
+                  subprocess.run(['lake', 'update'], cwd=ws, check=True)
+                  subprocess.run(['lake', 'exe', 'cache', 'get'], cwd=ws, check=True)
+
+              # Clean previous problem files
+              ns_dir = ws / ns
+              if ns_dir.exists():
+                  shutil.rmtree(ns_dir)
+              ns_dir.mkdir(parents=True, exist_ok=True)
+
+              # Sync lean/ files from problems/<prob>/lean/
+              lean_src = prob_dir / 'lean'
+              synced_lean = []
+              if lean_src.exists():
+                  for src in lean_src.rglob('*.lean'):
+                      rel = src.relative_to(lean_src)
+                      if rel.parts[0] in ('Check.lean', 'CheckNeg.lean'):
+                          dst = ws / rel.parts[0]
+                      elif rel.parts[0] == ns:
+                          dst = ws / rel
+                      else:
+                          dst = ns_dir / rel
+                      dst.parent.mkdir(parents=True, exist_ok=True)
+                      # Normalize bare local imports (e.g. `import Defs` -> `import <NS>.Defs`) in WS copy only
+                      content = src.read_text(encoding='utf-8')
+                      for mod in ('Defs', 'Problem', 'Final', 'FinalNeg'):
+                          content = re.sub(rf'^import\s+{mod}\b', f'import {ns}.{mod}', content, flags=re.MULTILINE)
+                      dst.write_text(content, encoding='utf-8')
+                      synced_lean.append(dst)
+
+              # Verify freeze_manifest.json if present and hashes are populated
+              freeze_ok, freeze_errors = True, []
+              manifest_path = prob_dir / 'record' / 'freeze_manifest.json'
+              if manifest_path.exists():
+                  m = json.loads(manifest_path.read_text(encoding='utf-8'))
+                  for rel, expected in m.get('files', {}).items():
+                      if not expected or str(expected).startswith('PENDING'):
+                          continue
+                      p = prob_dir / rel
+                      if not p.exists() and rel.startswith(f'lean/{ns}/'):
+                          p = prob_dir / 'lean' / rel[len(f'lean/{ns}/'):]
+                      if not p.exists():
+                          # Only flag lean/ files missing (problem/*.md may live on Drive only)
+                          if rel.startswith('lean/'):
+                              freeze_ok = False
+                              freeze_errors.append(f'Missing frozen file: {rel}')
+                      elif sha256_file(p) != expected:
+                          freeze_ok = False
+                          freeze_errors.append(f'TAMPERED frozen file: {rel}')
+
+              # Determine mode and build targets
+              has_final = (ns_dir / 'Final.lean').exists()
+              has_final_neg = (ns_dir / 'FinalNeg.lean').exists()
+              lemma_files = sorted((ns_dir / 'Lemmas').glob('*.lean')) if (ns_dir / 'Lemmas').exists() else []
+              mode = 'verify' if (has_final or has_final_neg) else ('lemma' if lemma_files else 'build')
+
+              # Build base modules + lemmas + final
+              build_targets = []
+              for base_mod in ('Defs', 'Problem', 'DefsTest'):
+                  if (ns_dir / f'{base_mod}.lean').exists():
+                      build_targets.append(f'{ns}.{base_mod}')
+              if (ns_dir / 'Statements').exists():
+                  for sf in sorted((ns_dir / 'Statements').glob('*.lean')):
+                      build_targets.append(f'{ns}.Statements.{sf.stem}')
+              for lf in lemma_files:
+                  build_targets.append(f'{ns}.Lemmas.{lf.stem}')
+              if has_final:
+                  build_targets.append(f'{ns}.Final')
+              if has_final_neg:
+                  build_targets.append(f'{ns}.FinalNeg')
+
+              c_build, o_build, e_build = run(['lake', 'build'] + build_targets, ws) if build_targets else (1, '', 'No .lean targets found')
+              forbidden_hits = scan_forbidden(
+                  [p for p in synced_lean if p.name not in ('Check.lean', 'CheckNeg.lean', 'DefsTest.lean')],
+                  ws
+              )
+
+              lemmas_verified = []
+              final_verified = False
+              all_axioms = {}
+              axioms_ok = True
+
+              if c_build == 0:
+                  # Axiom check for each lemma
+                  for lf in lemma_files:
+                      lid = lf.stem
+                      chk = f'import {ns}.Statements.{lid}\nimport {ns}.Lemmas.{lid}\nexample : {ns}.{lid}.Stmt := {ns}.{lid}\n#print axioms {ns}.{lid}\n'
+                      tmp_chk = ws / f'_Check_{lid}.lean'
+                      tmp_chk.write_text(chk, encoding='utf-8')
+                      c2, o2, e2 = run(['lake', 'env', 'lean', str(tmp_chk)], ws)
+                      m_ax = re.search(r'depends on axioms:\s*\[([^\]]*)\]', o2)
+                      ax = [a.strip() for a in m_ax.group(1).split(',') if a.strip()] if m_ax else []
+                      all_axioms[lid] = ax
+                      lf_hits = scan_forbidden([lf], ws)
+                      if c2 == 0 and not lf_hits and all(a in ALLOWED_AXIOMS for a in ax):
+                          lemmas_verified.append(lid)
+                      else:
+                          axioms_ok = False
+
+                  # Axiom check for Final / FinalNeg
+                  if has_final or has_final_neg:
+                      if has_final:
+                          chk = f'import {ns}.Problem\nimport {ns}.Final\nexample : {ns}.MainStatement := {ns}.main\n#print axioms {ns}.main\n'
+                          key = 'main'
+                      else:
+                          chk = f'import {ns}.Problem\nimport {ns}.FinalNeg\nexample : ¬ {ns}.MainStatement := {ns}.main_neg\n#print axioms {ns}.main_neg\n'
+                          key = 'main_neg'
+                      tmp_chk = ws / '_Check_Final.lean'
+                      tmp_chk.write_text(chk, encoding='utf-8')
+                      c2, o2, e2 = run(['lake', 'env', 'lean', str(tmp_chk)], ws)
+                      o_build += '\n--- FINAL AXIOM CHECK ---\n' + o2
+                      e_build += '\n' + e2
+                      m_ax = re.search(r'depends on axioms:\s*\[([^\]]*)\]', o2)
+                      ax = [a.strip() for a in m_ax.group(1).split(',') if a.strip()] if m_ax else []
+                      all_axioms[key] = ax
+                      if c2 == 0 and not forbidden_hits and all(a in ALLOWED_AXIOMS for a in ax):
+                          final_verified = True
+                      else:
+                          axioms_ok = False
+              else:
+                  axioms_ok = False
+
+              status = 'PASS' if (freeze_ok and c_build == 0 and not forbidden_hits and axioms_ok) else 'FAIL'
+              report = {
+                  'timestamp_utc': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  'problem': prob_name,
+                  'ns': ns,
+                  'mode': mode,
+                  'versions': {
+                      'lean': run(['lean', '--version'], ws)[1].strip(),
+                      'mathlib_tag': mathlib_tag,
+                  },
+                  'freeze_ok': freeze_ok,
+                  'freeze_errors': freeze_errors,
+                  'forbidden_hits': forbidden_hits,
+                  'build_targets': build_targets,
+                  'build_exit_code': c_build,
+                  'lemmas_verified': lemmas_verified,
+                  'final_verified': final_verified,
+                  'axioms': all_axioms,
+                  'axioms_ok': axioms_ok,
+                  'status': status,
+                  'stdout_tail': o_build[-4000:],
+                  'stderr_tail': e_build[-4000:],
+              }
+
+              out_dir = RESULTS_DIR / prob_name
+              out_dir.mkdir(parents=True, exist_ok=True)
+              out_file = out_dir / 'check_report.json'
+              out_file.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+              print(f"Wrote {out_file} -> STATUS={status}")
+          PYEOF
+
+      - name: Commit verification results back to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          if git diff --cached --quiet; then
+            echo "No changes in results/ to commit."
+          else
+            git commit -m "Update Lean 4 verification results [skip ci]"
+            git push
+          fi
