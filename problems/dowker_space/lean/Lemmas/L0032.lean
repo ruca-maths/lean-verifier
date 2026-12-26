@@ -5,7 +5,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0032.proof : L0032.Stmt.{u} := by
+theorem L0032 : L0032.Stmt.{u} := by
   intro X _ _ F hF_closed hF_anti hF_inter hDowker N
   constructor
   · by_contra h_empty
