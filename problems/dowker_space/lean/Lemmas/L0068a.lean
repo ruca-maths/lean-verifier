@@ -71,10 +71,10 @@ theorem L0068a : L0068a.Stmt.{u} := by
     · exact hA_open.inter (isOpen_biInter_finset fun k _ => hV_open k)
   · intro m n hmn
     dsimp [W]
-    split_ifs with hm hn hn
+    split_ifs with hn hm hm
     · exact Set.Subset.rfl
-    · exact Set.subset_univ _
     · omega
+    · exact Set.subset_univ _
     · rintro x ⟨hxA, hxV⟩
       refine ⟨hxA, Set.mem_iInter₂.mpr fun k hk => ?_⟩
       have hk' : k ∈ Finset.range (n - N + 1) :=
