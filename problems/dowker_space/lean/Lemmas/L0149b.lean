@@ -3,7 +3,7 @@ import dowker_space.Statements.L0149b
 namespace dowker_space
 universe u
 
-theorem L0149b.proof : L0149b.Stmt.{u} := by
+theorem L0149b : L0149b.Stmt.{u} := by
   intro X _ _ hloc K hK_closed hK_cnt
   let N : X → Set X := fun x => Classical.choose (hloc x)
   have hN : ∀ x : X, IsOpen (N x) ∧ x ∈ N x ∧ (N x).Countable :=
