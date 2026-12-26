@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-26T08:07:49.348724+00:00",
+  "timestamp_utc": "2026-12-26T08:48:09.408329+00:00",
   "problem": "dowker_space",
   "ns": "dowker_space",
   "mode": "lemma",
@@ -23,12 +23,38 @@
     "dowker_space.Lemmas.L0006",
     "dowker_space.Lemmas.L0012"
   ],
-  "build_exit_code": 1,
-  "lemmas_verified": [],
+  "build_exit_code": 0,
+  "lemmas_verified": [
+    "L0001",
+    "L0002",
+    "L0006",
+    "L0012"
+  ],
   "final_verified": false,
-  "axioms": {},
-  "axioms_ok": false,
-  "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 60 ms\nCompleted successfully!\nℹ [1458/1466] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✖ [1466/1466] Building dowker_space.Lemmas.L0012\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././dowker_space/Lemmas/L0012.lean -R ./././. -o ././.lake/build/lib/dowker_space/Lemmas/L0012.olean -i ././.lake/build/lib/dowker_space/Lemmas/L0012.ilean -c ././.lake/build/ir/dowker_space/Lemmas/L0012.c --json\nerror: ././././dowker_space/Lemmas/L0012.lean:68:18: type mismatch\n  hU_open 0\nhas type\n  IsOpen (U 0) : Prop\nbut is expected to have type\n  IsOpen ((fun b => V b.down) b) : Prop\nerror: ././././dowker_space/Lemmas/L0012.lean:69:20: type mismatch\n  IsOpen.sdiff (hU_open (k + 1)) (hF_closed k)\nhas type\n  IsOpen (U (k + 1) \\ F k) : Prop\nbut is expected to have type\n  IsOpen ((fun b => V b.down) b) : Prop\nerror: ././././dowker_space/Lemmas/L0012.lean:111:18: type mismatch\n  Set.Subset.rfl\nhas type\n  ?m.7888 ⊆ ?m.7888 : Prop\nbut is expected to have type\n  (fun b => V b.down) b ⊆ U 0 : Prop\nerror: ././././dowker_space/Lemmas/L0012.lean:112:20: type mismatch\n  Set.diff_subset\nhas type\n  ?m.8122 \\ ?m.8123 ⊆ ?m.8122 : Prop\nbut is expected to have type\n  (fun b => V b.down) b ⊆ U (k + 1) : Prop\nerror: Lean exited with code 1\nSome required builds logged failures:\n- dowker_space.Lemmas.L0012\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  6.19M      0                              0\n100  1.03M 100  1.03M   0      0  6.19M      0                              0\n100  1.03M 100  1.03M   0      0  6.19M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 54 file(s) [attempted 54/5685 = 0%]\nDownloaded: 156 file(s) [attempted 156/5685 = 2%]\nDownloaded: 266 file(s) [attempted 266/5685 = 4%]\nDownloaded: 384 file(s) [attempted 384/5685 = 6%]\nDownloaded: 513 file(s) [attempted 513/5685 = 9%]\nDownloaded: 632 file(s) [attempted 632/5685 = 11%]\nDownloaded: 759 file(s) [attempted 759/5685 = 13%]\nDownloaded: 881 file(s) [attempted 881/5685 = 15%]\nDownloaded: 1007 file(s) [attempted 1007/5685 = 17%]\nDownloaded: 1131 file(s) [attempted 1131/5685 = 19%]\nDownloaded: 1256 file(s) [attempted 1256/5685 = 22%]\nDownloaded: 1377 file(s) [attempted 1377/5685 = 24%]\nDownloaded: 1506 file(s) [attempted 1506/5685 = 26%]\nDownloaded: 1628 file(s) [attempted 1628/5685 = 28%]\nDownloaded: 1763 file(s) [attempted 1763/5685 = 31%]\nDownloaded: 1883 file(s) [attempted 1883/5685 = 33%]\nDownloaded: 2016 file(s) [attempted 2016/5685 = 35%]\nDownloaded: 2133 file(s) [attempted 2133/5685 = 37%]\nDownloaded: 2264 file(s) [attempted 2264/5685 = 39%]\nDownloaded: 2384 file(s) [attempted 2384/5685 = 41%]\nDownloaded: 2510 file(s) [attempted 2510/5685 = 44%]\nDownloaded: 2631 file(s) [attempted 2631/5685 = 46%]\nDownloaded: 2761 file(s) [attempted 2761/5685 = 48%]\nDownloaded: 2883 file(s) [attempted 2883/5685 = 50%]\nDownloaded: 3009 file(s) [attempted 3009/5685 = 52%]\nDownloaded: 3133 file(s) [attempted 3133/5685 = 55%]\nDownloaded: 3259 file(s) [attempted 3259/5685 = 57%]\nDownloaded: 3381 file(s) [attempted 3381/5685 = 59%]\nDownloaded: 3505 file(s) [attempted 3505/5685 = 61%]\nDownloaded: 3632 file(s) [attempted 3632/5685 = 63%]\nDownloaded: 3754 file(s) [attempted 3754/5685 = 66%]\nDownloaded: 3880 file(s) [attempted 3880/5685 = 68%]\nDownloaded: 4002 file(s) [attempted 4002/5685 = 70%]\nDownloaded: 4128 file(s) [attempted 4128/5685 = 72%]\nDownloaded: 4252 file(s) [attempted 4252/5685 = 74%]\nDownloaded: 4374 file(s) [attempted 4374/5685 = 76%]\nDownloaded: 4505 file(s) [attempted 4505/5685 = 79%]\nDownloaded: 4626 file(s) [attempted 4626/5685 = 81%]\nDownloaded: 4753 file(s) [attempted 4753/5685 = 83%]\nDownloaded: 4878 file(s) [attempted 4878/5685 = 85%]\nDownloaded: 4999 file(s) [attempted 4999/5685 = 87%]\nDownloaded: 5124 file(s) [attempted 5124/5685 = 90%]\nDownloaded: 5257 file(s) [attempted 5257/5685 = 92%]\nDownloaded: 5374 file(s) [attempted 5374/5685 = 94%]\nDownloaded: 5500 file(s) [attempted 5500/5685 = 96%]\nDownloaded: 5620 file(s) [attempted 5620/5685 = 98%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+  "axioms": {
+    "L0001": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0002": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_ok": true,
+  "status": "PASS",
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 74 ms\nCompleted successfully!\nℹ [1458/1466] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1466/1466] Built dowker_space.Lemmas.L0012\nBuild completed successfully.\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  5.55M      0                              0\n100  1.03M 100  1.03M   0      0  5.55M      0                              0\n100  1.03M 100  1.03M   0      0  5.55M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 76 file(s) [attempted 76/5685 = 1%]\nDownloaded: 205 file(s) [attempted 205/5685 = 3%]\nDownloaded: 361 file(s) [attempted 361/5685 = 6%]\nDownloaded: 506 file(s) [attempted 506/5685 = 8%]\nDownloaded: 658 file(s) [attempted 658/5685 = 11%]\nDownloaded: 814 file(s) [attempted 814/5685 = 14%]\nDownloaded: 965 file(s) [attempted 965/5685 = 16%]\nDownloaded: 1112 file(s) [attempted 1112/5685 = 19%]\nDownloaded: 1261 file(s) [attempted 1261/5685 = 22%]\nDownloaded: 1416 file(s) [attempted 1416/5685 = 24%]\nDownloaded: 1570 file(s) [attempted 1570/5685 = 27%]\nDownloaded: 1724 file(s) [attempted 1724/5685 = 30%]\nDownloaded: 1879 file(s) [attempted 1879/5685 = 33%]\nDownloaded: 2031 file(s) [attempted 2031/5685 = 35%]\nDownloaded: 2180 file(s) [attempted 2180/5685 = 38%]\nDownloaded: 2338 file(s) [attempted 2338/5685 = 41%]\nDownloaded: 2489 file(s) [attempted 2489/5685 = 43%]\nDownloaded: 2638 file(s) [attempted 2638/5685 = 46%]\nDownloaded: 2789 file(s) [attempted 2789/5685 = 49%]\nDownloaded: 2947 file(s) [attempted 2947/5685 = 51%]\nDownloaded: 3099 file(s) [attempted 3099/5685 = 54%]\nDownloaded: 3252 file(s) [attempted 3252/5685 = 57%]\nDownloaded: 3406 file(s) [attempted 3406/5685 = 59%]\nDownloaded: 3561 file(s) [attempted 3561/5685 = 62%]\nDownloaded: 3715 file(s) [attempted 3715/5685 = 65%]\nDownloaded: 3868 file(s) [attempted 3868/5685 = 68%]\nDownloaded: 4020 file(s) [attempted 4020/5685 = 70%]\nDownloaded: 4176 file(s) [attempted 4176/5685 = 73%]\nDownloaded: 4325 file(s) [attempted 4325/5685 = 76%]\nDownloaded: 4480 file(s) [attempted 4480/5685 = 78%]\nDownloaded: 4632 file(s) [attempted 4632/5685 = 81%]\nDownloaded: 4787 file(s) [attempted 4787/5685 = 84%]\nDownloaded: 4943 file(s) [attempted 4943/5685 = 86%]\nDownloaded: 5094 file(s) [attempted 5094/5685 = 89%]\nDownloaded: 5253 file(s) [attempted 5253/5685 = 92%]\nDownloaded: 5404 file(s) [attempted 5404/5685 = 95%]\nDownloaded: 5553 file(s) [attempted 5553/5685 = 97%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
 }
