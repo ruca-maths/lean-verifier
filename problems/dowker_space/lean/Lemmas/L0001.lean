@@ -5,18 +5,20 @@ namespace dowker_space
 
 universe u
 
-theorem L0001 : L0001_stmt.{u} := by
+abbrev L0001.Stmt : Prop := L0001_stmt.{u}
+
+theorem L0001 : L0001.Stmt.{u} := by
   intro X _ _
   have h12 :
       CountablyParacompactSpace X →
-        ∀ F : ℕ → Set X,
-          (∀ n, IsClosed (F n)) →
-          Antitone F →
-          (⋂ n, F n) = ∅ →
-          ∃ U : ℕ → Set X,
-            (∀ n, IsOpen (U n)) ∧
-            (∀ n, F n ⊆ U n) ∧
-            (⋂ n, U n) = ∅ := by
+      ∀ F : ℕ → Set X,
+        (∀ n, IsClosed (F n)) →
+        Antitone F →
+        (⋂ n, F n) = ∅ →
+        ∃ U : ℕ → Set X,
+          (∀ n, IsOpen (U n)) ∧
+          (∀ n, F n ⊆ U n) ∧
+          (⋂ n, U n) = ∅ := by
     intro hcp F hF_closed hF_anti hF_empty
     let O : ℕ → Set X := fun n => (F n)ᶜ
     have hO_open : ∀ n, IsOpen (O n) := fun n => (hF_closed n).isOpen_compl
@@ -48,22 +50,22 @@ theorem L0001 : L0001_stmt.{u} := by
       exact (hk b hyW) hyFk
   have h23 :
       (∀ F : ℕ → Set X,
-          (∀ n, IsClosed (F n)) →
-          Antitone F →
-          (⋂ n, F n) = ∅ →
-          ∃ U : ℕ → Set X,
-            (∀ n, IsOpen (U n)) ∧
-            (∀ n, F n ⊆ U n) ∧
-            (⋂ n, U n) = ∅) →
-        ∀ F : ℕ → Set X,
-          (∀ n, IsClosed (F n)) →
-          Antitone F →
-          (⋂ n, F n) = ∅ →
-          ∃ V : ℕ → Set X,
-            (∀ n, IsOpen (V n)) ∧
-            Antitone V ∧
-            (∀ n, F n ⊆ V n) ∧
-            (⋂ n, closure (V n)) = ∅ := by
+        (∀ n, IsClosed (F n)) →
+        Antitone F →
+        (⋂ n, F n) = ∅ →
+        ∃ U : ℕ → Set X,
+          (∀ n, IsOpen (U n)) ∧
+          (∀ n, F n ⊆ U n) ∧
+          (⋂ n, U n) = ∅) →
+      ∀ F : ℕ → Set X,
+        (∀ n, IsClosed (F n)) →
+        Antitone F →
+        (⋂ n, F n) = ∅ →
+        ∃ V : ℕ → Set X,
+          (∀ n, IsOpen (V n)) ∧
+          Antitone V ∧
+          (∀ n, F n ⊆ V n) ∧
+          (⋂ n, closure (V n)) = ∅ := by
     intro h2 F hF_closed hF_anti hF_empty
     rcases h2 F hF_closed hF_anti hF_empty with ⟨U, hU_open, hFU, hU_empty⟩
     have hsep : ∀ n, ∃ W Z : Set X,
@@ -104,15 +106,15 @@ theorem L0001 : L0001_stmt.{u} := by
       exact hxU
   have h31 :
       (∀ F : ℕ → Set X,
-          (∀ n, IsClosed (F n)) →
-          Antitone F →
-          (⋂ n, F n) = ∅ →
-          ∃ V : ℕ → Set X,
-            (∀ n, IsOpen (V n)) ∧
-            Antitone V ∧
-            (∀ n, F n ⊆ V n) ∧
-            (⋂ n, closure (V n)) = ∅) →
-        CountablyParacompactSpace X := by
+        (∀ n, IsClosed (F n)) →
+        Antitone F →
+        (⋂ n, F n) = ∅ →
+        ∃ V : ℕ → Set X,
+          (∀ n, IsOpen (V n)) ∧
+          Antitone V ∧
+          (∀ n, F n ⊆ V n) ∧
+          (⋂ n, closure (V n)) = ∅) →
+      CountablyParacompactSpace X := by
     intro h3 O hO_open hO_cover
     classical
     let F : ℕ → Set X := fun n => ⋂ k ≤ n, (O k)ᶜ
