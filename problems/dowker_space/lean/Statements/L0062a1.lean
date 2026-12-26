@@ -1,6 +1,5 @@
 import dowker_space.Defs
 import Mathlib.Topology.Separation.Basic
-import Mathlib.Topology.Separation.Regular
 import Mathlib.Topology.Maps.Basic
 
 namespace dowker_space
