@@ -5,6 +5,20 @@ universe u
 
 theorem L0164c : L0164c.Stmt.{u} := by
   intro X _ A B hA_clopen hB_clopen hdisj hunion hA_cp hB_cp V hV_open hV_cover
+  have open_val_image : ∀ {S : Set X}, IsOpen S → ∀ {U : Set S}, IsOpen U → IsOpen (Subtype.val '' U) := by
+    intro S hS U hU
+    rcases isOpen_induced_iff.mp hU with ⟨G, hG, rfl⟩
+    have heq : Subtype.val '' (Subtype.val ⁻¹' G : Set S) = G ∩ S := by
+      ext x
+      simp [and_comm]
+    rw [heq]
+    exact hG.inter hS
+  have mem_nhds_val_image : ∀ {S : Set X}, IsOpen S → ∀ {x : S} {t : Set S},
+      t ∈ nhds x → Subtype.val '' t ∈ nhds (x : X) := by
+    intro S hS x t ht
+    rcases mem_nhds_iff.mp ht with ⟨u, hut, hu_open, hxu⟩
+    exact mem_nhds_iff.mpr ⟨Subtype.val '' u, Set.image_subset Subtype.val hut,
+      open_val_image hS hu_open, ⟨x, hxu, rfl⟩⟩
   let VA : ℕ → Set A := fun n => Subtype.val ⁻¹' (V n)
   let VB : ℕ → Set B := fun n => Subtype.val ⁻¹' (V n)
   have hVA_open : ∀ n, IsOpen (VA n) := fun n => (hV_open n).preimage continuous_subtype_val
@@ -31,8 +45,8 @@ theorem L0164c : L0164c.Stmt.{u} := by
   refine ⟨βA ⊕ βB, W, ?_, ?_, ?_, ?_⟩
   · intro i
     cases i with
-    | inl a => exact hA_clopen.isOpen.isOpenMap_subtypeVal (WA a) (hWA_open a)
-    | inr b => exact hB_clopen.isOpen.isOpenMap_subtypeVal (WB b) (hWB_open b)
+    | inl a => exact open_val_image hA_clopen.isOpen (hWA_open a)
+    | inr b => exact open_val_image hB_clopen.isOpen (hWB_open b)
   · ext x
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     have hx : x ∈ A ∪ B := by
@@ -55,8 +69,7 @@ theorem L0164c : L0164c.Stmt.{u} := by
       trivial
     rcases hx with hxA | hxB
     · rcases hWA_lf ⟨x, hxA⟩ with ⟨t, ht_nhds, ht_fin⟩
-      refine ⟨Subtype.val '' t,
-        hA_clopen.isOpen.isOpenMap_subtypeVal.image_mem_nhds ht_nhds, ?_⟩
+      refine ⟨Subtype.val '' t, mem_nhds_val_image hA_clopen.isOpen ht_nhds, ?_⟩
       refine (ht_fin.image Sum.inl).subset ?_
       intro i hi
       cases i with
@@ -73,8 +86,7 @@ theorem L0164c : L0164c.Stmt.{u} := by
           exact y2.2
         exact False.elim (Set.disjoint_left.mp hdisj hyA y1.2)
     · rcases hWB_lf ⟨x, hxB⟩ with ⟨t, ht_nhds, ht_fin⟩
-      refine ⟨Subtype.val '' t,
-        hB_clopen.isOpen.isOpenMap_subtypeVal.image_mem_nhds ht_nhds, ?_⟩
+      refine ⟨Subtype.val '' t, mem_nhds_val_image hB_clopen.isOpen ht_nhds, ?_⟩
       refine (ht_fin.image Sum.inr).subset ?_
       intro i hi
       cases i with
