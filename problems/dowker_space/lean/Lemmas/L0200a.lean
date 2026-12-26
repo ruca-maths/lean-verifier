@@ -8,12 +8,12 @@ theorem L0200a : L0200a.Stmt.{u} := by
   have hW_anti : ∀ {a b}, a ≤ b → W b ⊆ W a := by
     intro a b hab
     induction hab with
-    | refl => exact Subset.rfl
+    | refl => exact Set.Subset.rfl
     | step _ ih => exact (hW_dec _).trans ih
   have hO_anti : ∀ k {a b}, a ≤ b → O b k ⊆ O a k := by
     intro k a b hab
     induction hab with
-    | refl => exact Subset.rfl
+    | refl => exact Set.Subset.rfl
     | step _ ih => exact (hO_dec k _).trans ih
   let G : ℕ → Set X := fun n => W n ∪ ⋂ k ∈ Finset.range (n + 1), (O n k ∪ W k)
   refine ⟨G, ?_, ?_, ?_⟩
