@@ -196,7 +196,10 @@ theorem L0001 : L0001_stmt.{u} := by
     · intro x
       rcases hH_lf x with ⟨t, ht_nhds, hfin⟩
       refine ⟨t, ht_nhds, ?_⟩
-      exact hfin.preimage ULift.down_injective.injOn
+      have hpre : {b : ULift.{u} ℕ | (H b.down ∩ t).Nonempty} =
+          ULift.down ⁻¹' {i : ℕ | (H i ∩ t).Nonempty} := rfl
+      rw [hpre]
+      exact hfin.preimage (Function.Injective.injOn ULift.down_injective)
     · intro b
       exact ⟨b.down, hH_sub b.down⟩
   exact ⟨⟨h12, fun h2 => h31 (h23 h2)⟩, ⟨h23, fun h3 => h12 (h31 h3)⟩⟩
