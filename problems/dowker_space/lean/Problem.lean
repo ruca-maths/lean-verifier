@@ -1,4 +1,4 @@
-import dowker_space.Defs
+import Defs
 import Mathlib.SetTheory.Cardinal.Basic
 import Mathlib.SetTheory.Cardinal.Aleph
 
