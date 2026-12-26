@@ -8,7 +8,7 @@ theorem L0201a : L0201a.Stmt.{u} := by
   have hH_anti : ∀ k {a b}, a ≤ b → H b k ⊆ H a k := by
     intro k a b hab
     induction hab with
-    | refl => exact Subset.rfl
+    | refl => exact Set.Subset.rfl
     | step _ ih => exact (hH_dec k _).trans ih
   let O : ℕ → Set X := fun n => (closure (G n))ᶜ ∩ ⋂ k ∈ Finset.range (n + 1), (H n k ∪ G k)
   refine ⟨O, ?_, ?_, ?_⟩
