@@ -6,7 +6,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0068a.proof : L0068a.Stmt.{u} := by
+theorem L0068a : L0068a.Stmt.{u} := by
   intro X _ _ F N hF_closed hF_anti hF_empty hFN_cp
   let G : ℕ → Set (F N) := fun k => ((↑) : F N → X) ⁻¹' F (N + k)
   have hG_closed : ∀ k, IsClosed (G k) := fun k => (hF_closed (N + k)).preimage continuous_subtype_val
@@ -24,7 +24,7 @@ theorem L0068a.proof : L0068a.Stmt.{u} := by
         simpa [G, hEq] using hxk
     rw [hF_empty] at hmem
     exact hmem
-  obtain ⟨U, hU_open, hGU, hU_empty⟩ := (L0053a.proof (F N)).mp hFN_cp G hG_closed hG_anti hG_empty
+  obtain ⟨U, hU_open, hGU, hU_empty⟩ := (L0053a (F N)).mp hFN_cp G hG_closed hG_anti hG_empty
   have hsep : ∀ k : ℕ, ∃ V : Set X, IsOpen V ∧ F (N + k) ⊆ V ∧
       ∀ x : X, (hxN : x ∈ F N) → x ∈ closure V → (⟨x, hxN⟩ : F N) ∈ U k := by
     intro k
