@@ -63,8 +63,8 @@ theorem L0012 : L0012.Stmt.{u} := by
         | 0 => U 0
         | k + 1 => U (k + 1) \ F k
       refine ⟨ULift.{u} ℕ, fun b => V b.down, ?_, ?_, ?_, ?_⟩
-      · intro b
-        cases b.down with
+      · rintro ⟨n⟩
+        cases n with
         | zero => exact hU_open 0
         | succ k => exact (hU_open (k + 1)).sdiff (hF_closed k)
       · apply Set.eq_univ_of_forall
@@ -105,9 +105,9 @@ theorem L0012 : L0012.Stmt.{u} := by
           exact hmem.2 hyj
         rw [Finset.mem_coe, Finset.mem_image]
         exact ⟨b.down, Finset.mem_range.mpr (Nat.lt_succ_of_le hle), rfl⟩
-      · intro b
-        refine ⟨b.down, ?_⟩
-        cases b.down with
+      · rintro ⟨n⟩
+        refine ⟨n, ?_⟩
+        cases n with
         | zero => exact Set.Subset.rfl
         | succ k => exact Set.diff_subset
   constructor
