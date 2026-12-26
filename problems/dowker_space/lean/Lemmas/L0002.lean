@@ -4,7 +4,9 @@ namespace dowker_space
 
 universe u
 
-theorem L0002 : L0002_stmt.{u} := by
+abbrev L0002.Stmt : Prop := L0002_stmt.{u}
+
+theorem L0002 : L0002.Stmt.{u} := by
   intro X _ Y hY
   have hCP : CountablyParacompactSpace X → CountablyParacompactSpace (Subtype Y) := by
     intro hX V hV_open hV_cover
