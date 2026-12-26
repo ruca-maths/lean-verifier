@@ -1,5 +1,5 @@
 import Mathlib.Topology.Basic
-import Mathlib.Topology.Separation.Regular
+import Mathlib.Topology.UrysohnsLemma
 import Mathlib.Topology.LocallyFinite
 
 namespace dowker_space
