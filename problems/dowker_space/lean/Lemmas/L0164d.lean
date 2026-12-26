@@ -7,15 +7,39 @@ theorem L0164d : L0164d.Stmt.{u} := by
   intro X _ W hX_dowker hW_clopen hW_cp
   haveI : T1Space X := hX_dowker.1.toT1Space
   haveI : NormalSpace X := hX_dowker.1.toNormalSpace
+  have open_val_image : ∀ {S : Set X}, IsOpen S → ∀ {U : Set S}, IsOpen U → IsOpen (Subtype.val '' U) := by
+    intro S hS U hU
+    rcases isOpen_induced_iff.mp hU with ⟨G, hG, rfl⟩
+    have heq : Subtype.val '' (Subtype.val ⁻¹' G : Set S) = G ∩ S := by
+      ext x
+      simp [and_comm]
+    rw [heq]
+    exact hG.inter hS
+  have mem_nhds_val_image : ∀ {S : Set X}, IsOpen S → ∀ {x : S} {t : Set S},
+      t ∈ nhds x → Subtype.val '' t ∈ nhds (x : X) := by
+    intro S hS x t ht
+    rcases mem_nhds_iff.mp ht with ⟨u, hut, hu_open, hxu⟩
+    exact mem_nhds_iff.mpr ⟨Subtype.val '' u, Set.image_subset Subtype.val hut,
+      open_val_image hS hu_open, ⟨x, hxu, rfl⟩⟩
+  have closed_val_image : ∀ {S : Set X}, IsClosed S → ∀ {F : Set S}, IsClosed F → IsClosed (Subtype.val '' F) := by
+    intro S hS F hF
+    rcases isClosed_induced_iff.mp hF with ⟨G, hG, rfl⟩
+    have heq : Subtype.val '' (Subtype.val ⁻¹' G : Set S) = G ∩ S := by
+      ext x
+      simp [and_comm]
+    rw [heq]
+    exact hG.inter hS
   have hWc_closed : IsClosed (Wᶜ : Set X) := hW_clopen.isOpen.isClosed_compl
   haveI : NormalSpace (Wᶜ : Set X) := by
     refine ⟨fun s t hs ht hst => ?_⟩
-    have hs' : IsClosed (Subtype.val '' s) := hWc_closed.isClosedMap_subtypeVal s hs
-    have ht' : IsClosed (Subtype.val '' t) := hWc_closed.isClosedMap_subtypeVal t ht
+    have hs' : IsClosed (Subtype.val '' s) := closed_val_image hWc_closed hs
+    have ht' : IsClosed (Subtype.val '' t) := closed_val_image hWc_closed ht
     have hst' : Disjoint (Subtype.val '' s) (Subtype.val '' t) := by
       rw [Set.disjoint_left]
       rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, hyx⟩
-      exact Set.disjoint_left.mp hst hx (by rw [Subtype.ext hyx]; exact hy)
+      have heq : y = x := Subtype.ext hyx
+      rw [← heq] at hx
+      exact Set.disjoint_left.mp hst hx hy
     rcases normal_separation hs' ht' hst' with ⟨u, v, hu, hv, hsu, htv, huv⟩
     refine ⟨Subtype.val ⁻¹' u, Subtype.val ⁻¹' v,
       hu.preimage continuous_subtype_val, hv.preimage continuous_subtype_val,
@@ -59,8 +83,8 @@ theorem L0164d : L0164d.Stmt.{u} := by
   refine ⟨βW ⊕ βWc, U, ?_, ?_, ?_, ?_⟩
   · intro i
     cases i with
-    | inl a => exact hW_clopen.isOpen.isOpenMap_subtypeVal (U1 a) (hU1_open a)
-    | inr b => exact hW_clopen.compl.isOpen.isOpenMap_subtypeVal (U2 b) (hU2_open b)
+    | inl a => exact open_val_image hW_clopen.isOpen (hU1_open a)
+    | inr b => exact open_val_image hW_clopen.compl.isOpen (hU2_open b)
   · ext x
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     have hx : x ∈ W ∪ Wᶜ := by
@@ -83,8 +107,7 @@ theorem L0164d : L0164d.Stmt.{u} := by
       trivial
     rcases hx with hxW | hxWc
     · rcases hU1_lf ⟨x, hxW⟩ with ⟨t, ht_nhds, ht_fin⟩
-      refine ⟨Subtype.val '' t,
-        hW_clopen.isOpen.isOpenMap_subtypeVal.image_mem_nhds ht_nhds, ?_⟩
+      refine ⟨Subtype.val '' t, mem_nhds_val_image hW_clopen.isOpen ht_nhds, ?_⟩
       refine (ht_fin.image Sum.inl).subset ?_
       intro i hi
       cases i with
@@ -101,8 +124,7 @@ theorem L0164d : L0164d.Stmt.{u} := by
           exact y2.2
         exact False.elim (Set.disjoint_left.mp hdisj hyW y1.2)
     · rcases hU2_lf ⟨x, hxWc⟩ with ⟨t, ht_nhds, ht_fin⟩
-      refine ⟨Subtype.val '' t,
-        hW_clopen.compl.isOpen.isOpenMap_subtypeVal.image_mem_nhds ht_nhds, ?_⟩
+      refine ⟨Subtype.val '' t, mem_nhds_val_image hW_clopen.compl.isOpen ht_nhds, ?_⟩
       refine (ht_fin.image Sum.inr).subset ?_
       intro i hi
       cases i with
