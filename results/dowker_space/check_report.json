@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-26T18:38:28.737290+00:00",
+  "timestamp_utc": "2026-12-26T19:49:56.898443+00:00",
   "problem": "dowker_space",
   "ns": "dowker_space",
   "mode": "lemma",
@@ -34,9 +34,33 @@
     "dowker_space.Statements.L0077a",
     "dowker_space.Statements.L0080a",
     "dowker_space.Statements.L0081a",
+    "dowker_space.Statements.L0145a",
+    "dowker_space.Statements.L0145b",
+    "dowker_space.Statements.L0145c",
     "dowker_space.Statements.L0149a",
     "dowker_space.Statements.L0149b",
     "dowker_space.Statements.L0150a",
+    "dowker_space.Statements.L0151a",
+    "dowker_space.Statements.L0151b",
+    "dowker_space.Statements.L0153a",
+    "dowker_space.Statements.L0159a",
+    "dowker_space.Statements.L0159b",
+    "dowker_space.Statements.L0159c",
+    "dowker_space.Statements.L0159d",
+    "dowker_space.Statements.L0159f",
+    "dowker_space.Statements.L0160a",
+    "dowker_space.Statements.L0160b",
+    "dowker_space.Statements.L0162a",
+    "dowker_space.Statements.L0162b",
+    "dowker_space.Statements.L0162c",
+    "dowker_space.Statements.L0163a",
+    "dowker_space.Statements.L0164a",
+    "dowker_space.Statements.L0164b",
+    "dowker_space.Statements.L0164c",
+    "dowker_space.Statements.L0164d",
+    "dowker_space.Statements.L0164e",
+    "dowker_space.Statements.L0167a",
+    "dowker_space.Statements.L0168a",
     "dowker_space.Lemmas.L0001",
     "dowker_space.Lemmas.L0002",
     "dowker_space.Lemmas.L0006",
@@ -57,141 +81,40 @@
     "dowker_space.Lemmas.L0077a",
     "dowker_space.Lemmas.L0080a",
     "dowker_space.Lemmas.L0081a",
+    "dowker_space.Lemmas.L0145a",
+    "dowker_space.Lemmas.L0145b",
+    "dowker_space.Lemmas.L0145c",
     "dowker_space.Lemmas.L0149a",
     "dowker_space.Lemmas.L0149b",
-    "dowker_space.Lemmas.L0150a"
+    "dowker_space.Lemmas.L0150a",
+    "dowker_space.Lemmas.L0151a",
+    "dowker_space.Lemmas.L0151b",
+    "dowker_space.Lemmas.L0153a",
+    "dowker_space.Lemmas.L0159a",
+    "dowker_space.Lemmas.L0159b",
+    "dowker_space.Lemmas.L0159c",
+    "dowker_space.Lemmas.L0159d",
+    "dowker_space.Lemmas.L0159f",
+    "dowker_space.Lemmas.L0160a",
+    "dowker_space.Lemmas.L0160b",
+    "dowker_space.Lemmas.L0162a",
+    "dowker_space.Lemmas.L0162b",
+    "dowker_space.Lemmas.L0162c",
+    "dowker_space.Lemmas.L0163a",
+    "dowker_space.Lemmas.L0164a",
+    "dowker_space.Lemmas.L0164b",
+    "dowker_space.Lemmas.L0164c",
+    "dowker_space.Lemmas.L0164d",
+    "dowker_space.Lemmas.L0164e",
+    "dowker_space.Lemmas.L0167a",
+    "dowker_space.Lemmas.L0168a"
   ],
-  "build_exit_code": 0,
-  "lemmas_verified": [
-    "L0001",
-    "L0002",
-    "L0006",
-    "L0012",
-    "L0023",
-    "L0032",
-    "L0036",
-    "L0038",
-    "L0049a",
-    "L0053a",
-    "L0059a",
-    "L0059b1",
-    "L0062a1",
-    "L0068a",
-    "L0071a",
-    "L0073a",
-    "L0076a",
-    "L0077a",
-    "L0080a",
-    "L0081a"
-  ],
+  "build_exit_code": 1,
+  "lemmas_verified": [],
   "final_verified": false,
-  "axioms": {
-    "L0001": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0002": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0006": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0012": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0023": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0032": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0036": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0038": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0049a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0053a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0059a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0059b1": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0062a1": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0068a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0071a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0073a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0076a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0077a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0080a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0081a": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0149a": [],
-    "L0149b": [],
-    "L0150a": []
-  },
+  "axioms": {},
   "axioms_ok": false,
   "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 74 ms\nCompleted successfully!\nℹ [1458/1504] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1499/1504] Built dowker_space.Statements.L0150a\n✔ [1500/1504] Built dowker_space.Statements.L0149b\n✔ [1501/1504] Built dowker_space.Statements.L0149a\n✔ [1502/1504] Built dowker_space.Lemmas.L0150a\n✔ [1503/1504] Built dowker_space.Lemmas.L0149a\n✔ [1504/1504] Built dowker_space.Lemmas.L0149b\nBuild completed successfully.\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  8.30M      0                              0\n100  1.03M 100  1.03M   0      0  8.29M      0                              0\n100  1.03M 100  1.03M   0      0  8.29M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 109 file(s) [attempted 109/5685 = 1%]\nDownloaded: 259 file(s) [attempted 259/5685 = 4%]\nDownloaded: 433 file(s) [attempted 433/5685 = 7%]\nDownloaded: 610 file(s) [attempted 610/5685 = 10%]\nDownloaded: 788 file(s) [attempted 788/5685 = 13%]\nDownloaded: 964 file(s) [attempted 964/5685 = 16%]\nDownloaded: 1140 file(s) [attempted 1140/5685 = 20%]\nDownloaded: 1321 file(s) [attempted 1321/5685 = 23%]\nDownloaded: 1499 file(s) [attempted 1499/5685 = 26%]\nDownloaded: 1677 file(s) [attempted 1677/5685 = 29%]\nDownloaded: 1853 file(s) [attempted 1853/5685 = 32%]\nDownloaded: 2029 file(s) [attempted 2029/5685 = 35%]\nDownloaded: 2203 file(s) [attempted 2203/5685 = 38%]\nDownloaded: 2377 file(s) [attempted 2377/5685 = 41%]\nDownloaded: 2551 file(s) [attempted 2551/5685 = 44%]\nDownloaded: 2730 file(s) [attempted 2730/5685 = 48%]\nDownloaded: 2907 file(s) [attempted 2907/5685 = 51%]\nDownloaded: 3085 file(s) [attempted 3085/5685 = 54%]\nDownloaded: 3263 file(s) [attempted 3263/5685 = 57%]\nDownloaded: 3437 file(s) [attempted 3437/5685 = 60%]\nDownloaded: 3613 file(s) [attempted 3613/5685 = 63%]\nDownloaded: 3794 file(s) [attempted 3794/5685 = 66%]\nDownloaded: 3968 file(s) [attempted 3968/5685 = 69%]\nDownloaded: 4137 file(s) [attempted 4137/5685 = 72%]\nDownloaded: 4313 file(s) [attempted 4313/5685 = 75%]\nDownloaded: 4489 file(s) [attempted 4489/5685 = 78%]\nDownloaded: 4670 file(s) [attempted 4670/5685 = 82%]\nDownloaded: 4847 file(s) [attempted 4847/5685 = 85%]\nDownloaded: 5023 file(s) [attempted 5023/5685 = 88%]\nDownloaded: 5198 file(s) [attempted 5198/5685 = 91%]\nDownloaded: 5376 file(s) [attempted 5376/5685 = 94%]\nDownloaded: 5550 file(s) [attempted 5550/5685 = 97%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
+  "stdout_tail": "./dowker_space/Lemmas/L0164d.lean -R ./././. -o ././.lake/build/lib/dowker_space/Lemmas/L0164d.olean -i ././.lake/build/lib/dowker_space/Lemmas/L0164d.ilean -c ././.lake/build/ir/dowker_space/Lemmas/L0164d.c --json\nerror: ././././dowker_space/Lemmas/L0164d.lean:13:46: invalid field 'isClosedMap_subtypeVal', the environment does not contain 'IsClosed.isClosedMap_subtypeVal'\n  hWc_closed\nhas type\n  IsClosed Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:14:46: invalid field 'isClosedMap_subtypeVal', the environment does not contain 'IsClosed.isClosedMap_subtypeVal'\n  hWc_closed\nhas type\n  IsClosed Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:18:48: tactic 'rewrite' failed, did not find instance of the pattern in the target expression\n  y\nX : Type u\ninst✝ : TopologicalSpace X\nW : Set X\nhX_dowker : IsDowkerSpace X\nhW_clopen : IsClopen W\nhW_cp : CountablyParacompactSpace ↑W\nthis✝ : T1Space X\nthis : NormalSpace X\nhWc_closed : IsClosed Wᶜ\ns t : Set ↑Wᶜ\nhs : IsClosed s\nht : IsClosed t\nhst : Disjoint s t\nhs' : IsClosed (Subtype.val '' s)\nht' : IsClosed (Subtype.val '' t)\nx : { x // x ∈ Wᶜ }\nhx : x ∈ s\ny : { x // x ∈ Wᶜ }\nhy : y ∈ t\nhyx : ↑y = ↑x\n⊢ x ∈ t\nerror: ././././dowker_space/Lemmas/L0164d.lean:62:21: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen hW_clopen\nhas type\n  IsOpen W\nerror: ././././dowker_space/Lemmas/L0164d.lean:62:21: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'TopologicalSpace.IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen hW_clopen\nhas type\n  TopologicalSpace.IsOpen W\nerror: ././././dowker_space/Lemmas/L0164d.lean:62:21: invalid field notation, type is not of the form (C ...) where C is a constant\n  IsClopen.isOpen hW_clopen\nhas type\n  inst✝.1 W\nerror: ././././dowker_space/Lemmas/L0164d.lean:63:21: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen (IsClopen.compl hW_clopen)\nhas type\n  IsOpen Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:63:21: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'TopologicalSpace.IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen (IsClopen.compl hW_clopen)\nhas type\n  TopologicalSpace.IsOpen Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:63:21: invalid field notation, type is not of the form (C ...) where C is a constant\n  IsClopen.isOpen (IsClopen.compl hW_clopen)\nhas type\n  inst✝.1 Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:87:8: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen hW_clopen\nhas type\n  IsOpen W\nerror: ././././dowker_space/Lemmas/L0164d.lean:87:8: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'TopologicalSpace.IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen hW_clopen\nhas type\n  TopologicalSpace.IsOpen W\nerror: ././././dowker_space/Lemmas/L0164d.lean:87:8: invalid field notation, type is not of the form (C ...) where C is a constant\n  IsClopen.isOpen hW_clopen\nhas type\n  inst✝.1 W\nerror: ././././dowker_space/Lemmas/L0164d.lean:105:8: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen (IsClopen.compl hW_clopen)\nhas type\n  IsOpen Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:105:8: invalid field 'isOpenMap_subtypeVal', the environment does not contain 'TopologicalSpace.IsOpen.isOpenMap_subtypeVal'\n  IsClopen.isOpen (IsClopen.compl hW_clopen)\nhas type\n  TopologicalSpace.IsOpen Wᶜ\nerror: ././././dowker_space/Lemmas/L0164d.lean:105:8: invalid field notation, type is not of the form (C ...) where C is a constant\n  IsClopen.isOpen (IsClopen.compl hW_clopen)\nhas type\n  inst✝.1 Wᶜ\nerror: Lean exited with code 1\n✔ [1552/1552] Built dowker_space.Lemmas.L0159f\nSome required builds logged failures:\n- dowker_space.Statements.L0159a\n- dowker_space.Statements.L0159d\n- dowker_space.Lemmas.L0164c\n- dowker_space.Lemmas.L0164d\n",
+  "stderr_tail": "ted 131/5685 = 2%]\nDownloaded: 189 file(s) [attempted 189/5685 = 3%]\nDownloaded: 259 file(s) [attempted 259/5685 = 4%]\nDownloaded: 323 file(s) [attempted 323/5685 = 5%]\nDownloaded: 397 file(s) [attempted 397/5685 = 6%]\nDownloaded: 472 file(s) [attempted 472/5685 = 8%]\nDownloaded: 542 file(s) [attempted 542/5685 = 9%]\nDownloaded: 621 file(s) [attempted 621/5685 = 10%]\nDownloaded: 693 file(s) [attempted 693/5685 = 12%]\nDownloaded: 765 file(s) [attempted 765/5685 = 13%]\nDownloaded: 844 file(s) [attempted 844/5685 = 14%]\nDownloaded: 920 file(s) [attempted 920/5685 = 16%]\nDownloaded: 991 file(s) [attempted 991/5685 = 17%]\nDownloaded: 1068 file(s) [attempted 1068/5685 = 18%]\nDownloaded: 1144 file(s) [attempted 1144/5685 = 20%]\nDownloaded: 1217 file(s) [attempted 1217/5685 = 21%]\nDownloaded: 1300 file(s) [attempted 1300/5685 = 22%]\nDownloaded: 1370 file(s) [attempted 1370/5685 = 24%]\nDownloaded: 1447 file(s) [attempted 1447/5685 = 25%]\nDownloaded: 1526 file(s) [attempted 1526/5685 = 26%]\nDownloaded: 1602 file(s) [attempted 1602/5685 = 28%]\nDownloaded: 1681 file(s) [attempted 1681/5685 = 29%]\nDownloaded: 1758 file(s) [attempted 1758/5685 = 30%]\nDownloaded: 1835 file(s) [attempted 1835/5685 = 32%]\nDownloaded: 1911 file(s) [attempted 1911/5685 = 33%]\nDownloaded: 1993 file(s) [attempted 1993/5685 = 35%]\nDownloaded: 2067 file(s) [attempted 2067/5685 = 36%]\nDownloaded: 2139 file(s) [attempted 2139/5685 = 37%]\nDownloaded: 2218 file(s) [attempted 2218/5685 = 39%]\nDownloaded: 2293 file(s) [attempted 2293/5685 = 40%]\nDownloaded: 2369 file(s) [attempted 2369/5685 = 41%]\nDownloaded: 2442 file(s) [attempted 2442/5685 = 42%]\nDownloaded: 2520 file(s) [attempted 2520/5685 = 44%]\nDownloaded: 2597 file(s) [attempted 2597/5685 = 45%]\nDownloaded: 2672 file(s) [attempted 2672/5685 = 47%]\nDownloaded: 2748 file(s) [attempted 2748/5685 = 48%]\nDownloaded: 2823 file(s) [attempted 2823/5685 = 49%]\nDownloaded: 2899 file(s) [attempted 2899/5685 = 50%]\nDownloaded: 2978 file(s) [attempted 2978/5685 = 52%]\nDownloaded: 3051 file(s) [attempted 3051/5685 = 53%]\nDownloaded: 3132 file(s) [attempted 3132/5685 = 55%]\nDownloaded: 3206 file(s) [attempted 3206/5685 = 56%]\nDownloaded: 3285 file(s) [attempted 3285/5685 = 57%]\nDownloaded: 3357 file(s) [attempted 3357/5685 = 59%]\nDownloaded: 3433 file(s) [attempted 3433/5685 = 60%]\nDownloaded: 3513 file(s) [attempted 3513/5685 = 61%]\nDownloaded: 3585 file(s) [attempted 3585/5685 = 63%]\nDownloaded: 3664 file(s) [attempted 3664/5685 = 64%]\nDownloaded: 3741 file(s) [attempted 3741/5685 = 65%]\nDownloaded: 3815 file(s) [attempted 3815/5685 = 67%]\nDownloaded: 3897 file(s) [attempted 3897/5685 = 68%]\nDownloaded: 3969 file(s) [attempted 3969/5685 = 69%]\nDownloaded: 4045 file(s) [attempted 4045/5685 = 71%]\nDownloaded: 4124 file(s) [attempted 4124/5685 = 72%]\nDownloaded: 4208 file(s) [attempted 4208/5685 = 74%]\nDownloaded: 4280 file(s) [attempted 4280/5685 = 75%]\nDownloaded: 4359 file(s) [attempted 4359/5685 = 76%]\nDownloaded: 4433 file(s) [attempted 4433/5685 = 77%]\nDownloaded: 4506 file(s) [attempted 4506/5685 = 79%]\nDownloaded: 4582 file(s) [attempted 4582/5685 = 80%]\nDownloaded: 4659 file(s) [attempted 4659/5685 = 81%]\nDownloaded: 4736 file(s) [attempted 4736/5685 = 83%]\nDownloaded: 4812 file(s) [attempted 4812/5685 = 84%]\nDownloaded: 4887 file(s) [attempted 4887/5685 = 85%]\nDownloaded: 4966 file(s) [attempted 4966/5685 = 87%]\nDownloaded: 5040 file(s) [attempted 5040/5685 = 88%]\nDownloaded: 5112 file(s) [attempted 5112/5685 = 89%]\nDownloaded: 5191 file(s) [attempted 5191/5685 = 91%]\nDownloaded: 5273 file(s) [attempted 5273/5685 = 92%]\nDownloaded: 5347 file(s) [attempted 5347/5685 = 94%]\nDownloaded: 5424 file(s) [attempted 5424/5685 = 95%]\nDownloaded: 5498 file(s) [attempted 5498/5685 = 96%]\nDownloaded: 5573 file(s) [attempted 5573/5685 = 98%]\nDownloaded: 5651 file(s) [attempted 5651/5685 = 99%]\nDownloaded: 5683 file(s) [attempted 5683/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
 }
