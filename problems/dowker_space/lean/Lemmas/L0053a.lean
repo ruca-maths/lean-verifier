@@ -73,7 +73,7 @@ theorem L0053a : L0053a.Stmt.{u} := by
     · rintro ⟨n⟩
       cases n with
       | zero => exact hV_open 0
-      | succ m => exact (hV_open (m + 1)).inter (hU\'_open m)
+      | succ m => exact (hV_open (m + 1)).inter (hU'_open m)
     · ext x
       simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
       have hx_ex : ∃ n, x ∈ V n := Set.mem_iUnion.mp (hV_cov.symm ▸ Set.mem_univ x)
