@@ -5,7 +5,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0053a.proof : L0053a.Stmt.{u} := by
+theorem L0053a : L0053a.Stmt.{u} := by
   intro X _
   constructor
   · intro hcp F hF_closed hF_anti hF_empty
@@ -70,10 +70,10 @@ theorem L0053a.proof : L0053a.Stmt.{u} := by
       | 0 => V 0
       | m + 1 => V (m + 1) ∩ U' m
     refine ⟨ULift.{u} ℕ, fun b => W0 b.down, ?_, ?_, ?_, ?_⟩
-    · intro b
-      cases h : b.down with
+    · rintro ⟨n⟩
+      cases n with
       | zero => exact hV_open 0
-      | succ m => exact (hV_open (m + 1)).inter (hU'_open m)
+      | succ m => exact (hV_open (m + 1)).inter (hU\'_open m)
     · ext x
       simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
       have hx_ex : ∃ n, x ∈ V n := Set.mem_iUnion.mp (hV_cov.symm ▸ Set.mem_univ x)
@@ -118,9 +118,9 @@ theorem L0053a.proof : L0053a.Stmt.{u} := by
             Set.mem_iInter₂.mp hyW.2 m (Finset.mem_range.mpr (Nat.lt_succ_of_le hmk))
           exact hyC (subset_closure hyUm)
       exact ((Finset.finite_toSet (Finset.range (m + 1))).image ULift.up).subset hsub
-    · intro b
-      refine ⟨b.down, ?_⟩
-      cases b.down with
+    · rintro ⟨n⟩
+      refine ⟨n, ?_⟩
+      cases n with
       | zero => exact Set.Subset.rfl
       | succ m => exact Set.inter_subset_left
 
