@@ -4,7 +4,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0002 : L0002_stmt := by
+theorem L0002 : L0002_stmt.{u} := by
   intro X _ Y hY
   have hCP : CountablyParacompactSpace X → CountablyParacompactSpace (Subtype Y) := by
     intro hX V hV_open hV_cover
@@ -50,8 +50,9 @@ theorem L0002 : L0002_stmt := by
     · intro y
       rcases hW_lf y.1 with ⟨t, ht, hfin⟩
       refine ⟨Subtype.val ⁻¹' t, continuous_subtype_val.continuousAt.preimage_mem_nhds ht, ?_⟩
+      have hinj : Function.Injective (fun b' : β' => b'.1) := fun _ _ h => Subtype.ext h
       have hpre : ((fun b' : β' => b'.1) ⁻¹' {b : β | (W b ∩ t).Nonempty}).Finite :=
-        hfin.preimage (fun _ _ h => Subtype.ext h).injOn
+        hfin.preimage hinj.injOn
       exact hpre.subset fun b' hb' => by
         rcases hb' with ⟨y', hy'W, hy't⟩
         exact ⟨y'.1, hy'W, hy't⟩
