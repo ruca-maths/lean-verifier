@@ -1,7 +1,7 @@
 {
   "namespace": "dowker_space",
-  "updated_at": "2026-12-26T12:44:00Z",
-  "round": 17,
+  "updated_at": "2026-12-26T12:41:07Z",
+  "round": 16,
   "files": {
     "lean/Defs.lean": "c604c7c499563f72eaeaaf02e5ff317af6490b2cc0837054128f727fc2c648ce",
     "lean/Problem.lean": "b640637762fef445b2aa0019ea5bf154cd7292910cc4c96a12eb3de1c62f8cf7",
@@ -16,7 +16,11 @@
     "lean/Statements/L0038.lean": "4ddc9423076acd0c539cc3fa99913b5015fc267dd3d885066de03ba455f37c59",
     "lean/Statements/L0032.lean": "145f02229ea0cf58af9f380543753df23b40615decdfeec730dcb6705f93fb04",
     "lean/Statements/L0049a.lean": "cf662af21a0f1ac9b53568360759fe4bee48f02abd61a29262c2c597892e3cab",
-    "lean/Statements/L0059b1.lean": "f4935bb10cbb2f212d67f118b826acaffe64eada968a7927238191022b4dfe66",
-    "lean/Statements/L0062a1.lean": "15d5354cd1bf5587d39ac8056e1029ccb5682a621e34ed7f9e00ea1c379bcdb4"
+    "lean/Statements/L0053a.lean": "490662e6de8c3fcc021497877e8a395b48ab827a0c3e526d4dbe4602f31da915",
+    "lean/Statements/L0059a.lean": "5457fda55ebc62acd7db059c9d5415029b98585f33b6dd9c757b271ba0df3a81",
+    "lean/Statements/L0068a.lean": "0ae94825360146179fec59058a2c13cfae1b07f32c06c448c7b2b02f55461f2d",
+    "lean/Statements/L0071a.lean": "0725e4b54bf0d0db1b707f267c20d74aa67bc9906577d33d1674c5fb3d0e60b7",
+    "lean/Statements/L0073a.lean": "b362863da3080dfbd9d8b109e2d16118ad5e84d28c8465361312bd8fab63817d",
+    "lean/Statements/L0077a.lean": "bea6a272d88378df8027e012623573c18a855c0a3bbf08a63c6077c0bb16f293"
   }
 }
