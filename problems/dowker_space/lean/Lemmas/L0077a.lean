@@ -6,9 +6,9 @@ namespace dowker_space
 
 universe u
 
-theorem L0077a.proof : L0077a.Stmt.{u} := by
+theorem L0077a : L0077a.Stmt.{u} := by
   intro X _ _ F hF_closed hF_cp hcomp_cp
-  rw [L0053a.proof X]
+  rw [L0053a X]
   intro E hE_closed hE_anti hE_empty
   let EF : ℕ → Set F := fun n => ((↑) : F → X) ⁻¹' E n
   have hEF_closed : ∀ n, IsClosed (EF n) := fun n => (hE_closed n).preimage continuous_subtype_val
@@ -16,7 +16,7 @@ theorem L0077a.proof : L0077a.Stmt.{u} := by
   have hEF_empty : (⋂ n, EF n) = ∅ := by
     rw [← Set.preimage_iInter, hE_empty, Set.preimage_empty]
   obtain ⟨W, hW_open, hEFW, hW_empty⟩ :=
-    (L0053a.proof F).mp hF_cp EF hEF_closed hEF_anti hEF_empty
+    (L0053a F).mp hF_cp EF hEF_closed hEF_anti hEF_empty
   have hsepF : ∀ n : ℕ, ∃ G : Set X, IsOpen G ∧ E n ⊆ G ∧
       ∀ x : X, (hxF : x ∈ F) → x ∈ closure G → (⟨x, hxF⟩ : F) ∈ W n := by
     intro n
@@ -57,7 +57,7 @@ theorem L0077a.proof : L0077a.Stmt.{u} := by
   have hEK_empty : (⋂ n, EK n) = ∅ := by
     rw [← Set.preimage_iInter, hE_empty, Set.preimage_empty]
   obtain ⟨H, hH_open, hEKH, hH_empty⟩ :=
-    (L0053a.proof K).mp hK_cp EK hEK_closed hEK_anti hEK_empty
+    (L0053a K).mp hK_cp EK hEK_closed hEK_anti hEK_empty
   have hsepK : ∀ n : ℕ, ∃ U : Set X, IsOpen U ∧ E n ⊆ U ∧
       ∀ x : X, (hxK : x ∈ K) → x ∈ closure U → (⟨x, hxK⟩ : K) ∈ H n := by
     intro n
