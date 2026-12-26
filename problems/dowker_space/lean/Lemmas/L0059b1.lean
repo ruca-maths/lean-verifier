@@ -4,7 +4,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0059b1.proof : L0059b1.Stmt.{u} := by
+theorem L0059b1 : L0059b1.Stmt.{u} := by
   intro X Y _ _ f hf_cont hf_closed _hf_surj hcomp hCP
   intro U hU_open hU_cover
   let W : ℕ → Set X := fun m => ⋃ (n : ℕ) (_ : n ≤ m), U n
