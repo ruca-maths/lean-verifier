@@ -1,7 +1,7 @@
 {
   "namespace": "dowker_space",
-  "updated_at": "2026-12-26T20:38:00+09:00",
-  "round": 12,
+  "updated_at": "2026-12-26T21:14:00+09:00",
+  "round": 15,
   "files": {
     "lean/Defs.lean": "c604c7c499563f72eaeaaf02e5ff317af6490b2cc0837054128f727fc2c648ce",
     "lean/Problem.lean": "b640637762fef445b2aa0019ea5bf154cd7292910cc4c96a12eb3de1c62f8cf7",
@@ -14,16 +14,7 @@
     "lean/Statements/L0036.lean": "9b059d4d324da7e3ebcfe073ceb6d20a592da8022a5b088674037098d3eaee13",
     "lean/Statements/L0023.lean": "5003da47215d1e76f1f6aca1773e8bc661b92b3220f03f7321597e9a87010b63",
     "lean/Statements/L0038.lean": "4ddc9423076acd0c539cc3fa99913b5015fc267dd3d885066de03ba455f37c59",
-    "lean/Statements/L0032.lean": {
-      "sha256": "145f02229ea0cf58af9f380543753df23b40615decdfeec730dcb6705f93fb04",
-      "frozen_round": 13,
-      "fidelity_judge": "一致 (0.98)"
-    },
-    "lean/Statements/L0049a.lean": {
-      "sha256": "cf662af21a0f1ac9b53568360759fe4bee48f02abd61a29262c2c597892e3cab",
-      "frozen_round": 14,
-      "fidelity_judge": "一致 (0.95)"
-    }
-  },
-  "updated_round": 14
+    "lean/Statements/L0032.lean": "145f02229ea0cf58af9f380543753df23b40615decdfeec730dcb6705f93fb04",
+    "lean/Statements/L0049a.lean": "cf662af21a0f1ac9b53568360759fe4bee48f02abd61a29262c2c597892e3cab"
+  }
 }
