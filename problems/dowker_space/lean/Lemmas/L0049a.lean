@@ -1,4 +1,3 @@
-import Mathlib.Topology.Order
 import dowker_space.Defs
 import dowker_space.Statements.L0049a
 
@@ -6,7 +5,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0049a : L0049a.Stmt.{u} := by
+theorem L0049a.proof : L0049a.Stmt.{u} := by
   intro X _ _ hω1 ι A hne hlf
   choose x hx using hne
   let D : Set X := Set.range x
@@ -36,17 +35,15 @@ theorem L0049a : L0049a.Stmt.{u} := by
     refine ⟨W, ?_, hW_open, hyW⟩
     intro z hzW hzD
     exact hy (Set.mem_singleton_iff.mp (hWD ⟨hzW, hzD⟩) ▸ hzD)
-  have hD_disc : DiscreteTopology D := by
-    rw [discreteTopology_iff_isOpen_singleton]
-    intro d
+  have hD_disc : DiscreteTopology D := ⟨eq_bot_iff.mpr fun s _ => by
+    rw [isOpen_iff_forall_mem_open]
+    intro d hd
     obtain ⟨W, hW_open, hdW, hWD, _⟩ := hloc d.val
-    refine isOpen_induced_iff.mpr ⟨W, hW_open, ?_⟩
-    ext z
-    constructor
-    · intro hz
-      exact Subtype.ext (Set.mem_singleton_iff.mp (hWD ⟨hz, z.property⟩))
-    · rintro rfl
-      exact hdW
+    refine ⟨((↑) : D → X) ⁻¹' W, ?_, isOpen_induced hW_open, hdW⟩
+    intro z hz
+    have hzd : z = d := Subtype.ext (Set.mem_singleton_iff.mp (hWD ⟨hz, z.property⟩))
+    rw [hzd]
+    exact hd⟩
   haveI : Countable D := (hω1 D hD_closed hD_disc).to_subtype
   rw [← Set.countable_univ_iff]
   have hcov : (Set.univ : Set ι) = ⋃ d : D, {i : ι | x i = d.val} := by
