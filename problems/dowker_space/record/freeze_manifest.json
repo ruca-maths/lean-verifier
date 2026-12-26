@@ -18,7 +18,12 @@
       "sha256": "145f02229ea0cf58af9f380543753df23b40615decdfeec730dcb6705f93fb04",
       "frozen_round": 13,
       "fidelity_judge": "一致 (0.98)"
+    },
+    "lean/Statements/L0049a.lean": {
+      "sha256": "cf662af21a0f1ac9b53568360759fe4bee48f02abd61a29262c2c597892e3cab",
+      "frozen_round": 14,
+      "fidelity_judge": "一致 (0.95)"
     }
   },
-  "updated_round": 13
+  "updated_round": 14
 }
