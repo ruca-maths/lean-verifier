@@ -13,6 +13,7 @@ theorem L0032.proof : L0032.Stmt.{u} := by
     apply hDowker
     refine ⟨fun n => if n < N then Set.univ else ∅, ?_, ?_, ?_⟩
     · intro n
+      dsimp only
       split_ifs
       · exact isOpen_univ
       · exact isOpen_empty
@@ -45,7 +46,7 @@ theorem L0032.proof : L0032.Stmt.{u} := by
       rw [hF_inter] at hx_inter
       exact hx_inter
     obtain ⟨ι, V, hV_open, hV_cover, hV_lf, hV_ref⟩ :=
-      hCP.locallyFinite_refinement W hW_open hW_cover
+      hCP W hW_open hW_cover
     choose k hk using hV_ref
     let U_sub : ℕ → Set (F N) := fun m => ⋃ (i : ι) (_ : m < k i), V i
     have hU_sub_open : ∀ m, IsOpen (U_sub m) := fun m =>
@@ -77,6 +78,7 @@ theorem L0032.proof : L0032.Stmt.{u} := by
     apply hDowker
     refine ⟨fun n => if n < N then Set.univ else O (n - N) ∩ G (n - N), ?_, ?_, ?_⟩
     · intro n
+      dsimp only
       split_ifs
       · exact isOpen_univ
       · exact (hO_open (n - N)).inter (hG_open (n - N))
