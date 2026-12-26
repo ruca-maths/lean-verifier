@@ -13,6 +13,12 @@
     "lean/Statements/L0012.lean": "47f6df4c07bd819aaecc306dfba4eb1efa3f9678a430334ceae4da9a46053661",
     "lean/Statements/L0036.lean": "9b059d4d324da7e3ebcfe073ceb6d20a592da8022a5b088674037098d3eaee13",
     "lean/Statements/L0023.lean": "5003da47215d1e76f1f6aca1773e8bc661b92b3220f03f7321597e9a87010b63",
-    "lean/Statements/L0038.lean": "4ddc9423076acd0c539cc3fa99913b5015fc267dd3d885066de03ba455f37c59"
-  }
+    "lean/Statements/L0038.lean": "4ddc9423076acd0c539cc3fa99913b5015fc267dd3d885066de03ba455f37c59",
+    "lean/Statements/L0032.lean": {
+      "sha256": "145f02229ea0cf58af9f380543753df23b40615decdfeec730dcb6705f93fb04",
+      "frozen_round": 13,
+      "fidelity_judge": "一致 (0.98)"
+    }
+  },
+  "updated_round": 13
 }
