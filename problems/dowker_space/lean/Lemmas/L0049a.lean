@@ -5,7 +5,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0049a.proof : L0049a.Stmt.{u} := by
+theorem L0049a : L0049a.Stmt.{u} := by
   intro X _ _ hω1 ι A hne hlf
   choose x hx using hne
   let D : Set X := Set.range x
