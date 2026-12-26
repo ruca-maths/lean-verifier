@@ -3,7 +3,7 @@ import dowker_space.Statements.L0149a
 namespace dowker_space
 universe u
 
-theorem L0149a.proof : L0149a.Stmt.{u} := by
+theorem L0149a : L0149a.Stmt.{u} := by
   intro X _ _ hP1 ⟨x, hx⟩ ι U hU_open hU_cover
   have hx_mem : x ∈ ⋃ i, U i := by
     rw [hU_cover]
