@@ -6,7 +6,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0073a.proof : L0073a.Stmt.{u} := by
+theorem L0073a : L0073a.Stmt.{u} := by
   intro X _ A r hr_cont hr_ret
   constructor
   · intro hX
@@ -23,14 +23,14 @@ theorem L0073a.proof : L0073a.Stmt.{u} := by
       exact htv this
     · exact huv.preimage ((↑) : A → X)
   · intro hcp
-    rw [L0053a.proof A]
+    rw [L0053a A]
     intro F hF_closed hF_anti hF_empty
     have hpre_closed : ∀ n, IsClosed (r ⁻¹' F n) := fun n => (hF_closed n).preimage hr_cont
     have hpre_anti : Antitone (fun n => r ⁻¹' F n) := fun m n hmn x hx => hF_anti hmn hx
     have hpre_empty : (⋂ n, r ⁻¹' F n) = ∅ := by
       rw [← Set.preimage_iInter, hF_empty, Set.preimage_empty]
     obtain ⟨U, hU_open, hFU, hU_empty⟩ :=
-      (L0053a.proof X).mp hcp (fun n => r ⁻¹' F n) hpre_closed hpre_anti hpre_empty
+      (L0053a X).mp hcp (fun n => r ⁻¹' F n) hpre_closed hpre_anti hpre_empty
     refine ⟨fun n => ((↑) : A → X) ⁻¹' U n,
       fun n => (hU_open n).preimage continuous_subtype_val, ?_, ?_⟩
     · intro n a ha
