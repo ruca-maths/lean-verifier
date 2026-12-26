@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-26T11:47:51.072299+00:00",
+  "timestamp_utc": "2026-12-26T11:58:06.376807+00:00",
   "problem": "dowker_space",
   "ns": "dowker_space",
   "mode": "lemma",
@@ -7,8 +7,10 @@
     "lean": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
     "mathlib_tag": "v4.14.0"
   },
-  "freeze_ok": true,
-  "freeze_errors": [],
+  "freeze_ok": false,
+  "freeze_errors": [
+    "TAMPERED frozen file: lean/Statements/L0032.lean"
+  ],
   "forbidden_hits": [],
   "build_targets": [
     "dowker_space.Defs",
@@ -19,6 +21,7 @@
     "dowker_space.Statements.L0006",
     "dowker_space.Statements.L0012",
     "dowker_space.Statements.L0023",
+    "dowker_space.Statements.L0032",
     "dowker_space.Statements.L0036",
     "dowker_space.Statements.L0038",
     "dowker_space.Lemmas.L0001",
@@ -26,59 +29,16 @@
     "dowker_space.Lemmas.L0006",
     "dowker_space.Lemmas.L0012",
     "dowker_space.Lemmas.L0023",
+    "dowker_space.Lemmas.L0032",
     "dowker_space.Lemmas.L0036",
     "dowker_space.Lemmas.L0038"
   ],
-  "build_exit_code": 0,
-  "lemmas_verified": [
-    "L0001",
-    "L0002",
-    "L0006",
-    "L0012",
-    "L0023",
-    "L0036",
-    "L0038"
-  ],
+  "build_exit_code": 1,
+  "lemmas_verified": [],
   "final_verified": false,
-  "axioms": {
-    "L0001": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0002": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0006": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0012": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0023": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0036": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0038": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ]
-  },
-  "axioms_ok": true,
-  "status": "PASS",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 74 ms\nCompleted successfully!\nℹ [1458/1472] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1469/1472] Built dowker_space.Statements.L0023\n✔ [1470/1472] Built dowker_space.Statements.L0038\n✔ [1471/1472] Built dowker_space.Lemmas.L0023\n✔ [1472/1472] Built dowker_space.Lemmas.L0038\nBuild completed successfully.\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  3.83M      0                              0\n100  1.03M 100  1.03M   0      0  3.83M      0                              0\n100  1.03M 100  1.03M   0      0  3.83M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 434 file(s) [attempted 434/5685 = 7%]\nDownloaded: 712 file(s) [attempted 712/5685 = 12%]\nDownloaded: 862 file(s) [attempted 862/5685 = 15%]\nDownloaded: 1047 file(s) [attempted 1047/5685 = 18%]\nDownloaded: 1272 file(s) [attempted 1272/5685 = 22%]\nDownloaded: 1536 file(s) [attempted 1536/5685 = 27%]\nDownloaded: 1772 file(s) [attempted 1772/5685 = 31%]\nDownloaded: 2013 file(s) [attempted 2013/5685 = 35%]\nDownloaded: 2243 file(s) [attempted 2243/5685 = 39%]\nDownloaded: 2455 file(s) [attempted 2455/5685 = 43%]\nDownloaded: 2709 file(s) [attempted 2709/5685 = 47%]\nDownloaded: 2846 file(s) [attempted 2846/5685 = 50%]\nDownloaded: 3074 file(s) [attempted 3074/5685 = 54%]\nDownloaded: 3350 file(s) [attempted 3350/5685 = 58%]\nDownloaded: 3643 file(s) [attempted 3643/5685 = 64%]\nDownloaded: 3926 file(s) [attempted 3926/5685 = 69%]\nDownloaded: 4198 file(s) [attempted 4198/5685 = 73%]\nDownloaded: 4451 file(s) [attempted 4451/5685 = 78%]\nDownloaded: 4653 file(s) [attempted 4653/5685 = 81%]\nDownloaded: 4889 file(s) [attempted 4889/5685 = 85%]\nDownloaded: 5192 file(s) [attempted 5192/5685 = 91%]\nDownloaded: 5383 file(s) [attempted 5383/5685 = 94%]\nDownloaded: 5619 file(s) [attempted 5619/5685 = 98%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
+  "axioms": {},
+  "axioms_ok": false,
+  "status": "FAIL",
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 61 ms\nCompleted successfully!\nℹ [1458/1474] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1473/1474] Built dowker_space.Statements.L0032\n✖ [1474/1474] Building dowker_space.Lemmas.L0032\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././dowker_space/Lemmas/L0032.lean -R ./././. -o ././.lake/build/lib/dowker_space/Lemmas/L0032.olean -i ././.lake/build/lib/dowker_space/Lemmas/L0032.ilean -c ././.lake/build/ir/dowker_space/Lemmas/L0032.c --json\nerror: ././././dowker_space/Lemmas/L0032.lean:16:6: tactic 'split_ifs' failed, no if-then-else conditions to split\ncase left.refine_1\nX : Type u\ninst✝¹ : TopologicalSpace X\ninst✝ : NormalSpace X\nF : ℕ → Set X\nhF_closed : ∀ (n : ℕ), IsClosed (F n)\nhF_anti : Antitone F\nhF_inter : ⋂ n, F n = ∅\nhDowker : ¬∃ U, (∀ (n : ℕ), IsOpen (U n)) ∧ (∀ (n : ℕ), F n ⊆ U n) ∧ ⋂ n, U n = ∅\nN : ℕ\nh_empty : F N = ∅\nn : ℕ\n⊢ IsOpen ((fun n => if n < N then Set.univ else ∅) n)\nerror: ././././dowker_space/Lemmas/L0032.lean:48:6: invalid field 'locallyFinite_refinement', the environment does not contain 'dowker_space.CountablyParacompactSpace.locallyFinite_refinement'\n  hCP\nhas type\n  CountablyParacompactSpace ↑(F N)\nerror: ././././dowker_space/Lemmas/L0032.lean:48:6: invalid field notation, type is not of the form (C ...) where C is a constant\n  hCP\nhas type\n  ∀ (V : ℕ → Set ↑(F N)),\n    (∀ (n : ℕ), IsOpen (V n)) →\n      ⋃ n, V n = Set.univ →\n        ∃ β W, (∀ (b : β), IsOpen (W b)) ∧ ⋃ b, W b = Set.univ ∧ LocallyFinite W ∧ ∀ (b : β), ∃ n, W b ⊆ V n\nerror: ././././dowker_space/Lemmas/L0032.lean:47:11: rcases tactic failed: x✝ : ?m.3740 is not an inductive datatype\nerror: Lean exited with code 1\nSome required builds logged failures:\n- dowker_space.Lemmas.L0032\n",
+  "stderr_tail": "le(s) [attempted 1/5685 = 0%]\nDownloaded: 15 file(s) [attempted 15/5685 = 0%]\nDownloaded: 69 file(s) [attempted 69/5685 = 1%]\nDownloaded: 126 file(s) [attempted 126/5685 = 2%]\nDownloaded: 193 file(s) [attempted 193/5685 = 3%]\nDownloaded: 261 file(s) [attempted 261/5685 = 4%]\nDownloaded: 333 file(s) [attempted 333/5685 = 5%]\nDownloaded: 408 file(s) [attempted 408/5685 = 7%]\nDownloaded: 480 file(s) [attempted 480/5685 = 8%]\nDownloaded: 564 file(s) [attempted 564/5685 = 9%]\nDownloaded: 638 file(s) [attempted 638/5685 = 11%]\nDownloaded: 714 file(s) [attempted 714/5685 = 12%]\nDownloaded: 790 file(s) [attempted 790/5685 = 13%]\nDownloaded: 869 file(s) [attempted 869/5685 = 15%]\nDownloaded: 943 file(s) [attempted 943/5685 = 16%]\nDownloaded: 1024 file(s) [attempted 1024/5685 = 18%]\nDownloaded: 1101 file(s) [attempted 1101/5685 = 19%]\nDownloaded: 1178 file(s) [attempted 1178/5685 = 20%]\nDownloaded: 1259 file(s) [attempted 1259/5685 = 22%]\nDownloaded: 1335 file(s) [attempted 1335/5685 = 23%]\nDownloaded: 1421 file(s) [attempted 1421/5685 = 24%]\nDownloaded: 1498 file(s) [attempted 1498/5685 = 26%]\nDownloaded: 1579 file(s) [attempted 1579/5685 = 27%]\nDownloaded: 1656 file(s) [attempted 1656/5685 = 29%]\nDownloaded: 1735 file(s) [attempted 1735/5685 = 30%]\nDownloaded: 1811 file(s) [attempted 1811/5685 = 31%]\nDownloaded: 1895 file(s) [attempted 1895/5685 = 33%]\nDownloaded: 1976 file(s) [attempted 1976/5685 = 34%]\nDownloaded: 2050 file(s) [attempted 2050/5685 = 36%]\nDownloaded: 2127 file(s) [attempted 2127/5685 = 37%]\nDownloaded: 2208 file(s) [attempted 2208/5685 = 38%]\nDownloaded: 2280 file(s) [attempted 2280/5685 = 40%]\nDownloaded: 2366 file(s) [attempted 2366/5685 = 41%]\nDownloaded: 2438 file(s) [attempted 2438/5685 = 42%]\nDownloaded: 2521 file(s) [attempted 2521/5685 = 44%]\nDownloaded: 2600 file(s) [attempted 2600/5685 = 45%]\nDownloaded: 2675 file(s) [attempted 2675/5685 = 47%]\nDownloaded: 2758 file(s) [attempted 2758/5685 = 48%]\nDownloaded: 2837 file(s) [attempted 2837/5685 = 49%]\nDownloaded: 2916 file(s) [attempted 2916/5685 = 51%]\nDownloaded: 2995 file(s) [attempted 2995/5685 = 52%]\nDownloaded: 3074 file(s) [attempted 3074/5685 = 54%]\nDownloaded: 3155 file(s) [attempted 3155/5685 = 55%]\nDownloaded: 3234 file(s) [attempted 3234/5685 = 56%]\nDownloaded: 3315 file(s) [attempted 3315/5685 = 58%]\nDownloaded: 3394 file(s) [attempted 3394/5685 = 59%]\nDownloaded: 3475 file(s) [attempted 3475/5685 = 61%]\nDownloaded: 3554 file(s) [attempted 3554/5685 = 62%]\nDownloaded: 3633 file(s) [attempted 3633/5685 = 63%]\nDownloaded: 3707 file(s) [attempted 3707/5685 = 65%]\nDownloaded: 3791 file(s) [attempted 3791/5685 = 66%]\nDownloaded: 3869 file(s) [attempted 3869/5685 = 68%]\nDownloaded: 3944 file(s) [attempted 3944/5685 = 69%]\nDownloaded: 4027 file(s) [attempted 4027/5685 = 70%]\nDownloaded: 4108 file(s) [attempted 4108/5685 = 72%]\nDownloaded: 4183 file(s) [attempted 4183/5685 = 73%]\nDownloaded: 4262 file(s) [attempted 4262/5685 = 74%]\nDownloaded: 4343 file(s) [attempted 4343/5685 = 76%]\nDownloaded: 4420 file(s) [attempted 4420/5685 = 77%]\nDownloaded: 4503 file(s) [attempted 4503/5685 = 79%]\nDownloaded: 4582 file(s) [attempted 4582/5685 = 80%]\nDownloaded: 4663 file(s) [attempted 4663/5685 = 82%]\nDownloaded: 4744 file(s) [attempted 4744/5685 = 83%]\nDownloaded: 4819 file(s) [attempted 4819/5685 = 84%]\nDownloaded: 4902 file(s) [attempted 4902/5685 = 86%]\nDownloaded: 4976 file(s) [attempted 4976/5685 = 87%]\nDownloaded: 5055 file(s) [attempted 5055/5685 = 88%]\nDownloaded: 5139 file(s) [attempted 5139/5685 = 90%]\nDownloaded: 5213 file(s) [attempted 5213/5685 = 91%]\nDownloaded: 5299 file(s) [attempted 5299/5685 = 93%]\nDownloaded: 5369 file(s) [attempted 5369/5685 = 94%]\nDownloaded: 5457 file(s) [attempted 5457/5685 = 95%]\nDownloaded: 5538 file(s) [attempted 5538/5685 = 97%]\nDownloaded: 5614 file(s) [attempted 5614/5685 = 98%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
 }
