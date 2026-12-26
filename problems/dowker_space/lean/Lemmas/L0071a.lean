@@ -5,7 +5,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0071a.proof : L0071a.Stmt.{u} := by
+theorem L0071a : L0071a.Stmt.{u} := by
   intro X Y _ _ f hf_cont hf_closed hf_surj
   constructor
   · intro hX
