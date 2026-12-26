@@ -6,9 +6,9 @@ namespace dowker_space
 
 universe u
 
-theorem L0059a.proof : L0059a.Stmt.{u} := by
+theorem L0059a : L0059a.Stmt.{u} := by
   intro X Y _ _ f hf_cont hf_closed hf_surj hf_comp
-  rw [L0053a.proof X, L0053a.proof Y]
+  rw [L0053a X, L0053a Y]
   constructor
   · intro hX F hF_closed hF_anti hF_empty
     have hpre_closed : ∀ n, IsClosed (f ⁻¹' F n) := fun n => (hF_closed n).preimage hf_cont
