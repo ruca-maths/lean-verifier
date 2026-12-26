@@ -5,7 +5,7 @@ namespace dowker_space
 
 universe u
 
-theorem L0001 : L0001_stmt := by
+theorem L0001 : L0001_stmt.{u} := by
   intro X _ _
   have h12 :
       CountablyParacompactSpace X →
@@ -75,8 +75,9 @@ theorem L0001 : L0001_stmt := by
       intro n
       have h1 : closure (W n) ⊆ (Z n)ᶜ :=
         closure_minimal (hWZ n).subset_compl_right (hZ_open n).isClosed_compl
-      have h2 : (Z n)ᶜ ⊆ U n := by
-        simpa [Set.compl_compl] using Set.compl_subset_compl.mpr (hUZ n)
+      have h2 : (Z n)ᶜ ⊆ U n := fun x hx => by
+        by_contra hxu
+        exact hx (hUZ n hxu)
       exact Set.Subset.trans h1 h2
     let V : ℕ → Set X := fun n => Nat.rec (W 0) (fun k vk => vk ∩ W (k + 1)) n
     refine ⟨V, ?_, ?_, ?_, ?_⟩
