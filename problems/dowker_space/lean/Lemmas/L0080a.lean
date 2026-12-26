@@ -30,7 +30,7 @@ theorem L0080a : L0080a.Stmt.{u} := by
     simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
     have hx_u : x ∈ ⋃ i, U i := hU_cov.symm ▸ Set.mem_univ x
     obtain ⟨i, hxi⟩ := Set.mem_iUnion.mp hx_u
-    have hx_w : (⟨x, hxi⟩ : U i) ∈ ⋃ b, W i b := (hW_cov i).symm ▸ Set.mem_univ ⟨x, hxi⟩
+    have hx_w : (⟨x, hxi⟩ : U i) ∈ ⋃ b, W i b := (hW_cov i).symm ▸ Set.mem_univ (⟨x, hxi⟩ : U i)
     obtain ⟨b, hxb⟩ := Set.mem_iUnion.mp hx_w
     exact ⟨⟨i, b⟩, ⟨x, hxi⟩, hxb, rfl⟩
   · intro x
