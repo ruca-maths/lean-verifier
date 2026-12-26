@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-26T14:47:25.534072+00:00",
+  "timestamp_utc": "2026-12-26T15:48:29.337324+00:00",
   "problem": "dowker_space",
   "ns": "dowker_space",
   "mode": "lemma",
@@ -55,12 +55,129 @@
     "dowker_space.Lemmas.L0080a",
     "dowker_space.Lemmas.L0081a"
   ],
-  "build_exit_code": 1,
-  "lemmas_verified": [],
+  "build_exit_code": 0,
+  "lemmas_verified": [
+    "L0001",
+    "L0002",
+    "L0006",
+    "L0012",
+    "L0023",
+    "L0032",
+    "L0036",
+    "L0038",
+    "L0053a",
+    "L0059a",
+    "L0059b1",
+    "L0062a1",
+    "L0068a",
+    "L0071a",
+    "L0073a",
+    "L0076a",
+    "L0077a",
+    "L0080a",
+    "L0081a"
+  ],
   "final_verified": false,
-  "axioms": {},
+  "axioms": {
+    "L0001": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0002": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0049a": [],
+    "L0053a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0059a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0059b1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0062a1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0068a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0071a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0073a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0076a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0077a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0080a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0081a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
   "axioms_ok": false,
   "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 91 ms\nCompleted successfully!\nℹ [1458/1498] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✖ [1491/1498] Building dowker_space.Lemmas.L0076a\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././dowker_space/Lemmas/L0076a.lean -R ./././. -o ././.lake/build/lib/dowker_space/Lemmas/L0076a.olean -i ././.lake/build/lib/dowker_space/Lemmas/L0076a.ilean -c ././.lake/build/ir/dowker_space/Lemmas/L0076a.c --json\nerror: ././././dowker_space/Lemmas/L0076a.lean:27:6: unknown identifier 'discreteTopology_iff_isOpen_singleton'\nerror: ././././dowker_space/Lemmas/L0076a.lean:27:6: tactic 'rewrite' failed, equality or iff proof expected\n  ?m.1173\nX : Type u\ninst✝¹ : TopologicalSpace X\ninst✝ : T1Space X\nhP : ∀ (U : ℕ → Set X), (∀ (n : ℕ), IsOpen (U n)) → IsOpen (⋂ n, U n)\nhclosed : ∀ (A : Set X), A.Countable → IsClosed A\nhloc : ∀ (x : X), ∃ U, IsOpen U ∧ x ∈ U ∧ U.Countable\n⊢ DiscreteTopology X\nerror: Lean exited with code 1\n✔ [1492/1498] Built dowker_space.Lemmas.L0080a\n✔ [1493/1498] Built dowker_space.Lemmas.L0053a\n✔ [1494/1498] Built dowker_space.Lemmas.L0081a\n✔ [1495/1498] Built dowker_space.Lemmas.L0059a\n✔ [1496/1498] Built dowker_space.Lemmas.L0077a\n✖ [1497/1498] Building dowker_space.Lemmas.L0068a\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././dowker_space/Lemmas/L0068a.lean -R ./././. -o ././.lake/build/lib/dowker_space/Lemmas/L0068a.olean -i ././.lake/build/lib/dowker_space/Lemmas/L0068a.ilean -c ././.lake/build/ir/dowker_space/Lemmas/L0068a.c --json\nerror: ././././dowker_space/Lemmas/L0068a.lean:76:6: type mismatch\n  Set.subset_univ ?m.10336\nhas type\n  ?m.10336 ⊆ Set.univ : Prop\nbut is expected to have type\n  Set.univ ⊆ A ∩ ⋂ k ∈ Finset.range (m - N + 1), V k : Prop\nerror: ././././dowker_space/Lemmas/L0068a.lean:77:6: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  c ≥ 0\n  b ≥ 0\n  b - c ≤ -1\n  a ≥ 0\n  a - b ≥ 0\n  a - c ≥ 0\nwhere\n a := ↑n\n b := ↑m\n c := ↑N\nerror: Lean exited with code 1\n✔ [1498/1498] Built dowker_space.Lemmas.L0073a\nSome required builds logged failures:\n- dowker_space.Lemmas.L0076a\n- dowker_space.Lemmas.L0068a\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  3.68M      0                              0\n100  1.03M 100  1.03M   0      0  3.68M      0                              0\n100  1.03M 100  1.03M   0      0  3.68M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 33 file(s) [attempted 33/5685 = 0%]\nDownloaded: 287 file(s) [attempted 287/5685 = 5%]\nDownloaded: 475 file(s) [attempted 475/5685 = 8%]\nDownloaded: 708 file(s) [attempted 708/5685 = 12%]\nDownloaded: 844 file(s) [attempted 844/5685 = 14%]\nDownloaded: 1023 file(s) [attempted 1023/5685 = 17%]\nDownloaded: 1225 file(s) [attempted 1225/5685 = 21%]\nDownloaded: 1407 file(s) [attempted 1407/5685 = 24%]\nDownloaded: 1589 file(s) [attempted 1589/5685 = 27%]\nDownloaded: 1893 file(s) [attempted 1893/5685 = 33%]\nDownloaded: 2223 file(s) [attempted 2223/5685 = 39%]\nDownloaded: 2566 file(s) [attempted 2566/5685 = 45%]\nDownloaded: 2911 file(s) [attempted 2911/5685 = 51%]\nDownloaded: 3254 file(s) [attempted 3254/5685 = 57%]\nDownloaded: 3592 file(s) [attempted 3592/5685 = 63%]\nDownloaded: 3929 file(s) [attempted 3929/5685 = 69%]\nDownloaded: 4258 file(s) [attempted 4258/5685 = 74%]\nDownloaded: 4570 file(s) [attempted 4570/5685 = 80%]\nDownloaded: 4881 file(s) [attempted 4881/5685 = 85%]\nDownloaded: 5206 file(s) [attempted 5206/5685 = 91%]\nDownloaded: 5527 file(s) [attempted 5527/5685 = 97%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 83 ms\nCompleted successfully!\nℹ [1458/1498] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1497/1498] Built dowker_space.Lemmas.L0076a\n✔ [1498/1498] Built dowker_space.Lemmas.L0068a\nBuild completed successfully.\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  7.17M      0                              0\n100  1.03M 100  1.03M   0      0  7.16M      0                              0\n100  1.03M 100  1.03M   0      0  7.16M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 273 file(s) [attempted 273/5685 = 4%]\nDownloaded: 646 file(s) [attempted 646/5685 = 11%]\nDownloaded: 1018 file(s) [attempted 1018/5685 = 17%]\nDownloaded: 1382 file(s) [attempted 1382/5685 = 24%]\nDownloaded: 1754 file(s) [attempted 1754/5685 = 30%]\nDownloaded: 2128 file(s) [attempted 2128/5685 = 37%]\nDownloaded: 2501 file(s) [attempted 2501/5685 = 43%]\nDownloaded: 2878 file(s) [attempted 2878/5685 = 50%]\nDownloaded: 3247 file(s) [attempted 3247/5685 = 57%]\nDownloaded: 3617 file(s) [attempted 3617/5685 = 63%]\nDownloaded: 3983 file(s) [attempted 3983/5685 = 70%]\nDownloaded: 4360 file(s) [attempted 4360/5685 = 76%]\nDownloaded: 4709 file(s) [attempted 4709/5685 = 82%]\nDownloaded: 5070 file(s) [attempted 5070/5685 = 89%]\nDownloaded: 5424 file(s) [attempted 5424/5685 = 95%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
 }
