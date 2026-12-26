@@ -12,20 +12,17 @@ theorem L0076a : L0076a.Stmt.{u} := by
     rw [← isOpen_compl_iff]
     rcases A.eq_empty_or_nonempty with rfl | hne
     · simp
-    · haveI : Countable A := hA.to_subtype
-      haveI : Nonempty A := hne.to_subtype
-      obtain ⟨f, hf⟩ := exists_surjective_nat A
-      have heq : Aᶜ = ⋂ n : ℕ, ({(f n : X)} : Set X)ᶜ := by
+    · obtain ⟨f, rfl⟩ := hA.exists_eq_range hne
+      have heq : (Set.range f)ᶜ = ⋂ n : ℕ, ({f n} : Set X)ᶜ := by
         ext x
-        simp only [Set.mem_compl_iff, Set.mem_iInter, Set.mem_singleton_iff]
+        simp only [Set.mem_compl_iff, Set.mem_range, Set.mem_iInter, Set.mem_singleton_iff]
         constructor
         · intro hx n hxeq
-          exact hx (hxeq ▸ (f n).2)
-        · intro h hxA
-          obtain ⟨n, hn⟩ := hf ⟨x, hxA⟩
-          exact h n (congrArg Subtype.val hn).symm
+          exact hx ⟨n, hxeq.symm⟩
+        · rintro h ⟨n, rfl⟩
+          exact h n rfl
       rw [heq]
-      exact hP (fun n => ({(f n : X)} : Set X)ᶜ) (fun n => isClosed_singleton.isOpen_compl)
+      exact hP (fun n => ({f n} : Set X)ᶜ) (fun n => isClosed_singleton.isOpen_compl)
   refine ⟨hclosed, fun hloc => ?_⟩
   rw [discreteTopology_iff_isOpen_singleton]
   intro x
