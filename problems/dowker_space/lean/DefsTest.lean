@@ -1,5 +1,5 @@
-import Defs
-import Problem
+import dowker_space.Defs
+import dowker_space.Problem
 import Mathlib.Topology.UnitInterval
 
 namespace dowker_space
