@@ -66,8 +66,8 @@ theorem L0036 : L0036.Stmt.{u} := by
       ⋃ (m : Fin (n + 1)), ⋃ (j : Fin (n + 1)), B m.val j.val
     refine ⟨fun n => (C n)ᶜ, ?_, ?_, ?_⟩
     · intro n
-      refine (isClosed_iUnion_of_finite fun m =>
-        isClosed_iUnion_of_finite fun j => hB_closed m.val j.val).isOpen_compl
+      refine (isClosed_iUnion_of_finite fun (m : Fin (n + 1)) =>
+        isClosed_iUnion_of_finite fun (j : Fin (n + 1)) => hB_closed m.val j.val).isOpen_compl
     · intro n x hxF hxC
       simp only [C, Set.mem_iUnion] at hxC
       obtain ⟨m, j, hxB⟩ := hxC
