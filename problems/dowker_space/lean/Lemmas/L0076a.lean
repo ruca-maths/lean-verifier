@@ -24,19 +24,22 @@ theorem L0076a : L0076a.Stmt.{u} := by
       rw [heq]
       exact hP (fun n => ({f n} : Set X)ᶜ) (fun n => isClosed_singleton.isOpen_compl)
   refine ⟨hclosed, fun hloc => ?_⟩
-  rw [discreteTopology_iff_isOpen_singleton]
-  intro x
-  obtain ⟨U, hU_open, hxU, hU_cnt⟩ := hloc x
-  have heq : ({x} : Set X) = U ∩ (U \ {x})ᶜ := by
-    ext y
-    simp only [Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_diff]
-    constructor
-    · rintro rfl
-      exact ⟨hxU, fun h => h.2 rfl⟩
-    · rintro ⟨hyU, h⟩
-      by_contra hne
-      exact h ⟨hyU, hne⟩
-  rw [heq]
-  exact hU_open.inter (hclosed (U \ {x}) (hU_cnt.mono Set.diff_subset)).isOpen_compl
+  have hsing : ∀ x : X, IsOpen ({x} : Set X) := by
+    intro x
+    obtain ⟨U, hU_open, hxU, hU_cnt⟩ := hloc x
+    have heq : ({x} : Set X) = U ∩ (U \ {x})ᶜ := by
+      ext y
+      simp only [Set.mem_singleton_iff, Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_diff]
+      constructor
+      · rintro rfl
+        exact ⟨hxU, fun h => h.2 rfl⟩
+      · rintro ⟨hyU, h⟩
+        by_contra hne
+        exact h ⟨hyU, hne⟩
+    rw [heq]
+    exact hU_open.inter (hclosed (U \ {x}) (hU_cnt.mono Set.diff_subset)).isOpen_compl
+  exact ⟨eq_bot_iff.mpr fun s _ => by
+    rw [← Set.biUnion_of_singleton s]
+    exact isOpen_biUnion fun x _ => hsing x⟩
 
 end dowker_space
