@@ -1,6 +1,6 @@
 {
   "namespace": "dowker_space",
-  "updated_at": "2026-12-27T10:42:00Z",
+  "updated_at": "2026-12-27T12:17:00Z",
   "round": 30,
   "files": {
     "lean/Defs.lean": "c604c7c499563f72eaeaaf02e5ff317af6490b2cc0837054128f727fc2c648ce",
@@ -102,6 +102,7 @@
     "lean/Statements/L0224a.lean": "090bcc3f11bc6b379d2167d46f7b17fcc84e4692335c21f7812704d2115968f8",
     "lean/Statements/L0224b.lean": "02f75af4b083b4f6ac08834635881350d994b3328b2861b7f40d4f5ff44c9eab",
     "lean/Statements/L0224c.lean": "2833ec3ee31842ecfe278fc4d023d1be9de14bde3ccdf589eccb226c04a573b4",
-    "lean/Statements/L0261.lean": "f17d01301ce76c8380809eac6627ccf7b6a8a26ea77edc905e6264303946dba6"
+    "lean/Statements/L0261.lean": "f17d01301ce76c8380809eac6627ccf7b6a8a26ea77edc905e6264303946dba6",
+    "lean/Statements/L0262.lean": "3710da0b043662076d7fddb6941eb24414cd094efef8013b4b74faacf95072c9"
   }
 }
