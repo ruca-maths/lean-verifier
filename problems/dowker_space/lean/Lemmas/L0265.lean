@@ -313,7 +313,7 @@ private lemma L0265_step {X : Type u} [TopologicalSpace X]
     hY_mono := fun k hk => by
       by_cases hkn : k = n
       · subst hkn
-        rw [hY'_eq n le_rfl]
+        rw [hY'_eq k le_rfl]
         dsimp only [Y']
         rw [if_pos rfl]
         exact hYnext_sub
@@ -332,7 +332,7 @@ private lemma L0265_step {X : Type u} [TopologicalSpace X]
     hV_prop := fun k hk => by
       by_cases hkn : k = n
       · subst hkn
-        rw [hY'_eq n le_rfl]
+        rw [hY'_eq k le_rfl]
         dsimp only [V', B']
         rw [if_pos rfl, if_pos rfl]
         exact ⟨hVcurr_open, fun x hx => ⟨hB_sub_V hx, hBcurr_sub hx⟩⟩
