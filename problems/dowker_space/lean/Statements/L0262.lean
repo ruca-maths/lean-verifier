@@ -10,7 +10,7 @@ def L0262.Stmt : Prop :=
     IsDowkerSpace Y →
     (∀ A B : Set Y, IsClosed A → IsClosed B → Disjoint A B → A.Countable ∨ B.Countable) →
     (∀ y : Y, ∃ U : Set Y, IsOpen U ∧ y ∈ U ∧ U.Countable) ∧
-    (let Z : Set Y := Set.univ
+    (let Z : Set Y := Set.univ;
       IsClosed Z ∧
       IsDowkerSpace Z ∧
       ∀ z : Z, ∃ U : Set Z, IsOpen U ∧ z ∈ U ∧ U.Countable)
