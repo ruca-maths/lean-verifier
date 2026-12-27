@@ -1,5 +1,6 @@
 import dowker_space.Statements.L0262
 import dowker_space.Lemmas.L0001
+import dowker_space.Lemmas.L0002
 
 namespace dowker_space
 
@@ -108,24 +109,24 @@ theorem L0262 : L0262.Stmt.{u} := by
       have hg_in_O : ∀ k : ℕ, ∃ x : Y, O x = g k :=
         fun k => h𝒰'_sub (by rw [hg]; exact Set.mem_range_self k)
       choose xseq hxseq using hg_in_O
-      let J : ℕ → Set ℕ := fun m => {k : ℕ | k ≤ m ∧ nx (xseq k) ≤ m}
+      let J : ℕ → Finset ℕ := fun m => (Finset.range (m + 1)).filter (fun k => nx (xseq k) ≤ m)
       let C : ℕ → Set Y := fun m => ⋃ k ∈ J m, closure (O (xseq k))
       let U : ℕ → Set Y := fun m => (C m)ᶜ
       refine ⟨U, ?_, ?_, ?_⟩
       · intro m
-        have hJ_fin : (J m).Finite :=
-          (Set.finite_le_nat m).subset (fun k hk => hk.1)
         have hC_closed : IsClosed (C m) :=
-          hJ_fin.isClosed_biUnion (fun k _ => isClosed_closure)
+          isClosed_biUnion_finset (fun k _ => isClosed_closure)
         exact hC_closed.isOpen_compl
       · intro m y hyF hyC
         rcases Set.mem_iUnion₂.mp hyC with ⟨k, hkJ, hycl⟩
-        have hsub : F m ⊆ F (nx (xseq k)) := hF_anti hkJ.2
+        have hnx_le : nx (xseq k) ≤ m := (Finset.mem_filter.mp hkJ).2
+        have hsub : F m ⊆ F (nx (xseq k)) := hF_anti hnx_le
         have hcl_sub : closure (O (xseq k)) ⊆ (W (xseq k))ᶜ :=
           closure_minimal (hdisj_OW (xseq k)).subset_compl_right (hW_open (xseq k)).isClosed_compl
         exact hcl_sub hycl (hF_W (xseq k) (hsub hyF))
-      · apply Set.eq_empty_of_forall_not_mem
-        intro y hy
+      · ext y
+        simp only [Set.mem_empty_iff_false, iff_false]
+        intro hy
         have hy_cov : y ∈ ⋃₀ 𝒰' := by
           rw [h𝒰'_cover]
           exact Set.mem_univ y
@@ -134,7 +135,10 @@ theorem L0262 : L0262.Stmt.{u} := by
         rcases hV_mem with ⟨k, rfl⟩
         rw [← hxseq k] at hyV
         let m : ℕ := max k (nx (xseq k))
-        have hkJ : k ∈ J m := ⟨le_max_left k (nx (xseq k)), le_max_right k (nx (xseq k))⟩
+        have hkJ : k ∈ J m :=
+          Finset.mem_filter.mpr
+            ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le (le_max_left k (nx (xseq k)))),
+              le_max_right k (nx (xseq k))⟩
         have hyC : y ∈ C m := Set.mem_iUnion₂.mpr ⟨k, hkJ, subset_closure hyV⟩
         exact (Set.mem_iInter.mp hy m) hyC
     · refine ⟨fun _ => ∅, fun _ => isOpen_empty, ?_, by simp⟩
@@ -152,20 +156,8 @@ theorem L0262 : L0262.Stmt.{u} := by
   let toY : Z → Y := Subtype.val
   let ofY : Y → Z := fun y => ⟨y, trivial⟩
   have hofY_cont : Continuous ofY := continuous_id.subtype_mk (fun _ => trivial)
-  haveI : T1Space Z := inferInstance
-  haveI : NormalSpace Z :=
-    { normal := fun s t hs ht hst => by
-        obtain ⟨u', v', hu', hv', hsu', htv', huv'⟩ :=
-          normal_separation (hs.preimage hofY_cont) (ht.preimage hofY_cont) (hst.preimage ofY)
-        refine ⟨toY ⁻¹' u', toY ⁻¹' v',
-          hu'.preimage continuous_subtype_val,
-          hv'.preimage continuous_subtype_val,
-          ?_, ?_, huv'.preimage toY⟩
-        · intro ⟨y, _⟩ hz
-          exact hsu' hz
-        · intro ⟨y, _⟩ hz
-          exact htv' hz }
-  have hT4Z : T4Space Z := { toT1Space := inferInstance, toNormalSpace := inferInstance }
+  have hT4Z : T4Space Z := (L0002.{u} Y Z isClosed_univ).2.2 hT4
+  haveI : T4Space Z := hT4Z
   have hNCPZ : ¬ CountablyParacompactSpace Z := by
     intro hCPZ
     apply hNCP
@@ -178,8 +170,9 @@ theorem L0262 : L0262.Stmt.{u} := by
     have hF'_anti : Antitone F' :=
       fun _ _ hmn _ hz => hF_anti hmn hz
     have hF'_empty : (⋂ n, F' n) = ∅ := by
-      apply Set.eq_empty_of_forall_not_mem
-      intro z hz
+      ext z
+      simp only [Set.mem_empty_iff_false, iff_false]
+      intro hz
       have hzY : toY z ∈ ⋂ n, F n :=
         Set.mem_iInter.mpr (fun n => Set.mem_iInter.mp hz n)
       rw [hF_empty] at hzY
@@ -188,8 +181,9 @@ theorem L0262 : L0262.Stmt.{u} := by
     refine ⟨fun n => ofY ⁻¹' (U' n),
       fun n => (hU'_open n).preimage hofY_cont,
       fun n y hy => hF'_sub n hy, ?_⟩
-    apply Set.eq_empty_of_forall_not_mem
-    intro y hy
+    ext y
+    simp only [Set.mem_empty_iff_false, iff_false]
+    intro hy
     have hyZ : ofY y ∈ ⋂ n, U' n :=
       Set.mem_iInter.mpr (fun n => Set.mem_iInter.mp hy n)
     rw [hU'_empty] at hyZ
@@ -197,8 +191,14 @@ theorem L0262 : L0262.Stmt.{u} := by
   have hlocZ : ∀ z : Z, ∃ U : Set Z, IsOpen U ∧ z ∈ U ∧ U.Countable := by
     intro z
     obtain ⟨V, hV_open, hzV, hV_count⟩ := hloc z.1
+    haveI : Countable V := hV_count.to_subtype
+    haveI : Countable ↥(toY ⁻¹' V) :=
+      Function.Injective.countable (f := fun w : ↥(toY ⁻¹' V) => (⟨w.1.1, w.2⟩ : V)) (by
+        rintro ⟨⟨a, _⟩, ha⟩ ⟨⟨b, _⟩, hb⟩ h
+        cases h
+        rfl)
     exact ⟨toY ⁻¹' V, hV_open.preimage continuous_subtype_val, hzV,
-      hV_count.preimage Subtype.val_injective⟩
+      Set.to_countable (toY ⁻¹' V)⟩
   exact ⟨isClosed_univ, ⟨hT4Z, hNCPZ⟩, hlocZ⟩
 
 end dowker_space
