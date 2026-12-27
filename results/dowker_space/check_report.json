@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-27T01:43:20.949029+00:00",
+  "timestamp_utc": "2026-12-27T10:51:49.002752+00:00",
   "problem": "dowker_space",
   "ns": "dowker_space",
   "mode": "lemma",
@@ -109,6 +109,7 @@
     "dowker_space.Statements.L0224a",
     "dowker_space.Statements.L0224b",
     "dowker_space.Statements.L0224c",
+    "dowker_space.Statements.L0261",
     "dowker_space.Lemmas.L0001",
     "dowker_space.Lemmas.L0002",
     "dowker_space.Lemmas.L0006",
@@ -203,7 +204,8 @@
     "dowker_space.Lemmas.L0223a",
     "dowker_space.Lemmas.L0224a",
     "dowker_space.Lemmas.L0224b",
-    "dowker_space.Lemmas.L0224c"
+    "dowker_space.Lemmas.L0224c",
+    "dowker_space.Lemmas.L0261"
   ],
   "build_exit_code": 0,
   "lemmas_verified": [
@@ -301,7 +303,8 @@
     "L0223a",
     "L0224a",
     "L0224b",
-    "L0224c"
+    "L0224c",
+    "L0261"
   ],
   "final_verified": false,
   "axioms": {
@@ -769,10 +772,15 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "L0261": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "axioms_ok": true,
   "status": "PASS",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 241 ms\nCompleted successfully!\nℹ [1458/1648] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\nBuild completed successfully.\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  4.89M      0                              0\n100  1.03M 100  1.03M   0      0  4.89M      0                              0\n100  1.03M 100  1.03M   0      0  4.89M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 320 file(s) [attempted 320/5685 = 5%]\nDownloaded: 640 file(s) [attempted 640/5685 = 11%]\nDownloaded: 973 file(s) [attempted 973/5685 = 17%]\nDownloaded: 1317 file(s) [attempted 1317/5685 = 23%]\nDownloaded: 1619 file(s) [attempted 1619/5685 = 28%]\nDownloaded: 1909 file(s) [attempted 1909/5685 = 33%]\nDownloaded: 2318 file(s) [attempted 2318/5685 = 40%]\nDownloaded: 2732 file(s) [attempted 2732/5685 = 48%]\nDownloaded: 3018 file(s) [attempted 3018/5685 = 53%]\nDownloaded: 3254 file(s) [attempted 3254/5685 = 57%]\nDownloaded: 3537 file(s) [attempted 3537/5685 = 62%]\nDownloaded: 3766 file(s) [attempted 3766/5685 = 66%]\nDownloaded: 4106 file(s) [attempted 4106/5685 = 72%]\nDownloaded: 4397 file(s) [attempted 4397/5685 = 77%]\nDownloaded: 4719 file(s) [attempted 4719/5685 = 83%]\nDownloaded: 4918 file(s) [attempted 4918/5685 = 86%]\nDownloaded: 5297 file(s) [attempted 5297/5685 = 93%]\nDownloaded: 5574 file(s) [attempted 5574/5685 = 98%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 90 ms\nCompleted successfully!\nℹ [1458/1650] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1649/1650] Built dowker_space.Statements.L0261\n✔ [1650/1650] Built dowker_space.Lemmas.L0261\nBuild completed successfully.\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  6.24M      0                              0\n100  1.03M 100  1.03M   0      0  6.24M      0                              0\n100  1.03M 100  1.03M   0      0  6.24M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 214 file(s) [attempted 214/5685 = 3%]\nDownloaded: 494 file(s) [attempted 494/5685 = 8%]\nDownloaded: 795 file(s) [attempted 795/5685 = 13%]\nDownloaded: 1073 file(s) [attempted 1073/5685 = 18%]\nDownloaded: 1359 file(s) [attempted 1359/5685 = 23%]\nDownloaded: 1666 file(s) [attempted 1666/5685 = 29%]\nDownloaded: 1982 file(s) [attempted 1982/5685 = 34%]\nDownloaded: 2300 file(s) [attempted 2300/5685 = 40%]\nDownloaded: 2568 file(s) [attempted 2568/5685 = 45%]\nDownloaded: 2841 file(s) [attempted 2841/5685 = 49%]\nDownloaded: 3145 file(s) [attempted 3145/5685 = 55%]\nDownloaded: 3433 file(s) [attempted 3433/5685 = 60%]\nDownloaded: 3728 file(s) [attempted 3728/5685 = 65%]\nDownloaded: 4003 file(s) [attempted 4003/5685 = 70%]\nDownloaded: 4317 file(s) [attempted 4317/5685 = 75%]\nDownloaded: 4621 file(s) [attempted 4621/5685 = 81%]\nDownloaded: 4915 file(s) [attempted 4915/5685 = 86%]\nDownloaded: 5244 file(s) [attempted 5244/5685 = 92%]\nDownloaded: 5576 file(s) [attempted 5576/5685 = 98%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
 }
