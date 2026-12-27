@@ -86,7 +86,7 @@ theorem L0262 : L0262.Stmt.{u} := by
         rw [Set.disjoint_left]
         intro y hy hyF
         rw [Set.mem_singleton_iff] at hy
-        subst hy
+        rw [hy] at hyF
         exact hnx x hyF
       choose O W hO_open hW_open hx_O hF_W hdisj_OW using hsep
       have h𝒰_open : ∀ U ∈ Set.range O, IsOpen U := by
@@ -141,7 +141,7 @@ theorem L0262 : L0262.Stmt.{u} := by
               le_max_right k (nx (xseq k))⟩
         have hyC : y ∈ C m := Set.mem_iUnion₂.mpr ⟨k, hkJ, subset_closure hyV⟩
         exact (Set.mem_iInter.mp hy m) hyC
-    · refine ⟨fun _ => ∅, fun _ => isOpen_empty, ?_, by simp⟩
+    · refine ⟨fun _ => ∅, fun _ => isOpen_empty, ?_, by ext y; exact False.elim (hY ⟨y⟩)⟩
       intro n y _
       exact False.elim (hY ⟨y⟩)
   -- 主結論 第 1 部（S46〜S48）: Y の局所可算性
