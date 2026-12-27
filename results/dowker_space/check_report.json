@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-27T13:19:47.572612+00:00",
+  "timestamp_utc": "2026-12-27T15:54:18.995686+00:00",
   "problem": "dowker_space",
   "ns": "dowker_space",
   "mode": "lemma",
@@ -209,12 +209,586 @@
     "dowker_space.Lemmas.L0261",
     "dowker_space.Lemmas.L0262"
   ],
-  "build_exit_code": 1,
-  "lemmas_verified": [],
+  "build_exit_code": 0,
+  "lemmas_verified": [
+    "L0001",
+    "L0002",
+    "L0006",
+    "L0012",
+    "L0023",
+    "L0032",
+    "L0036",
+    "L0038",
+    "L0049a",
+    "L0053a",
+    "L0059a",
+    "L0059b1",
+    "L0062a1",
+    "L0068a",
+    "L0071a",
+    "L0073a",
+    "L0076a",
+    "L0077a",
+    "L0080a",
+    "L0081a",
+    "L0145a",
+    "L0145b",
+    "L0145c",
+    "L0149a",
+    "L0149b",
+    "L0150a",
+    "L0151a",
+    "L0151b",
+    "L0153a",
+    "L0159a",
+    "L0159b",
+    "L0159c",
+    "L0159d",
+    "L0159f",
+    "L0160a",
+    "L0160b",
+    "L0162a",
+    "L0162b",
+    "L0162c",
+    "L0163a",
+    "L0164a",
+    "L0164b",
+    "L0164c",
+    "L0164d",
+    "L0164e",
+    "L0165a",
+    "L0166a",
+    "L0167a",
+    "L0168a",
+    "L0169a",
+    "L0170a",
+    "L0171a",
+    "L0172a",
+    "L0173a",
+    "L0178a",
+    "L0179a",
+    "L0182a",
+    "L0183a",
+    "L0184a",
+    "L0184b",
+    "L0186a",
+    "L0193a",
+    "L0193b",
+    "L0194a",
+    "L0195a",
+    "L0196a",
+    "L0198a",
+    "L0199a",
+    "L0200a",
+    "L0201a",
+    "L0202a",
+    "L0202b",
+    "L0209a",
+    "L0209b",
+    "L0210a",
+    "L0211a",
+    "L0213a",
+    "L0213b",
+    "L0214a",
+    "L0214b",
+    "L0214c",
+    "L0215a",
+    "L0216a",
+    "L0216b",
+    "L0218a",
+    "L0218b",
+    "L0219a",
+    "L0220a",
+    "L0220b",
+    "L0220c",
+    "L0221a",
+    "L0223a",
+    "L0224a",
+    "L0224b",
+    "L0224c",
+    "L0261",
+    "L0262"
+  ],
   "final_verified": false,
-  "axioms": {},
-  "axioms_ok": false,
-  "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 62 ms\nCompleted successfully!\nℹ [1458/1652] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1651/1652] Built dowker_space.Statements.L0262\n✖ [1652/1652] Building dowker_space.Lemmas.L0262\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././dowker_space/Lemmas/L0262.lean -R ./././. -o ././.lake/build/lib/dowker_space/Lemmas/L0262.olean -i ././.lake/build/lib/dowker_space/Lemmas/L0262.ilean -c ././.lake/build/ir/dowker_space/Lemmas/L0262.c --json\nerror: ././././dowker_space/Lemmas/L0262.lean:90:18: unknown identifier 'x'\nerror: ././././dowker_space/Lemmas/L0262.lean:144:53: unsolved goals\nY : Type u\ninst✝ : TopologicalSpace Y\nhP1 : ∀ (A B : Set Y), IsClosed A → IsClosed B → Disjoint A B → A.Countable ∨ B.Countable\nhT4 : T4Space Y\nhNCP : ¬CountablyParacompactSpace Y\nthis : T4Space Y\nhLindelof_of_uncount_pt :\n  ∀ (p : Y),\n    (∀ (U : Set Y), IsOpen U → p ∈ U → ¬U.Countable) →\n      ∀ (𝒰 : Set (Set Y)), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ → ∃ 𝒰' ⊆ 𝒰, 𝒰'.Countable ∧ ⋃₀ 𝒰' = Set.univ\nhLindelof : ∀ (𝒰 : Set (Set Y)), (∀ U ∈ 𝒰, IsOpen U) → ⋃₀ 𝒰 = Set.univ → ∃ 𝒰' ⊆ 𝒰, 𝒰'.Countable ∧ ⋃₀ 𝒰' = Set.univ\nF : ℕ → Set Y\nhF_closed : ∀ (n : ℕ), IsClosed (F n)\nhF_anti : Antitone F\nhF_empty : ⋂ n, F n = ∅\nhY : ¬Nonempty Y\n⊢ ⋂ n, ∅ = ∅\nerror: Lean exited with code 1\nSome required builds logged failures:\n- dowker_space.Lemmas.L0262\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  3.52M      0                              0\n100  1.03M 100  1.03M   0      0  3.52M      0                              0\n100  1.03M 100  1.03M   0      0  3.52M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 322 file(s) [attempted 322/5685 = 5%]\nDownloaded: 657 file(s) [attempted 657/5685 = 11%]\nDownloaded: 883 file(s) [attempted 883/5685 = 15%]\nDownloaded: 1185 file(s) [attempted 1185/5685 = 20%]\nDownloaded: 1367 file(s) [attempted 1367/5685 = 24%]\nDownloaded: 1660 file(s) [attempted 1660/5685 = 29%]\nDownloaded: 1918 file(s) [attempted 1918/5685 = 33%]\nDownloaded: 2230 file(s) [attempted 2230/5685 = 39%]\nDownloaded: 2373 file(s) [attempted 2373/5685 = 41%]\nDownloaded: 2606 file(s) [attempted 2606/5685 = 45%]\nDownloaded: 2845 file(s) [attempted 2845/5685 = 50%]\nDownloaded: 3131 file(s) [attempted 3131/5685 = 55%]\nDownloaded: 3354 file(s) [attempted 3354/5685 = 58%]\nDownloaded: 3581 file(s) [attempted 3581/5685 = 62%]\nDownloaded: 3821 file(s) [attempted 3821/5685 = 67%]\nDownloaded: 4094 file(s) [attempted 4094/5685 = 72%]\nDownloaded: 4316 file(s) [attempted 4316/5685 = 75%]\nDownloaded: 4592 file(s) [attempted 4592/5685 = 80%]\nDownloaded: 4823 file(s) [attempted 4823/5685 = 84%]\nDownloaded: 5175 file(s) [attempted 5175/5685 = 91%]\nDownloaded: 5404 file(s) [attempted 5404/5685 = 95%]\nDownloaded: 5652 file(s) [attempted 5652/5685 = 99%]\nDownloaded: 5683 file(s) [attempted 5683/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+  "axioms": {
+    "L0001": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0002": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0006": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0023": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0032": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0036": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0038": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0049a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0053a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0059a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0059b1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0062a1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0068a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0071a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0073a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0076a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0077a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0080a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0081a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0145a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0145b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0145c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0149a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0149b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0150a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0151a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0151b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0153a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0159a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0159b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0159c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0159d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0159f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0160a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0160b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0162a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0162b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0162c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0163a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0164a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0164b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0164c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0164d": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0164e": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0165a": [],
+    "L0166a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0167a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0168a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0169a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0170a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0171a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0172a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0173a": [
+      "propext",
+      "Quot.sound"
+    ],
+    "L0178a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0179a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0182a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0183a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0184a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0184b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0186a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0193a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0193b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0194a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0195a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0196a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0198a": [
+      "propext",
+      "Classical.choice"
+    ],
+    "L0199a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0200a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0201a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0202a": [],
+    "L0202b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0209a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0209b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0210a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0211a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0213a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0213b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0214a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0214b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0214c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0215a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0216a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0216b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0218a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0218b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0219a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0220a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0220b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0220c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0221a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0223a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0224a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0224b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0224c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0261": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0262": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "axioms_ok": true,
+  "status": "PASS",
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 94 ms\nCompleted successfully!\nℹ [1458/1652] Replayed dowker_space.DefsTest\ninfo: ././././dowker_space/DefsTest.lean:8:0: MainStatement : Prop\n✔ [1652/1652] Built dowker_space.Lemmas.L0262\nBuild completed successfully.\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  6.16M      0                              0\n100  1.03M 100  1.03M   0      0  6.16M      0                              0\n100  1.03M 100  1.03M   0      0  6.16M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 87 file(s) [attempted 87/5685 = 1%]\nDownloaded: 230 file(s) [attempted 230/5685 = 4%]\nDownloaded: 404 file(s) [attempted 404/5685 = 7%]\nDownloaded: 574 file(s) [attempted 574/5685 = 10%]\nDownloaded: 743 file(s) [attempted 743/5685 = 13%]\nDownloaded: 921 file(s) [attempted 921/5685 = 16%]\nDownloaded: 1095 file(s) [attempted 1095/5685 = 19%]\nDownloaded: 1258 file(s) [attempted 1258/5685 = 22%]\nDownloaded: 1430 file(s) [attempted 1430/5685 = 25%]\nDownloaded: 1603 file(s) [attempted 1603/5685 = 28%]\nDownloaded: 1770 file(s) [attempted 1770/5685 = 31%]\nDownloaded: 1939 file(s) [attempted 1939/5685 = 34%]\nDownloaded: 2110 file(s) [attempted 2110/5685 = 37%]\nDownloaded: 2275 file(s) [attempted 2275/5685 = 40%]\nDownloaded: 2447 file(s) [attempted 2447/5685 = 43%]\nDownloaded: 2623 file(s) [attempted 2623/5685 = 46%]\nDownloaded: 2793 file(s) [attempted 2793/5685 = 49%]\nDownloaded: 2959 file(s) [attempted 2959/5685 = 52%]\nDownloaded: 3131 file(s) [attempted 3131/5685 = 55%]\nDownloaded: 3304 file(s) [attempted 3304/5685 = 58%]\nDownloaded: 3480 file(s) [attempted 3480/5685 = 61%]\nDownloaded: 3654 file(s) [attempted 3654/5685 = 64%]\nDownloaded: 3823 file(s) [attempted 3823/5685 = 67%]\nDownloaded: 3991 file(s) [attempted 3991/5685 = 70%]\nDownloaded: 4164 file(s) [attempted 4164/5685 = 73%]\nDownloaded: 4336 file(s) [attempted 4336/5685 = 76%]\nDownloaded: 4507 file(s) [attempted 4507/5685 = 79%]\nDownloaded: 4685 file(s) [attempted 4685/5685 = 82%]\nDownloaded: 4857 file(s) [attempted 4857/5685 = 85%]\nDownloaded: 5028 file(s) [attempted 5028/5685 = 88%]\nDownloaded: 5200 file(s) [attempted 5200/5685 = 91%]\nDownloaded: 5374 file(s) [attempted 5374/5685 = 94%]\nDownloaded: 5544 file(s) [attempted 5544/5685 = 97%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
 }
