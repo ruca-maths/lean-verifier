@@ -5,6 +5,21 @@ import dowker_space.Lemmas.L0002
 namespace dowker_space
 universe u
 
+/-- In a discrete space, every singleton is open. -/
+private lemma isOpen_singleton_of_discrete
+    {α : Type u} [TopologicalSpace α] (h : DiscreteTopology α) (x : α) :
+    IsOpen ({x} : Set α) :=
+  (eq_bot_iff.mp h.eq_bot) {x} trivial
+
+/-- A space in which every singleton is open has the discrete topology. -/
+private lemma discreteTopology_of_isOpen_singleton
+    {α : Type u} [TopologicalSpace α] (h : ∀ x : α, IsOpen ({x} : Set α)) :
+    DiscreteTopology α :=
+  ⟨eq_bot_iff.mpr fun s _ => by
+    rw [isOpen_iff_forall_mem_open]
+    intro x hx
+    exact ⟨{x}, Set.singleton_subset_iff.mpr hx, h x, Set.mem_singleton x⟩⟩
+
 /-- Finite union of closed sets indexed by a Finset is closed. -/
 private lemma isClosed_biUnion_finset_aux
     {X : Type u} [TopologicalSpace X] {ι : Type*} [DecidableEq ι]
@@ -62,7 +77,7 @@ private lemma isClosed_and_discrete_of_subset
     intro x hxA
     by_cases hxD : x ∈ D
     · have hsing : IsOpen ({⟨x, hxD⟩} : Set ↥D) :=
-        (discreteTopology_iff_isOpen_singleton.mp hD_disc) _
+        isOpen_singleton_of_discrete hD_disc ⟨x, hxD⟩
       rcases isOpen_induced_iff.mp hsing with ⟨O, hO_open, hO_eq⟩
       refine ⟨O, ?_, hO_open, ?_⟩
       · intro y hyO hyA
@@ -76,11 +91,11 @@ private lemma isClosed_and_discrete_of_subset
           rfl
         exact hx_mem
     · exact ⟨Dᶜ, Set.compl_subset_compl.mpr hAD, hD_closed.isOpen_compl, hxD⟩
-  · rw [discreteTopology_iff_isOpen_singleton]
+  · refine discreteTopology_of_isOpen_singleton ?_
     rintro ⟨x, hxA⟩
     have hxD : x ∈ D := hAD hxA
     have hsing : IsOpen ({⟨x, hxD⟩} : Set ↥D) :=
-      (discreteTopology_iff_isOpen_singleton.mp hD_disc) _
+      isOpen_singleton_of_discrete hD_disc ⟨x, hxD⟩
     rcases isOpen_induced_iff.mp hsing with ⟨O, hO_open, hO_eq⟩
     rw [isOpen_induced_iff]
     refine ⟨O, hO_open, ?_⟩
@@ -311,14 +326,14 @@ private lemma exists_closed_discrete_aleph1
         ((¬ ∃ x : ↥D, e x = j) → f j = ∅) ∧
         (∀ i < j, Disjoint (f j) (f i))
     have hstep : ∀ (k : ℕ) (f : ℕ → Set Y), Inv k f →
-        ∃ u : Set Y, Inv (k + 1) (Function.update f k u) := by
+        ∃ u : Set Y, Inv (k + 1) (fun n => if n = k then u else f n) := by
       intro k f hf
       by_cases h_ex : ∃ x : ↥D, e x = k
       · rcases h_ex with ⟨x, hx⟩
         let T : Set Y := (D \ {(x : Y)}) ∪ ⋃ i ∈ Finset.range k, closure (f i)
         have h_diff_closed : IsClosed (D \ {(x : Y)}) := by
           have hsing : IsOpen ({x} : Set ↥D) :=
-            (discreteTopology_iff_isOpen_singleton.mp hD_disc) x
+            isOpen_singleton_of_discrete hD_disc x
           have h_eq : D \ {(x : Y)} = D \ (Subtype.val '' ({x} : Set ↥D)) := by
             simp only [Set.image_singleton]
           rw [h_eq]
@@ -354,7 +369,7 @@ private lemma exists_closed_discrete_aleph1
         intro j hj
         by_cases hjk : j = k
         · subst hjk
-          simp only [Function.update_self]
+          simp only [↓reduceIte]
           refine ⟨hu, ?_, ?_, ?_⟩
           · intro x' hx'
             have h_eq : x' = x := he_inj (hx'.trans hx.symm)
@@ -363,44 +378,45 @@ private lemma exists_closed_discrete_aleph1
           · intro hno
             exact absurd ⟨x, hx⟩ hno
           · intro i hi
-            rw [Function.update_of_ne (Nat.ne_of_lt hi)]
+            simp only [Nat.ne_of_lt hi, ↓reduceIte]
             exact (hcl_u_disj.mono_left subset_closure).mono_right
               (fun y hy => Or.inr (Set.mem_iUnion₂.mpr ⟨i, Finset.mem_range.mpr hi, subset_closure hy⟩))
         · have hlt : j < k := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp hj) hjk
-          simp only [Function.update_of_ne hjk]
+          simp only [hjk, ↓reduceIte]
           refine ⟨(hf j hlt).1, (hf j hlt).2.1, (hf j hlt).2.2.1, ?_⟩
           intro i hi
-          rw [Function.update_of_ne (Nat.ne_of_lt (lt_trans hi hlt))]
+          simp only [Nat.ne_of_lt (lt_trans hi hlt), ↓reduceIte]
           exact (hf j hlt).2.2.2 i hi
       · refine ⟨∅, ?_⟩
         intro j hj
         by_cases hjk : j = k
         · subst hjk
-          simp only [Function.update_self]
+          simp only [↓reduceIte]
           refine ⟨isOpen_empty, ?_, fun _ => rfl, ?_⟩
           · intro x hx
             exact absurd ⟨x, hx⟩ h_ex
           · intro i _
             exact Set.empty_disjoint _
         · have hlt : j < k := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp hj) hjk
-          simp only [Function.update_of_ne hjk]
+          simp only [hjk, ↓reduceIte]
           refine ⟨(hf j hlt).1, (hf j hlt).2.1, (hf j hlt).2.2.1, ?_⟩
           intro i hi
-          rw [Function.update_of_ne (Nat.ne_of_lt (lt_trans hi hlt))]
+          simp only [Nat.ne_of_lt (lt_trans hi hlt), ↓reduceIte]
           exact (hf j hlt).2.2.2 i hi
     let build : (k : ℕ) → { f : ℕ → Set Y // Inv k f } :=
       Nat.rec
         ⟨fun _ => ∅, fun _ hj => absurd hj (Nat.not_lt_zero _)⟩
-        (fun k prev => ⟨Function.update prev.1 k (Classical.choose (hstep k prev.1 prev.2)),
-          Classical.choose_spec (hstep k prev.1 prev.2)⟩)
+        (fun k prev =>
+          ⟨fun n => if n = k then Classical.choose (hstep k prev.1 prev.2) else prev.1 n,
+            Classical.choose_spec (hstep k prev.1 prev.2)⟩)
     have h_agree : ∀ {k₁ k₂ j : ℕ}, k₁ ≤ k₂ → j < k₁ → (build k₂).1 j = (build k₁).1 j := by
       intro k₁ k₂ j hle hj
       induction k₂, hle using Nat.le_induction with
       | base => rfl
       | succ m h ih =>
         have hne : j ≠ m := Nat.ne_of_lt (lt_of_lt_of_le hj h)
-        change Function.update (build m).1 m _ j = (build k₁).1 j
-        rw [Function.update_of_ne hne, ih]
+        change (if j = m then _ else (build m).1 j) = (build k₁).1 j
+        simp only [hne, ↓reduceIte, ih]
     let U : ℕ → Set Y := fun n => (build (n + 1)).1 n
     have hU_open : ∀ n : ℕ, IsOpen (U n) :=
       fun n => ((build (n + 1)).2 n (Nat.lt_succ_self n)).1
@@ -488,12 +504,12 @@ private lemma disjoint_separation_of_strata
       · intro hfin
         rcases Set.mem_iUnion₂.mp hfin with ⟨n, _, hxn⟩
         exact hx (Set.mem_iUnion.mpr ⟨n, hxn⟩)
-    · rw [discreteTopology_iff_isOpen_singleton]
+    · refine discreteTopology_of_isOpen_singleton ?_
       rintro ⟨x, hxU⟩
       rcases Set.mem_iUnion.mp hxU with ⟨n₀, hxn₀⟩
       have hx_not_Y : x ∉ Y (n₀ + 1) := (hD'_sub n₀ hxn₀).2
       have hsing : IsOpen ({⟨x, hxn₀⟩} : Set ↥(D' n₀)) :=
-        (discreteTopology_iff_isOpen_singleton.mp (hD'_disc n₀)) _
+        isOpen_singleton_of_discrete (hD'_disc n₀) ⟨x, hxn₀⟩
       rcases isOpen_induced_iff.mp hsing with ⟨O, hO_open, hO_eq⟩
       let W : Set X := O ∩ (Y (n₀ + 1))ᶜ ∩ (⋃ n ∈ (Finset.range (n₀ + 1)).erase n₀, D' n)ᶜ
       have hW_open : IsOpen W :=
@@ -534,7 +550,7 @@ private lemma disjoint_separation_of_strata
         closure (f j) ∩ Y (j + 1) = ∅ ∧
         (∀ i < j, closure (f j) ∩ closure (f i) = ∅)
     have hstep : ∀ (k : ℕ) (f : ℕ → Set X), Inv k f →
-        ∃ u : Set X, Inv (k + 1) (Function.update f k u) := by
+        ∃ u : Set X, Inv (k + 1) (fun n => if n = k then u else f n) := by
       intro k f hf
       let E : Set X := Y (k + 1) ∪ ⋃ i ∈ Finset.range k, closure (f i)
       have hE_closed : IsClosed E :=
@@ -562,7 +578,7 @@ private lemma disjoint_separation_of_strata
       intro j hj
       by_cases hjk : j = k
       · subst hjk
-        simp only [Function.update_self]
+        simp only [↓reduceIte]
         refine ⟨hu, hDu, ?_, ?_⟩
         · ext x
           simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]
@@ -571,7 +587,7 @@ private lemma disjoint_separation_of_strata
           rw [hcl_u_disj] at hmem
           exact hmem
         · intro i hi
-          rw [Function.update_of_ne (Nat.ne_of_lt hi)]
+          simp only [Nat.ne_of_lt hi, ↓reduceIte]
           ext x
           simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false, not_and]
           intro hxcl hxcli
@@ -580,24 +596,25 @@ private lemma disjoint_separation_of_strata
           rw [hcl_u_disj] at hmem
           exact hmem
       · have hlt : j < k := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp hj) hjk
-        simp only [Function.update_of_ne hjk]
+        simp only [hjk, ↓reduceIte]
         refine ⟨(hf j hlt).1, (hf j hlt).2.1, (hf j hlt).2.2.1, ?_⟩
         intro i hi
-        rw [Function.update_of_ne (Nat.ne_of_lt (lt_trans hi hlt))]
+        simp only [Nat.ne_of_lt (lt_trans hi hlt), ↓reduceIte]
         exact (hf j hlt).2.2.2 i hi
     let build : (k : ℕ) → { f : ℕ → Set X // Inv k f } :=
       Nat.rec
         ⟨fun _ => ∅, fun _ hj => absurd hj (Nat.not_lt_zero _)⟩
-        (fun k prev => ⟨Function.update prev.1 k (Classical.choose (hstep k prev.1 prev.2)),
-          Classical.choose_spec (hstep k prev.1 prev.2)⟩)
+        (fun k prev =>
+          ⟨fun n => if n = k then Classical.choose (hstep k prev.1 prev.2) else prev.1 n,
+            Classical.choose_spec (hstep k prev.1 prev.2)⟩)
     have h_agree : ∀ {k₁ k₂ j : ℕ}, k₁ ≤ k₂ → j < k₁ → (build k₂).1 j = (build k₁).1 j := by
       intro k₁ k₂ j hle hj
       induction k₂, hle using Nat.le_induction with
       | base => rfl
       | succ m h ih =>
         have hne : j ≠ m := Nat.ne_of_lt (lt_of_lt_of_le hj h)
-        change Function.update (build m).1 m _ j = (build k₁).1 j
-        rw [Function.update_of_ne hne, ih]
+        change (if j = m then _ else (build m).1 j) = (build k₁).1 j
+        simp only [hne, ↓reduceIte, ih]
     let V : ℕ → Set X := fun n => (build (n + 1)).1 n
     refine ⟨V, ?_, ?_⟩
     · intro n
@@ -658,11 +675,10 @@ theorem L0267 : L0267.Stmt.{u} := by
     have hF_wit : ∀ U : ℕ → Set X,
         (∀ n : ℕ, IsOpen (U n)) → (∀ n : ℕ, F n ⊆ U n) → (⋂ n : ℕ, U n) ≠ ∅ := by
       intro U hU_open hU_sub
-      apply hF'_wit U hU_open
-      intro n
-      cases n with
-      | zero => exact Set.Subset.trans (Set.subset_univ _) (hU_sub 0)
-      | succ m => exact hU_sub (m + 1)
+      exact Set.nonempty_iff_ne_empty.mp (hF'_wit U hU_open fun n => by
+        cases n with
+        | zero => exact Set.Subset.trans (Set.subset_univ _) (hU_sub 0)
+        | succ m => exact hU_sub (m + 1))
     have hF_dowker : ∀ m : ℕ, IsDowkerSpace ↥(F m) := fun m =>
       ⟨(L0002.{u} X (F m) (hF_closed m)).2.2 hX_t4,
         not_countablyParacompact_of_dowker_witness hF_closed hF_anti hF_inter hF_wit m⟩
@@ -673,6 +689,7 @@ theorem L0267 : L0267.Stmt.{u} := by
           DiscreteTopology ↥Dm ∧
           Cardinal.mk ↥Dm = Cardinal.aleph 1 := by
       intro m
+      haveI : T4Space ↥(F m) := (hF_dowker m).1
       rcases exists_closed_discrete_aleph1 (h_no_cwH (F m) (hF_closed m) (hF_dowker m)) with
         ⟨Dm, hDm_closed, hDm_disc, hDm_card⟩
       refine ⟨Subtype.val '' Dm, ?_, ?_, ?_, ?_⟩
@@ -689,10 +706,10 @@ theorem L0267 : L0267.Stmt.{u} := by
             exact ⟨⟨x, hxF⟩, by rwa [← hS_eq], rfl⟩
         rw [h_eq]
         exact (hF_closed m).inter hS_closed
-      · rw [discreteTopology_iff_isOpen_singleton]
+      · refine discreteTopology_of_isOpen_singleton ?_
         rintro ⟨x, ⟨⟨y, hyF⟩, hyD, rfl⟩⟩
         have hsing : IsOpen ({⟨⟨y, hyF⟩, hyD⟩} : Set ↥Dm) :=
-          (discreteTopology_iff_isOpen_singleton.mp hDm_disc) _
+          isOpen_singleton_of_discrete hDm_disc ⟨⟨y, hyF⟩, hyD⟩
         rcases isOpen_induced_iff.mp hsing with ⟨O1, hO1_open, hO1_eq⟩
         rcases isOpen_induced_iff.mp hO1_open with ⟨O, hO_open, hO_eq⟩
         rw [isOpen_induced_iff]
@@ -751,7 +768,7 @@ theorem L0267 : L0267.Stmt.{u} := by
           let k := r - 1
           have hmk : m ≤ k := Nat.le_sub_one_of_lt hmr
           have hr_pos : 0 < r := Nat.lt_of_le_of_lt (Nat.zero_le m) hmr
-          have hk_succ : k + 1 = r := Nat.sub_add_cancel (Nat.le_of_lt hr_pos)
+          have hk_succ : k + 1 = r := Nat.sub_add_cancel (Nat.succ_le_of_lt hr_pos)
           refine Set.mem_iUnion.mpr ⟨k, ?_⟩
           simp only [hmk, ↓reduceIte, Set.mem_inter_iff, Set.mem_diff, hk_succ]
           exact ⟨hxD, hr_min k (Nat.sub_lt hr_pos Nat.one_pos), hr_spec⟩
