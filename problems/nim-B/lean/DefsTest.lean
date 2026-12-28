@@ -33,9 +33,8 @@ theorem nonvacuity_k5 : ∃ k : ℕ, k ∈ K1 ∧ k ≠ 1 := by
   change padicValNat 2 (5 + 1) % 2 = 1
   have h6 : (5 : ℕ) + 1 = 2 * 3 := by decide
   rw [h6, padicValNat.mul (by decide) (by decide),
-      padicValNat.self (by decide),
-      padicValNat.eq_zero_of_not_dvd (by decide)]
-  decide
+    padicValNat.self (by decide),
+    padicValNat.eq_zero_of_not_dvd (by decide)]
 
 -- K₁ の所属・非所属の確認（k = 1 ∈ K₁, k = 2 ∉ K₁）
 example : (1 : ℕ) ∈ K1 := by
