@@ -5,6 +5,29 @@ import dowker_space.Lemmas.L0002
 namespace dowker_space
 universe u
 
+/-- Finite union of closed sets indexed by a Finset is closed. -/
+private lemma isClosed_biUnion_finset_aux
+    {X : Type u} [TopologicalSpace X] {ι : Type*} [DecidableEq ι]
+    (s : Finset ι) {f : ι → Set X} (hf : ∀ i ∈ s, IsClosed (f i)) :
+    IsClosed (⋃ i ∈ s, f i) := by
+  induction s using Finset.induction_on with
+  | empty =>
+    simp only [Finset.not_mem_empty, Set.iUnion_of_empty, Set.iUnion_empty, isClosed_empty]
+  | insert a s ha ih =>
+    have h_eq : (⋃ i ∈ insert a s, f i) = f a ∪ ⋃ i ∈ s, f i := by
+      ext x
+      simp only [Set.mem_iUnion, Finset.mem_insert, Set.mem_union]
+      constructor
+      · rintro ⟨i, rfl | his, hxi⟩
+        · exact Or.inl hxi
+        · exact Or.inr ⟨i, his, hxi⟩
+      · rintro (hxa | ⟨i, his, hxi⟩)
+        · exact ⟨a, Or.inl rfl, hxa⟩
+        · exact ⟨i, Or.inr his, hxi⟩
+    rw [h_eq]
+    exact (hf a (Finset.mem_insert_self a s)).union
+      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
+
 /-- Closed subspace minus the image of a relatively open subset is closed in the ambient space. -/
 private lemma isClosed_diff_image_isOpen
     {X : Type u} [TopologicalSpace X] {K : Set X} {W : Set ↥K}
@@ -118,7 +141,7 @@ private lemma countablyParacompact_of_countable_closed_cover
   let C : ℕ → Set Z := fun m => ⋃ n ∈ Finset.range (m + 1), K n \ (Subtype.val '' W n m)
   have hC_closed : ∀ m : ℕ, IsClosed (C m) := by
     intro m
-    exact isClosed_biUnion_finset fun n _ =>
+    exact isClosed_biUnion_finset_aux (Finset.range (m + 1)) fun n _ =>
       isClosed_diff_image_isOpen (hK_closed n) (hW_open n m)
   have hFC_disj : ∀ m : ℕ, Disjoint (F m) (C m) := by
     intro m
@@ -301,7 +324,7 @@ private lemma exists_closed_discrete_aleph1
           rw [h_eq]
           exact isClosed_diff_image_isOpen hD_closed hsing
         have hT_closed : IsClosed T :=
-          h_diff_closed.union (isClosed_biUnion_finset fun _ _ => isClosed_closure)
+          h_diff_closed.union (isClosed_biUnion_finset_aux (Finset.range k) fun _ _ => isClosed_closure)
         have hxT_disj : Disjoint ({(x : Y)} : Set Y) T := by
           rw [Set.disjoint_left]
           intro y hy hxT
@@ -342,9 +365,7 @@ private lemma exists_closed_discrete_aleph1
           · intro i hi
             rw [Function.update_of_ne (Nat.ne_of_lt hi)]
             exact (hcl_u_disj.mono_left subset_closure).mono_right
-              (Set.Subset.trans (subset_closure)
-                (Set.Subset.trans (Set.subset_biUnion_of_mem (Finset.mem_range.mpr hi))
-                  Set.subset_union_right))
+              (fun y hy => Or.inr (Set.mem_iUnion₂.mpr ⟨i, Finset.mem_range.mpr hi, subset_closure hy⟩))
         · have hlt : j < k := Nat.lt_of_le_of_ne (Nat.lt_succ_iff.mp hj) hjk
           simp only [Function.update_of_ne hjk]
           refine ⟨(hf j hlt).1, (hf j hlt).2.1, (hf j hlt).2.2.1, ?_⟩
@@ -374,11 +395,11 @@ private lemma exists_closed_discrete_aleph1
           Classical.choose_spec (hstep k prev.1 prev.2)⟩)
     have h_agree : ∀ {k₁ k₂ j : ℕ}, k₁ ≤ k₂ → j < k₁ → (build k₂).1 j = (build k₁).1 j := by
       intro k₁ k₂ j hle hj
-      induction hle with
-      | refl => rfl
-      | step h ih =>
-        have hne : j ≠ _ := Nat.ne_of_lt (lt_of_lt_of_le hj h)
-        change Function.update (build _).1 _ _ j = (build k₁).1 j
+      induction k₂, hle using Nat.le_induction with
+      | base => rfl
+      | succ m h ih =>
+        have hne : j ≠ m := Nat.ne_of_lt (lt_of_lt_of_le hj h)
+        change Function.update (build m).1 m _ j = (build k₁).1 j
         rw [Function.update_of_ne hne, ih]
     let U : ℕ → Set Y := fun n => (build (n + 1)).1 n
     have hU_open : ∀ n : ℕ, IsOpen (U n) :=
@@ -403,13 +424,12 @@ private lemma exists_closed_discrete_aleph1
     rw [Cardinal.aleph_zero] at h
     exact hD_not_cnt (Set.countable_coe_iff.mp (Cardinal.mk_le_aleph0_iff.mp h))
   have h_lt : Cardinal.aleph 0 < Cardinal.mk ↥D := lt_of_not_ge h_not_le0
-  have h1 : Cardinal.aleph 1 = Order.succ (Cardinal.aleph 0) := by
-    simpa using Cardinal.aleph_succ (0 : Ordinal)
-  rw [h1]
+  have h1 : (1 : Ordinal.{u}) = Order.succ 0 := (Ordinal.succ_zero).symm
+  rw [h1, Cardinal.aleph_succ]
   exact Order.succ_le_of_lt h_lt
 
 /-- Lemma 3: Given a decreasing closed exhaustion Y and closed discrete D' n ⊆ Y n \ Y (n+1),
-    ⋃ n D' n is closed discrete and the D' n admit open neighborhoods with pairwise disjoint closures. -/
+    ⋃ n D' n is closed discrete and the D' n have open neighborhoods with pairwise disjoint closures. -/
 private lemma disjoint_separation_of_strata
     {X : Type u} [TopologicalSpace X] [NormalSpace X]
     {Y D' : ℕ → Set X}
@@ -459,7 +479,7 @@ private lemma disjoint_separation_of_strata
       let W : Set X := (Y r)ᶜ ∩ (⋃ n ∈ Finset.range r, D' n)ᶜ
       have hW_open : IsOpen W :=
         (hY_closed r).isOpen_compl.inter
-          (isClosed_biUnion_finset fun n _ => hD'_closed n).isOpen_compl
+          (isClosed_biUnion_finset_aux (Finset.range r) fun n _ => hD'_closed n).isOpen_compl
       refine ⟨W, ?_, hW_open, hxYr, ?_⟩
       · intro y hyW hyU
         have hmem : y ∈ (⋃ n : ℕ, D' n) ∩ (Y r)ᶜ := ⟨hyU, hyW.1⟩
@@ -478,7 +498,7 @@ private lemma disjoint_separation_of_strata
       let W : Set X := O ∩ (Y (n₀ + 1))ᶜ ∩ (⋃ n ∈ (Finset.range (n₀ + 1)).erase n₀, D' n)ᶜ
       have hW_open : IsOpen W :=
         (hO_open.inter (hY_closed (n₀ + 1)).isOpen_compl).inter
-          (isClosed_biUnion_finset fun n _ => hD'_closed n).isOpen_compl
+          (isClosed_biUnion_finset_aux ((Finset.range (n₀ + 1)).erase n₀) fun n _ => hD'_closed n).isOpen_compl
       rw [isOpen_induced_iff]
       refine ⟨W, hW_open, ?_⟩
       ext ⟨y, hyU⟩
@@ -518,7 +538,7 @@ private lemma disjoint_separation_of_strata
       intro k f hf
       let E : Set X := Y (k + 1) ∪ ⋃ i ∈ Finset.range k, closure (f i)
       have hE_closed : IsClosed E :=
-        (hY_closed (k + 1)).union (isClosed_biUnion_finset fun _ _ => isClosed_closure)
+        (hY_closed (k + 1)).union (isClosed_biUnion_finset_aux (Finset.range k) fun _ _ => isClosed_closure)
       have hDE_disj : Disjoint (D' k) E := by
         rw [Set.disjoint_left]
         intro x hxD hxE
@@ -572,11 +592,11 @@ private lemma disjoint_separation_of_strata
           Classical.choose_spec (hstep k prev.1 prev.2)⟩)
     have h_agree : ∀ {k₁ k₂ j : ℕ}, k₁ ≤ k₂ → j < k₁ → (build k₂).1 j = (build k₁).1 j := by
       intro k₁ k₂ j hle hj
-      induction hle with
-      | refl => rfl
-      | step h ih =>
-        have hne : j ≠ _ := Nat.ne_of_lt (lt_of_lt_of_le hj h)
-        change Function.update (build _).1 _ _ j = (build k₁).1 j
+      induction k₂, hle using Nat.le_induction with
+      | base => rfl
+      | succ m h ih =>
+        have hne : j ≠ m := Nat.ne_of_lt (lt_of_lt_of_le hj h)
+        change Function.update (build m).1 m _ j = (build k₁).1 j
         rw [Function.update_of_ne hne, ih]
     let V : ℕ → Set X := fun n => (build (n + 1)).1 n
     refine ⟨V, ?_, ?_⟩
@@ -755,9 +775,8 @@ theorem L0267 : L0267.Stmt.{u} := by
         exact Cardinal.mk_le_aleph0_iff.mpr inferInstance
       rw [hD_card m] at h_le0
       have h_lt : Cardinal.aleph 0 < Cardinal.aleph 1 := by
-        have h1 : Cardinal.aleph 1 = Order.succ (Cardinal.aleph 0) := by
-          simpa using Cardinal.aleph_succ (0 : Ordinal)
-        rw [h1]
+        have h1 : (1 : Ordinal.{u}) = Order.succ 0 := (Ordinal.succ_zero).symm
+        rw [h1, Cardinal.aleph_succ]
         exact Order.lt_succ (Cardinal.aleph 0)
       exact not_lt_of_ge h_le0 h_lt
     let pickK : ℕ → ℕ := fun m => Classical.choose (h_exists_k m)
@@ -801,9 +820,8 @@ theorem L0267 : L0267.Stmt.{u} := by
           rw [Cardinal.aleph_zero] at h
           exact (hpickK (nSeq j)).2 (Set.countable_coe_iff.mp (Cardinal.mk_le_aleph0_iff.mp h))
         have h_lt : Cardinal.aleph 0 < Cardinal.mk ↥(D' j) := lt_of_not_ge h_not_le0
-        have h1 : Cardinal.aleph 1 = Order.succ (Cardinal.aleph 0) := by
-          simpa using Cardinal.aleph_succ (0 : Ordinal)
-        rw [h1]
+        have h1 : (1 : Ordinal.{u}) = Order.succ 0 := (Ordinal.succ_zero).symm
+        rw [h1, Cardinal.aleph_succ]
         exact Order.succ_le_of_lt h_lt
     rcases disjoint_separation_of_strata hY_closed hY_anti hY_inter hD'_sub
         (fun j => (hD'_cd j).1) (fun j => (hD'_cd j).2) with
