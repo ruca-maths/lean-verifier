@@ -12,6 +12,7 @@
     "lean/Defs.lean": "2c6d9c0c4ecc4b77ee9762375802b805477293b62542bbb97c4259da123d17c6",
     "lean/Problem.lean": "aaff43787e7c8ad357b3ec08e89012ff67c1672d62cf41b49900c113f2f8b3c1",
     "lean/Check.lean": "50c14f4d189205478df216b5ef7f366678885109e090096c75cdfc7e5172533a",
-    "lean/CheckNeg.lean": "82245171391c4598bd4a3ba6ceb6e6a555eb2fba95658107a13b08d90363cb2e"
+    "lean/CheckNeg.lean": "82245171391c4598bd4a3ba6ceb6e6a555eb2fba95658107a13b08d90363cb2e",
+    "lean/Statements/L0001.lean": "5455d7e6f17682d7ba8fd30e0c7afacccd6331a84606b062aa16669fbc8c3668"
   }
 }
