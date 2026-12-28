@@ -1,5 +1,5 @@
-import Defs
-import Statements.L0001
+import NimD.Defs
+import NimD.Statements.L0001
 
 namespace NimD
 
@@ -139,7 +139,7 @@ private lemma take_eq_of_encodeWindow_eq (k : ℕ) (l1 l2 : List Label)
       | none => rw [hg2] at hfn; simp at hfn
       | some b =>
         rw [hg2] at hfn
-        simp only [Option.map_some, Option.some.injEq] at hfn
+        simp only [Option.map, Option.some.injEq] at hfn
         have ha : LabelBound k a := h1 a (List.mem_of_getElem? hg1)
         have hb : LabelBound k b := h2 b (List.mem_of_getElem? hg2)
         rw [toFinLabel_inj ha hb hfn]
