@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-28T08:57:46.208037+00:00",
+  "problem": "nim-A",
+  "ns": "NimA",
+  "mode": "build",
+  "versions": {
+    "lean": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "mathlib_tag": "v4.14.0"
+  },
+  "freeze_ok": true,
+  "freeze_errors": [],
+  "forbidden_hits": [],
+  "build_targets": [
+    "NimA.Defs",
+    "NimA.Problem",
+    "NimA.DefsTest"
+  ],
+  "build_exit_code": 1,
+  "lemmas_verified": [],
+  "final_verified": false,
+  "axioms": {},
+  "axioms_ok": false,
+  "status": "FAIL",
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 73 ms\nCompleted successfully!\n✖ [851/853] Building NimA.Defs\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././NimA/Defs.lean -R ./././. -o ././.lake/build/lib/NimA/Defs.olean -i ././.lake/build/lib/NimA/Defs.ilean -c ././.lake/build/ir/NimA/Defs.c --json\nerror: ././././NimA/Defs.lean:33:7: failed to synthesize\n  DecidablePred fun x =>\n    match x with\n    | ⟨x, hx⟩ =>\n      let_fun hx' := ⋯;\n      let_fun this := ⋯;\n      match labelAt k (n + 1 - x) with\n      | Label.top => true = true\n      | Label.single q => decide (q = x) = true\n      | Label.bot => false = true\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nwarning: ././././NimA/Defs.lean:41:0: unused `termination_by`, function is not recursive\nerror: ././././NimA/Defs.lean:46:2: failed to synthesize\n  DecidablePred fun x =>\n    match labelAt k (n - x) with\n    | Label.top => true = true\n    | Label.single q => decide (q = x) = true\n    | Label.bot => false = true\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nerror: Lean exited with code 1\nSome required builds logged failures:\n- NimA.Defs\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  5.50M      0                              0\n100  1.03M 100  1.03M   0      0  5.49M      0                              0\n100  1.03M 100  1.03M   0      0  5.49M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 323 file(s) [attempted 323/5685 = 5%]\nDownloaded: 702 file(s) [attempted 702/5685 = 12%]\nDownloaded: 1072 file(s) [attempted 1072/5685 = 18%]\nDownloaded: 1415 file(s) [attempted 1415/5685 = 24%]\nDownloaded: 1770 file(s) [attempted 1770/5685 = 31%]\nDownloaded: 2126 file(s) [attempted 2126/5685 = 37%]\nDownloaded: 2478 file(s) [attempted 2478/5685 = 43%]\nDownloaded: 2832 file(s) [attempted 2832/5685 = 49%]\nDownloaded: 3189 file(s) [attempted 3189/5685 = 56%]\nDownloaded: 3538 file(s) [attempted 3538/5685 = 62%]\nDownloaded: 3898 file(s) [attempted 3898/5685 = 68%]\nDownloaded: 4245 file(s) [attempted 4245/5685 = 74%]\nDownloaded: 4601 file(s) [attempted 4601/5685 = 80%]\nDownloaded: 4954 file(s) [attempted 4954/5685 = 87%]\nDownloaded: 5312 file(s) [attempted 5312/5685 = 93%]\nDownloaded: 5682 file(s) [attempted 5682/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+}
