@@ -1,6 +1,5 @@
 import dowker_space.Defs
 import Mathlib.SetTheory.Cardinal.Aleph
-import Mathlib.Topology.Separation.Regular
 
 namespace dowker_space
 universe u
