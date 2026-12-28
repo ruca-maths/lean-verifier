@@ -1,0 +1,26 @@
+{
+  "timestamp_utc": "2026-12-28T08:47:34.376637+00:00",
+  "problem": "nim-B",
+  "ns": "NimB",
+  "mode": "build",
+  "versions": {
+    "lean": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
+    "mathlib_tag": "v4.14.0"
+  },
+  "freeze_ok": true,
+  "freeze_errors": [],
+  "forbidden_hits": [],
+  "build_targets": [
+    "NimB.Defs",
+    "NimB.Problem",
+    "NimB.DefsTest"
+  ],
+  "build_exit_code": 1,
+  "lemmas_verified": [],
+  "final_verified": false,
+  "axioms": {},
+  "axioms_ok": false,
+  "status": "FAIL",
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 92 ms\nCompleted successfully!\n✔ [5697/5699] Built NimB.Defs\n✔ [5698/5699] Built NimB.Problem\n✖ [5699/5699] Building NimB.DefsTest\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././NimB/DefsTest.lean -R ./././. -o ././.lake/build/lib/NimB/DefsTest.olean -i ././.lake/build/lib/NimB/DefsTest.ilean -c ././.lake/build/ir/NimB/DefsTest.c --json\nerror: ././././NimB/DefsTest.lean:38:2: no goals to be solved\nerror: Lean exited with code 1\nSome required builds logged failures:\n- NimB.DefsTest\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  3.45M      0                              0\n100  1.03M 100  1.03M   0      0  3.45M      0                              0\n100  1.03M 100  1.03M   0      0  3.44M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 96 file(s) [attempted 96/5685 = 1%]\nDownloaded: 266 file(s) [attempted 266/5685 = 4%]\nDownloaded: 449 file(s) [attempted 449/5685 = 7%]\nDownloaded: 639 file(s) [attempted 639/5685 = 11%]\nDownloaded: 826 file(s) [attempted 826/5685 = 14%]\nDownloaded: 1018 file(s) [attempted 1018/5685 = 17%]\nDownloaded: 1204 file(s) [attempted 1204/5685 = 21%]\nDownloaded: 1391 file(s) [attempted 1391/5685 = 24%]\nDownloaded: 1585 file(s) [attempted 1585/5685 = 27%]\nDownloaded: 1772 file(s) [attempted 1772/5685 = 31%]\nDownloaded: 1962 file(s) [attempted 1962/5685 = 34%]\nDownloaded: 2151 file(s) [attempted 2151/5685 = 37%]\nDownloaded: 2336 file(s) [attempted 2336/5685 = 41%]\nDownloaded: 2524 file(s) [attempted 2524/5685 = 44%]\nDownloaded: 2706 file(s) [attempted 2706/5685 = 47%]\nDownloaded: 2896 file(s) [attempted 2896/5685 = 50%]\nDownloaded: 3092 file(s) [attempted 3092/5685 = 54%]\nDownloaded: 3279 file(s) [attempted 3279/5685 = 57%]\nDownloaded: 3465 file(s) [attempted 3465/5685 = 60%]\nDownloaded: 3654 file(s) [attempted 3654/5685 = 64%]\nDownloaded: 3846 file(s) [attempted 3846/5685 = 67%]\nDownloaded: 4027 file(s) [attempted 4027/5685 = 70%]\nDownloaded: 4216 file(s) [attempted 4216/5685 = 74%]\nDownloaded: 4403 file(s) [attempted 4403/5685 = 77%]\nDownloaded: 4587 file(s) [attempted 4587/5685 = 80%]\nDownloaded: 4777 file(s) [attempted 4777/5685 = 84%]\nDownloaded: 4958 file(s) [attempted 4958/5685 = 87%]\nDownloaded: 5153 file(s) [attempted 5153/5685 = 90%]\nDownloaded: 5346 file(s) [attempted 5346/5685 = 94%]\nDownloaded: 5524 file(s) [attempted 5524/5685 = 97%]\nDownloaded: 5683 file(s) [attempted 5683/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+}
