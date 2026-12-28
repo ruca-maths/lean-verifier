@@ -55,6 +55,7 @@ private lemma collectA_mem_bound (x : ℕ) (l : List Label) (q : ℕ)
       · have hih := ih (x + 1) htail
         simp only [List.length_cons]; omega
     | single r =>
+      dsimp only at hq
       split_ifs at hq with hr
       · simp only [List.mem_cons] at hq
         rcases hq with rfl | htail
@@ -140,8 +141,22 @@ private lemma take_eq_of_encodeWindow_eq (k : ℕ) (l1 l2 : List Label)
       | some b =>
         rw [hg2] at hfn
         simp only [Option.map, Option.some.injEq] at hfn
-        have ha : LabelBound k a := h1 a (List.mem_of_getElem? hg1)
-        have hb : LabelBound k b := h2 b (List.mem_of_getElem? hg2)
+        have mem_of_getElem? : ∀ {l : List Label} {idx : ℕ} {x : Label},
+            l[idx]? = some x → x ∈ l := by
+          intro l
+          induction l with
+          | nil => intro idx x h; cases h
+          | cons y ys ih =>
+            intro idx x h
+            cases idx with
+            | zero =>
+              simp only [List.getElem?_cons_zero, Option.some.injEq] at h
+              exact h ▸ List.Mem.head ys
+            | succ idx =>
+              simp only [List.getElem?_cons_succ] at h
+              exact List.Mem.tail y (ih h)
+        have ha : LabelBound k a := h1 a (mem_of_getElem? hg1)
+        have hb : LabelBound k b := h2 b (mem_of_getElem? hg2)
         rw [toFinLabel_inj ha hb hfn]
   · simp only [if_neg hi]
 
@@ -163,7 +178,7 @@ private lemma LHist_take_add (k i j : ℕ)
     have hstep : stepLabel k (LHist k (i + r)) = stepLabel k (LHist k (j + r)) := by
       unfold stepLabel
       rw [ih]
-    rw [hstep, take_cons_take, take_cons_take, ih]
+    rw [hstep, take_cons_take k _ (LHist k (i + r)), ih, ← take_cons_take]
 
 private lemma L_eq_of_take_eq {k n m : ℕ} (hk : 1 ≤ k)
     (h : (LHist k n).take k = (LHist k m).take k) :
