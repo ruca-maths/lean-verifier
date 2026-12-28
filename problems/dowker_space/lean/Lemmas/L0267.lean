@@ -28,7 +28,7 @@ private lemma isClosed_biUnion_finset_aux
   induction s using Finset.induction_on with
   | empty =>
     simp only [Finset.not_mem_empty, Set.iUnion_of_empty, Set.iUnion_empty, isClosed_empty]
-  | insert a s ha ih =>
+  | @insert a s ha ih =>
     have h_eq : (⋃ i ∈ insert a s, f i) = f a ∪ ⋃ i ∈ s, f i := by
       ext x
       simp only [Set.mem_iUnion, Finset.mem_insert, Set.mem_union]
@@ -108,11 +108,11 @@ private lemma isClosed_and_discrete_of_subset
       exact hy_mem
     · intro hy_eq
       simp only [Set.mem_singleton_iff, Subtype.mk.injEq] at hy_eq
-      subst hy_eq
-      have hx_mem : (⟨x, hxD⟩ : ↥D) ∈ Subtype.val ⁻¹' O := by
+      have hy_mem : (⟨y, hAD hyA⟩ : ↥D) ∈ Subtype.val ⁻¹' O := by
         rw [hO_eq]
-        rfl
-      exact hx_mem
+        simp only [Set.mem_singleton_iff, Subtype.mk.injEq]
+        exact hy_eq
+      exact hy_mem
 
 /-- Part (1): Countable closed sum theorem for countably paracompact normal spaces. -/
 private lemma countablyParacompact_of_countable_closed_cover
@@ -392,7 +392,7 @@ private lemma exists_closed_discrete_aleph1
         by_cases hjk : j = k
         · subst hjk
           simp only [↓reduceIte]
-          refine ⟨isOpen_empty, ?_, fun _ => rfl, ?_⟩
+          refine ⟨isOpen_empty, ?_, fun _ => trivial, ?_⟩
           · intro x hx
             exact absurd ⟨x, hx⟩ h_ex
           · intro i _
@@ -424,16 +424,17 @@ private lemma exists_closed_discrete_aleph1
       fun x => (((build (e x + 1)).2 (e x) (Nat.lt_succ_self (e x))).2.1 x rfl).1
     have hU_disj : ∀ {n m : ℕ}, m < n → Disjoint (U n) (U m) := by
       intro n m hmn
-      have hd := ((build (n + 1)).2 n (Nat.lt_succ_self n)).2.2.2 m hmn
+      have hd : Disjoint (U n) ((build (n + 1)).1 m) :=
+        ((build (n + 1)).2 n (Nat.lt_succ_self n)).2.2.2 m hmn
       have heq : (build (n + 1)).1 m = U m :=
         h_agree (Nat.succ_le_succ (Nat.le_of_lt hmn)) (Nat.lt_succ_self m)
-      simpa only [heq] using hd
-    rcases hD_nosep (fun x => U (e x)) (fun x => ⟨hU_open (e x), hU_mem x⟩) with
-      ⟨x, y, hxy, hndisj⟩
+      rwa [heq] at hd
+    refine hD_nosep (fun x => U (e x)) (fun x => ⟨hU_open (e x), hU_mem x⟩) ?_
+    intro x y hxy
     have he_ne : e x ≠ e y := fun h => hxy (he_inj h)
     rcases lt_or_gt_of_ne he_ne with hlt | hgt
-    · exact hndisj (hU_disj hlt).symm
-    · exact hndisj (hU_disj hgt)
+    · exact (hU_disj hlt).symm
+    · exact hU_disj hgt
   refine ⟨D, hD_closed, hD_disc, le_antisymm hD_le ?_⟩
   have h_not_le0 : ¬ Cardinal.mk ↥D ≤ Cardinal.aleph 0 := by
     intro h
@@ -526,23 +527,24 @@ private lemma disjoint_separation_of_strata
         have hn_eq : n = n₀ := by
           by_contra hne
           exact hyW.2 (Set.mem_iUnion₂.mpr ⟨n, Finset.mem_erase.mpr ⟨hne, hn_range⟩, hyn⟩)
-        subst hn_eq
-        have hy_mem : (⟨y, hyn⟩ : ↥(D' n₀)) ∈ Subtype.val ⁻¹' O := hyW.1.1
+        have hyn₀ : y ∈ D' n₀ := hn_eq ▸ hyn
+        have hy_mem : (⟨y, hyn₀⟩ : ↥(D' n₀)) ∈ Subtype.val ⁻¹' O := hyW.1.1
         rw [hO_eq] at hy_mem
         simp only [Set.mem_singleton_iff, Subtype.mk.injEq] at hy_mem ⊢
         exact hy_mem
       · intro hy_eq
         simp only [Set.mem_singleton_iff, Subtype.mk.injEq] at hy_eq
-        subst hy_eq
-        refine ⟨⟨?_, hx_not_Y⟩, ?_⟩
-        · have hx_mem : (⟨x, hxn₀⟩ : ↥(D' n₀)) ∈ Subtype.val ⁻¹' O := by
-            rw [hO_eq]
-            rfl
-          exact hx_mem
-        · intro hfin
-          rcases Set.mem_iUnion₂.mp hfin with ⟨n, hn_er, hxn⟩
-          have hne : n ≠ n₀ := (Finset.mem_erase.mp hn_er).1
-          exact Set.disjoint_left.mp (h_D'_disj hne) hxn hxn₀
+        have hxW : x ∈ W := by
+          refine ⟨⟨?_, hx_not_Y⟩, ?_⟩
+          · have hx_mem : (⟨x, hxn₀⟩ : ↥(D' n₀)) ∈ Subtype.val ⁻¹' O := by
+              rw [hO_eq]
+              rfl
+            exact hx_mem
+          · intro hfin
+            rcases Set.mem_iUnion₂.mp hfin with ⟨n, hn_er, hxn⟩
+            have hne : n ≠ n₀ := (Finset.mem_erase.mp hn_er).1
+            exact Set.disjoint_left.mp (h_D'_disj hne) hxn hxn₀
+        exact hy_eq.symm ▸ hxW
   · let Inv (k : ℕ) (f : ℕ → Set X) : Prop :=
       ∀ j < k,
         IsOpen (f j) ∧
@@ -726,14 +728,14 @@ theorem L0267 : L0267.Stmt.{u} := by
           exact h2
         · intro hz_eq
           simp only [Set.mem_singleton_iff, Subtype.mk.injEq] at hz_eq
-          subst hz_eq
           have h1 : (⟨⟨y, hyF⟩, hyD⟩ : ↥Dm) ∈ Subtype.val ⁻¹' O1 := by
             rw [hO1_eq]
             rfl
           have h2 : (⟨y, hyF⟩ : ↥(F m)) ∈ Subtype.val ⁻¹' O := by
             rw [hO_eq]
             exact h1
-          exact h2
+          have hyO : y ∈ O := h2
+          exact hz_eq.symm ▸ hyO
       · have h_eqv : ↥Dm ≃ ↥(Subtype.val '' Dm) :=
           Equiv.Set.image Subtype.val Dm Subtype.val_injective
         rw [← Cardinal.mk_congr h_eqv, hDm_card]
