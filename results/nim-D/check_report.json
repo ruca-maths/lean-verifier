@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-28T20:46:31.918603+00:00",
+  "timestamp_utc": "2026-12-28T22:06:33.941717+00:00",
   "problem": "nim-D",
   "ns": "NimD",
   "mode": "lemma",
@@ -15,36 +15,19 @@
     "NimD.Problem",
     "NimD.Statements.L0001",
     "NimD.Statements.L0001a2",
+    "NimD.Statements.L0002",
     "NimD.Statements.L0003",
     "NimD.Lemmas.L0001",
     "NimD.Lemmas.L0001a2",
+    "NimD.Lemmas.L0002",
     "NimD.Lemmas.L0003"
   ],
-  "build_exit_code": 0,
-  "lemmas_verified": [
-    "L0001a2",
-    "L0003"
-  ],
+  "build_exit_code": 1,
+  "lemmas_verified": [],
   "final_verified": false,
-  "axioms": {
-    "L0001": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0001a2": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ],
-    "L0003": [
-      "propext",
-      "Classical.choice",
-      "Quot.sound"
-    ]
-  },
+  "axioms": {},
   "axioms_ok": false,
   "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 91 ms\nCompleted successfully!\n✔ [5703/5704] Built NimD.Statements.L0001a2\n✔ [5704/5704] Built NimD.Lemmas.L0001a2\nBuild completed successfully.\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  7.39M      0                              0\n100  1.03M 100  1.03M   0      0  7.39M      0                              0\n100  1.03M 100  1.03M   0      0  7.38M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 88 file(s) [attempted 88/5685 = 1%]\nDownloaded: 235 file(s) [attempted 235/5685 = 4%]\nDownloaded: 402 file(s) [attempted 402/5685 = 7%]\nDownloaded: 565 file(s) [attempted 565/5685 = 9%]\nDownloaded: 725 file(s) [attempted 725/5685 = 12%]\nDownloaded: 889 file(s) [attempted 889/5685 = 15%]\nDownloaded: 1060 file(s) [attempted 1060/5685 = 18%]\nDownloaded: 1218 file(s) [attempted 1218/5685 = 21%]\nDownloaded: 1383 file(s) [attempted 1383/5685 = 24%]\nDownloaded: 1548 file(s) [attempted 1548/5685 = 27%]\nDownloaded: 1714 file(s) [attempted 1714/5685 = 30%]\nDownloaded: 1881 file(s) [attempted 1881/5685 = 33%]\nDownloaded: 2040 file(s) [attempted 2040/5685 = 35%]\nDownloaded: 2200 file(s) [attempted 2200/5685 = 38%]\nDownloaded: 2360 file(s) [attempted 2360/5685 = 41%]\nDownloaded: 2520 file(s) [attempted 2520/5685 = 44%]\nDownloaded: 2679 file(s) [attempted 2679/5685 = 47%]\nDownloaded: 2841 file(s) [attempted 2841/5685 = 49%]\nDownloaded: 3006 file(s) [attempted 3006/5685 = 52%]\nDownloaded: 3164 file(s) [attempted 3164/5685 = 55%]\nDownloaded: 3322 file(s) [attempted 3322/5685 = 58%]\nDownloaded: 3480 file(s) [attempted 3480/5685 = 61%]\nDownloaded: 3643 file(s) [attempted 3643/5685 = 64%]\nDownloaded: 3805 file(s) [attempted 3805/5685 = 66%]\nDownloaded: 3972 file(s) [attempted 3972/5685 = 69%]\nDownloaded: 4137 file(s) [attempted 4137/5685 = 72%]\nDownloaded: 4297 file(s) [attempted 4297/5685 = 75%]\nDownloaded: 4462 file(s) [attempted 4462/5685 = 78%]\nDownloaded: 4628 file(s) [attempted 4628/5685 = 81%]\nDownloaded: 4787 file(s) [attempted 4787/5685 = 84%]\nDownloaded: 4948 file(s) [attempted 4948/5685 = 87%]\nDownloaded: 5117 file(s) [attempted 5117/5685 = 90%]\nDownloaded: 5284 file(s) [attempted 5284/5685 = 92%]\nDownloaded: 5444 file(s) [attempted 5444/5685 = 95%]\nDownloaded: 5607 file(s) [attempted 5607/5685 = 98%]\nDownloaded: 5684 file(s) [attempted 5684/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 98 ms\nCompleted successfully!\n✔ [5705/5706] Built NimD.Statements.L0002\n✖ [5706/5706] Building NimD.Lemmas.L0002\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././NimD/Lemmas/L0002.lean -R ./././. -o ././.lake/build/lib/NimD/Lemmas/L0002.olean -i ././.lake/build/lib/NimD/Lemmas/L0002.ilean -c ././.lake/build/ir/NimD/Lemmas/L0002.c --json\nerror: ././././NimD/Lemmas/L0002.lean:353:18: unknown identifier 'j'\nerror: ././././NimD/Lemmas/L0002.lean:353:30: unknown identifier 'j'\nwarning: ././././NimD/Lemmas/L0002.lean:383:40: unused variable `hk5`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nerror: ././././NimD/Lemmas/L0002.lean:506:30: unknown identifier 'j'\nerror: ././././NimD/Lemmas/L0002.lean:506:42: unknown identifier 'j'\nerror: ././././NimD/Lemmas/L0002.lean:557:4: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - c ≤ 0\n  b - c + d ≥ 1\n  a ≥ 0\nwhere\n a := ↑k / 8\n b := ↑n % ↑M\n c := ↑n\n d := ↑q * ↑M\nerror: Lean exited with code 1\nSome required builds logged failures:\n- NimD.Lemmas.L0002\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  2.95M      0                              0\n100  1.03M 100  1.03M   0      0  2.95M      0                              0\n100  1.03M 100  1.03M   0      0  2.95M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 156 file(s) [attempted 156/5685 = 2%]\nDownloaded: 379 file(s) [attempted 379/5685 = 6%]\nDownloaded: 617 file(s) [attempted 617/5685 = 10%]\nDownloaded: 861 file(s) [attempted 861/5685 = 15%]\nDownloaded: 1093 file(s) [attempted 1093/5685 = 19%]\nDownloaded: 1306 file(s) [attempted 1306/5685 = 22%]\nDownloaded: 1538 file(s) [attempted 1538/5685 = 27%]\nDownloaded: 1789 file(s) [attempted 1789/5685 = 31%]\nDownloaded: 2042 file(s) [attempted 2042/5685 = 35%]\nDownloaded: 2276 file(s) [attempted 2276/5685 = 40%]\nDownloaded: 2504 file(s) [attempted 2504/5685 = 44%]\nDownloaded: 2763 file(s) [attempted 2763/5685 = 48%]\nDownloaded: 3003 file(s) [attempted 3003/5685 = 52%]\nDownloaded: 3261 file(s) [attempted 3261/5685 = 57%]\nDownloaded: 3460 file(s) [attempted 3460/5685 = 60%]\nDownloaded: 3681 file(s) [attempted 3681/5685 = 64%]\nDownloaded: 3893 file(s) [attempted 3893/5685 = 68%]\nDownloaded: 4112 file(s) [attempted 4112/5685 = 72%]\nDownloaded: 4344 file(s) [attempted 4344/5685 = 76%]\nDownloaded: 4554 file(s) [attempted 4554/5685 = 80%]\nDownloaded: 4782 file(s) [attempted 4782/5685 = 84%]\nDownloaded: 5013 file(s) [attempted 5013/5685 = 88%]\nDownloaded: 5252 file(s) [attempted 5252/5685 = 92%]\nDownloaded: 5500 file(s) [attempted 5500/5685 = 96%]\nDownloaded: 5683 file(s) [attempted 5683/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
 }
