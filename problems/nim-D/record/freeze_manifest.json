@@ -4,15 +4,17 @@
   "protocol": "v2",
   "status": "AUTO_FROZEN",
   "frozen_at": "2026-12-28T18:45:00+09:00",
-  "frozen_by": "lead-003 (INIT Stage A3)",
+  "updated_at": "2026-12-29T01:21:00+09:00",
+  "frozen_by": "lead-003 (INIT Stage A3); L0001 statement added in lead-010",
   "selected_candidate": "Cand1",
   "fidelity_verdict": "一致",
   "formalizer_confidence": 0.88,
-  "compile_status": "pending_ci_static_checked",
+  "compile_status": "pending_ci_L0001",
   "files": {
     "lean/Defs.lean": "bad354fe5e52b19d817d7d771e10dd09c2f571e1e53cf18f0f2ae59c880be1f2",
     "lean/Problem.lean": "89dbaef76e55a5f7a4453b999c8c61046205d8608252a94d466efaeec31df34e",
     "lean/Check.lean": "0a0fb6877cbc499c8157913a72dcf4fa7a39c005604c0c0da497716731228f17",
-    "lean/CheckNeg.lean": "5e376ed516b83f15ed505a57543c862511091061354fd4acfc7839408b596a7e"
+    "lean/CheckNeg.lean": "5e376ed516b83f15ed505a57543c862511091061354fd4acfc7839408b596a7e",
+    "lean/Statements/L0001.lean": "ffe8c6b2508639979ede6c1df92afe3b8c193b5e91553f142df006645746f8b5"
   }
 }
