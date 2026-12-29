@@ -977,7 +977,9 @@ theorem L0004a2 : L0004a2.Stmt := by
       dsimp only [shift]
       split_ifs with h
       · constructor <;> omega
-      · constructor <;> nlinarith
+      · have hmul : (q0 + 1) * T0 k = q0 * T0 k + T0 k := by rw [Nat.add_mul, one_mul]
+        rw [hmul]
+        constructor <;> omega
     have hshift_W : ∀ y : ℕ, P0 k ≤ y → W k (shift y) = W k y := by
       intro y hy1
       dsimp only [shift]
