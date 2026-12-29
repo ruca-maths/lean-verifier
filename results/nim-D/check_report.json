@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-29T01:06:46.297643+00:00",
+  "timestamp_utc": "2026-12-29T01:16:47.377551+00:00",
   "problem": "nim-D",
   "ns": "NimD",
   "mode": "lemma",
@@ -22,12 +22,37 @@
     "NimD.Lemmas.L0002",
     "NimD.Lemmas.L0003"
   ],
-  "build_exit_code": 1,
-  "lemmas_verified": [],
+  "build_exit_code": 0,
+  "lemmas_verified": [
+    "L0001a2",
+    "L0002",
+    "L0003"
+  ],
   "final_verified": false,
-  "axioms": {},
+  "axioms": {
+    "L0001": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0001a2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0002": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "L0003": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
   "axioms_ok": false,
   "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 60 ms\nCompleted successfully!\n✖ [5706/5706] Building NimD.Lemmas.L0002\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././NimD/Lemmas/L0002.lean -R ./././. -o ././.lake/build/lib/NimD/Lemmas/L0002.olean -i ././.lake/build/lib/NimD/Lemmas/L0002.ilean -c ././.lake/build/ir/NimD/Lemmas/L0002.c --json\nerror: ././././NimD/Lemmas/L0002.lean:353:18: unknown identifier 'j'\nerror: ././././NimD/Lemmas/L0002.lean:353:30: unknown identifier 'j'\nwarning: ././././NimD/Lemmas/L0002.lean:383:40: unused variable `hk5`\nnote: this linter can be disabled with `set_option linter.unusedVariables false`\nerror: ././././NimD/Lemmas/L0002.lean:506:30: unknown identifier 'j'\nerror: ././././NimD/Lemmas/L0002.lean:506:42: unknown identifier 'j'\nerror: ././././NimD/Lemmas/L0002.lean:557:4: omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  d ≥ 0\n  c ≥ 0\n  b ≥ 0\n  b - c ≤ 0\n  b - c + d ≥ 1\n  a ≥ 0\nwhere\n a := ↑k / 8\n b := ↑n % ↑M\n c := ↑n\n d := ↑q * ↑M\nerror: Lean exited with code 1\nSome required builds logged failures:\n- NimD.Lemmas.L0002\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  6.91M      0                              0\n100  1.03M 100  1.03M   0      0  6.91M      0                              0\n100  1.03M 100  1.03M   0      0  6.91M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 51 file(s) [attempted 51/5685 = 0%]\nDownloaded: 176 file(s) [attempted 176/5685 = 3%]\nDownloaded: 307 file(s) [attempted 307/5685 = 5%]\nDownloaded: 444 file(s) [attempted 444/5685 = 7%]\nDownloaded: 589 file(s) [attempted 589/5685 = 10%]\nDownloaded: 729 file(s) [attempted 729/5685 = 12%]\nDownloaded: 873 file(s) [attempted 873/5685 = 15%]\nDownloaded: 1022 file(s) [attempted 1022/5685 = 17%]\nDownloaded: 1164 file(s) [attempted 1164/5685 = 20%]\nDownloaded: 1306 file(s) [attempted 1306/5685 = 22%]\nDownloaded: 1455 file(s) [attempted 1455/5685 = 25%]\nDownloaded: 1603 file(s) [attempted 1603/5685 = 28%]\nDownloaded: 1750 file(s) [attempted 1750/5685 = 30%]\nDownloaded: 1899 file(s) [attempted 1899/5685 = 33%]\nDownloaded: 2048 file(s) [attempted 2048/5685 = 36%]\nDownloaded: 2187 file(s) [attempted 2187/5685 = 38%]\nDownloaded: 2338 file(s) [attempted 2338/5685 = 41%]\nDownloaded: 2487 file(s) [attempted 2487/5685 = 43%]\nDownloaded: 2636 file(s) [attempted 2636/5685 = 46%]\nDownloaded: 2789 file(s) [attempted 2789/5685 = 49%]\nDownloaded: 2936 file(s) [attempted 2936/5685 = 51%]\nDownloaded: 3080 file(s) [attempted 3080/5685 = 54%]\nDownloaded: 3226 file(s) [attempted 3226/5685 = 56%]\nDownloaded: 3375 file(s) [attempted 3375/5685 = 59%]\nDownloaded: 3524 file(s) [attempted 3524/5685 = 61%]\nDownloaded: 3674 file(s) [attempted 3674/5685 = 64%]\nDownloaded: 3819 file(s) [attempted 3819/5685 = 67%]\nDownloaded: 3961 file(s) [attempted 3961/5685 = 69%]\nDownloaded: 4112 file(s) [attempted 4112/5685 = 72%]\nDownloaded: 4261 file(s) [attempted 4261/5685 = 74%]\nDownloaded: 4407 file(s) [attempted 4407/5685 = 77%]\nDownloaded: 4556 file(s) [attempted 4556/5685 = 80%]\nDownloaded: 4703 file(s) [attempted 4703/5685 = 82%]\nDownloaded: 4854 file(s) [attempted 4854/5685 = 85%]\nDownloaded: 4998 file(s) [attempted 4998/5685 = 87%]\nDownloaded: 5149 file(s) [attempted 5149/5685 = 90%]\nDownloaded: 5296 file(s) [attempted 5296/5685 = 93%]\nDownloaded: 5442 file(s) [attempted 5442/5685 = 95%]\nDownloaded: 5593 file(s) [attempted 5593/5685 = 98%]\nDownloaded: 5683 file(s) [attempted 5683/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 55 ms\nCompleted successfully!\n✔ [5706/5706] Built NimD.Lemmas.L0002\nBuild completed successfully.\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  3.36M      0                              0\n100  1.03M 100  1.03M   0      0  3.36M      0                              0\n100  1.03M 100  1.03M   0      0  3.36M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 348 file(s) [attempted 348/5685 = 6%]\nDownloaded: 696 file(s) [attempted 696/5685 = 12%]\nDownloaded: 994 file(s) [attempted 994/5685 = 17%]\nDownloaded: 1310 file(s) [attempted 1310/5685 = 23%]\nDownloaded: 1629 file(s) [attempted 1629/5685 = 28%]\nDownloaded: 1919 file(s) [attempted 1919/5685 = 33%]\nDownloaded: 2292 file(s) [attempted 2292/5685 = 40%]\nDownloaded: 2618 file(s) [attempted 2618/5685 = 46%]\nDownloaded: 2873 file(s) [attempted 2873/5685 = 50%]\nDownloaded: 3136 file(s) [attempted 3136/5685 = 55%]\nDownloaded: 3419 file(s) [attempted 3419/5685 = 60%]\nDownloaded: 3748 file(s) [attempted 3748/5685 = 65%]\nDownloaded: 3984 file(s) [attempted 3984/5685 = 70%]\nDownloaded: 4300 file(s) [attempted 4300/5685 = 75%]\nDownloaded: 4541 file(s) [attempted 4541/5685 = 79%]\nDownloaded: 4784 file(s) [attempted 4784/5685 = 84%]\nDownloaded: 5064 file(s) [attempted 5064/5685 = 89%]\nDownloaded: 5331 file(s) [attempted 5331/5685 = 93%]\nDownloaded: 5612 file(s) [attempted 5612/5685 = 98%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
 }
