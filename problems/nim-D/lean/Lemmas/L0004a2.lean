@@ -564,7 +564,7 @@ theorem L0004a2 : L0004a2.Stmt := by
     rcases hstep with h1 | h2
     · have heq : n (i + 1) = n i + k + 1 := by
         have := hn_mono (by omega : i < i + 1); omega
-      have hWt := enumOnePos_W k hk3 (i + 1)
+      have hWt : W k (n (i + 1)) = true := enumOnePos_W k hk3 (i + 1)
       rw [heq, hW1] at hWt
       cases hWt
     · exact ⟨hL1, h2⟩
@@ -585,7 +585,8 @@ theorem L0004a2 : L0004a2.Stmt := by
       have hjk : n (i + 1) - n i ≤ k := by omega
       have hf := after_top_W_false k (n i) (n (i + 1) - n i) hj1 hjk (hn_top i)
       have hadd : n i + (n (i + 1) - n i) = n (i + 1) := by omega
-      rw [hadd, enumOnePos_W k hk3 (i + 1)] at hf
+      have hWt : W k (n (i + 1)) = true := enumOnePos_W k hk3 (i + 1)
+      rw [hadd, hWt] at hf
       cases hf
     have hle : n (i + 1) ≤ n i + k + 1 := by
       by_contra hgt
@@ -671,9 +672,8 @@ theorem L0004a2 : L0004a2.Stmt := by
         have hj0 : ¬ j = 0 := by omega
         simp only [hj0, ↓reduceDIte]
         by_cases hjk_eq : j = k
-        · subst hjk_eq
-          simp only [↓reduceIte, decide_eq_true_eq]
-          rw [after_top_single_iff k (n (i + 1)) k (by omega) (le_refl k) (hn_top (i + 1))]
+        · rw [if_pos hjk_eq, decide_eq_true_eq]
+          rw [after_top_single_iff k (n (i + 1)) j hj1 hjk (hn_top (i + 1))]
           intro x hx
           by_contra hne
           have h := (hBD x hne).mp hx
@@ -903,6 +903,7 @@ theorem L0004a2 : L0004a2.Stmt := by
       | zero =>
         have hle := hn_mono.monotone (by omega : i0 ≤ i0 + NS)
         dsimp only [TS]
+        simp only [Nat.add_zero]
         omega
       | succ d ih =>
         have hSeq : S (i0 + d + NS) = S (i0 + d) := hPS_per (i0 + d) (by omega)
@@ -966,8 +967,9 @@ theorem L0004a2 : L0004a2.Stmt := by
     let rem : ℕ := (n i1 - P0 k) % T0 k
     let q0 : ℕ := (n i1 - P0 k) / T0 k
     have hdiv : n i1 - P0 k = q0 * T0 k + rem := by
-      have := Nat.div_add_mod (n i1 - P0 k) (T0 k)
-      linarith
+      have h := Nat.div_add_mod (n i1 - P0 k) (T0 k)
+      rw [Nat.mul_comm] at h
+      exact h.symm
     have hrem_lt : rem < T0 k := Nat.mod_lt _ hT0_pos
     let shift : ℕ → ℕ := fun y =>
       if P0 k + rem ≤ y then y + q0 * T0 k else y + (q0 + 1) * T0 k
