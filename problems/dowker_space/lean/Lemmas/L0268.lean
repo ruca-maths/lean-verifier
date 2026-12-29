@@ -136,7 +136,7 @@ private lemma nfDeriv_succ (X : Type u) [TopologicalSpace X] (α : Ordinal.{u}) 
       (Subtype.val : ↥(L0268.nfDeriv X α) → X) ''
         closure { y : ↥(L0268.nfDeriv X α) | ¬ L0268.IsFirstCountableAt ↥(L0268.nfDeriv X α) y } := by
   unfold L0268.nfDeriv
-  rw [← Ordinal.succ_eq_add_one, Ordinal.limitRecOn_succ]
+  rw [Ordinal.add_one_eq_succ, Ordinal.limitRecOn_succ]
 
 private lemma nfDeriv_limit (X : Type u) [TopologicalSpace X]
     {α : Ordinal.{u}} (hα : Ordinal.IsLimit α) :
@@ -156,7 +156,7 @@ private lemma nfDeriv_isClosed_and_antitone (X : Type u) [TopologicalSpace X] :
     subst hβ0
     exact Set.Subset.rfl
   · intro α ih
-    have hsucc : Order.succ α = α + 1 := Ordinal.succ_eq_add_one α
+    have hsucc : Order.succ α = α + 1 := (Ordinal.add_one_eq_succ α).symm
     rw [hsucc]
     refine ⟨?_, ?_⟩
     · rw [nfDeriv_succ]
@@ -190,21 +190,23 @@ private lemma isLimit_add_omega0 (β : Ordinal.{u}) :
     rw [h0] at hle
     exact not_lt_of_ge hle Ordinal.omega0_pos
   · intro a ha
-    rw [Ordinal.succ_eq_add_one]
+    rw [← Ordinal.add_one_eq_succ]
     rcases lt_or_ge a β with haβ | hβa
     · have h1 : a + 1 ≤ β := by
-        rw [← Ordinal.succ_eq_add_one]
+        rw [Ordinal.add_one_eq_succ]
         exact Order.succ_le_of_lt haβ
-      exact lt_of_le_of_lt h1 (Ordinal.lt_add_of_pos_right β Ordinal.omega0_pos)
+      have hβ_lt : β < β + Ordinal.omega0 := by
+        simpa only [add_zero] using (add_lt_add_iff_left β).mpr Ordinal.omega0_pos
+      exact lt_of_le_of_lt h1 hβ_lt
     · have hadd : β + (a - β) = a := Ordinal.add_sub_cancel_of_le hβa
       have hsub_lt : a - β < Ordinal.omega0 := by
         rw [← hadd] at ha
-        exact (Ordinal.add_lt_add_iff_left β).mp ha
+        exact (add_lt_add_iff_left β).mp ha
       obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp hsub_lt
       have ha_eq : a = β + (n : Ordinal.{u}) := by
         rw [← hadd, hn]
       rw [ha_eq, add_assoc, ← Nat.cast_one, ← Nat.cast_add]
-      exact (Ordinal.add_lt_add_iff_left β).mpr (Ordinal.lt_omega0.mpr ⟨n + 1, rfl⟩)
+      exact (add_lt_add_iff_left β).mpr (Ordinal.lt_omega0.mpr ⟨n + 1, rfl⟩)
 
 private lemma nfDeriv_add_omega0 (X : Type u) [TopologicalSpace X] (β : Ordinal.{u}) :
     L0268.nfDeriv X (β + Ordinal.omega0) =
@@ -215,17 +217,17 @@ private lemma nfDeriv_add_omega0 (X : Type u) [TopologicalSpace X] (β : Ordinal
   constructor
   · intro hx n
     exact hx (β + (n : Ordinal.{u}))
-      ((Ordinal.add_lt_add_iff_left β).mpr (Ordinal.lt_omega0.mpr ⟨n, rfl⟩))
+      ((add_lt_add_iff_left β).mpr (Ordinal.lt_omega0.mpr ⟨n, rfl⟩))
   · intro hx γ hγ
     rcases lt_or_ge γ β with hγβ | hβγ
-    · have hle : γ ≤ β + (0 : Ordinal.{u}) := by
-        rw [add_zero]
+    · have hle : γ ≤ β + ((0 : ℕ) : Ordinal.{u}) := by
+        rw [Nat.cast_zero, add_zero]
         exact le_of_lt hγβ
-      exact (nfDeriv_isClosed_and_antitone X (β + (0 : Ordinal.{u}))).2 γ hle (hx 0)
+      exact (nfDeriv_isClosed_and_antitone X (β + ((0 : ℕ) : Ordinal.{u}))).2 γ hle (hx 0)
     · have hadd : β + (γ - β) = γ := Ordinal.add_sub_cancel_of_le hβγ
       have hsub_lt : γ - β < Ordinal.omega0 := by
         rw [← hadd] at hγ
-        exact (Ordinal.add_lt_add_iff_left β).mp hγ
+        exact (add_lt_add_iff_left β).mp hγ
       obtain ⟨n, hn⟩ := Ordinal.lt_omega0.mp hsub_lt
       have hγ_eq : γ = β + (n : Ordinal.{u}) := by
         rw [← hadd, hn]
@@ -351,7 +353,7 @@ private lemma parta :
     (nfDeriv_isClosed_and_antitone X (α + 1)).1
   have hsub : L0268.nfDeriv X (α + 1) ⊆ L0268.nfDeriv X α :=
     (nfDeriv_isClosed_and_antitone X (α + 1)).2 α (by
-      rw [← Ordinal.succ_eq_add_one]
+      rw [Ordinal.add_one_eq_succ]
       exact Order.le_succ α)
   haveI hT4_Xα1 : T4Space ↥(L0268.nfDeriv X (α + 1)) :=
     (L0002.{u} X (L0268.nfDeriv X (α + 1)) hXα1_closed).2.2 hDowkerX.1
@@ -416,9 +418,11 @@ private lemma parta :
     by_contra hneq
     have hlt : Cardinal.mk ↥(L0268.nfDeriv X (α + 1)) < Cardinal.aleph 1 :=
       lt_of_le_of_ne hle hneq
-    have h1 : (1 : Ordinal.{u}) = Order.succ 0 := by
-      rw [Ordinal.succ_eq_add_one, zero_add]
-    rw [h1, Cardinal.aleph_succ, Cardinal.aleph_zero, Order.lt_succ_iff] at hlt
+    have haleph1 : Cardinal.aleph (1 : Ordinal.{u}) = Order.succ Cardinal.aleph0 := by
+      have h1 : (1 : Ordinal.{u}) = Order.succ 0 := by
+        rw [← Ordinal.add_one_eq_succ, zero_add]
+      rw [h1, Cardinal.aleph_succ, Cardinal.aleph_zero]
+    rw [haleph1, Order.lt_succ_iff] at hlt
     exact hncp (L0261.{u} ↥(L0268.nfDeriv X (α + 1)) hlt)
   exact ⟨hXα1_closed, ⟨hT4_Xα1, hncp⟩, hne, hcard_eq⟩
 
@@ -445,8 +449,8 @@ private lemma partb :
   have hXβ_closed : IsClosed (L0268.nfDeriv X β) :=
     (nfDeriv_isClosed_and_antitone X β).1
   have hXβ_dowker : IsDowkerSpace ↥(L0268.nfDeriv X β) := by
-    have h0 := hD 0
-    simpa only [Nat.cast_zero, add_zero] using h0
+    have heq : β + ((0 : ℕ) : Ordinal.{u}) = β := by rw [Nat.cast_zero, add_zero]
+    exact Eq.mp (congrArg (fun x : Ordinal.{u} => IsDowkerSpace ↥(L0268.nfDeriv X x)) heq) (hD 0)
   have hXlim_closed : IsClosed (L0268.nfDeriv X (β + Ordinal.omega0)) :=
     (nfDeriv_isClosed_and_antitone X (β + Ordinal.omega0)).1
   have hlim_sub : L0268.nfDeriv X (β + Ordinal.omega0) ⊆ L0268.nfDeriv X β :=
@@ -583,9 +587,12 @@ private lemma partb :
         closure { z : ↥(L0268.nfDeriv ↥W (n : Ordinal.{u})) |
           ¬ L0268.IsFirstCountableAt ↥(L0268.nfDeriv ↥W (n : Ordinal.{u})) z } := by
       intro hcl
-      apply y.2.2
-      rw [Nat.cast_succ, nfDeriv_succ]
-      exact ⟨⟨y.1, y.2.1⟩, hcl, rfl⟩
+      have hmem : y.1 ∈ L0268.nfDeriv ↥W ((n : Ordinal.{u}) + 1) :=
+        Eq.mpr (congrArg (fun S : Set ↥W => y.1 ∈ S) (nfDeriv_succ ↥W (n : Ordinal.{u})))
+          ⟨⟨y.1, y.2.1⟩, hcl, rfl⟩
+      have hmem' : y.1 ∈ L0268.nfDeriv ↥W ((n + 1 : ℕ) : Ordinal.{u}) :=
+        Eq.mp (congrArg (fun o : Ordinal.{u} => y.1 ∈ L0268.nfDeriv ↥W o) (Nat.cast_succ n).symm) hmem
+      exact y.2.2 hmem'
     have hy_fc_n : L0268.IsFirstCountableAt ↥(L0268.nfDeriv ↥W (n : Ordinal.{u})) ⟨y.1, y.2.1⟩ := by
       by_contra hnot
       exact hy_not_cl (subset_closure hnot)
