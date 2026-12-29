@@ -2,6 +2,8 @@ import NimB.Defs
 import NimB.Statements.L0004
 
 set_option autoImplicit false
+set_option maxRecDepth 8192
+set_option maxHeartbeats 1000000
 
 namespace NimB
 
@@ -78,19 +80,20 @@ private theorem label_eq_of_revHist_head?_eq {k n₁ n₂ : ℕ}
       cases h
     | cons b bs =>
       rw [h₁, h₂] at h
-      injection h with hab
-      exact hab
+      exact Option.some.inj h
 
-private def win55Ok : Bool :=
-  let h := labelRevHist 55 511
+private def checkWin55 (h : List Label) : Bool :=
   decide ((h.drop 169).take 55 = h.take 55)
 
-private theorem win55_ok : win55Ok = true := by
-  decide
+private theorem checkWin55_spec (h : List Label) (hok : checkWin55 h = true) :
+    (h.drop 169).take 55 = h.take 55 :=
+  of_decide_eq_true hok
+
+private theorem win55_ok : checkWin55 (labelRevHist 55 511) = true := rfl
 
 private theorem win55_take_eq :
     ((labelRevHist 55 511).drop 169).take 55 = (labelRevHist 55 511).take 55 :=
-  of_decide_eq_true win55_ok
+  checkWin55_spec (labelRevHist 55 511) win55_ok
 
 theorem L0004 : L0004.Stmt := by
   intro i hi
