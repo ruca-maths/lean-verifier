@@ -181,8 +181,8 @@ private theorem part1 (k n₀ : ℕ) (hk : 2 ≤ k) (h0 : labelAt k n₀ = .top)
           have hsub1 : n₀ + k + 1 + 1 - 1 = n₀ + k + 1 := by omega
           rw [hsub1] at hw
           rcases hw with ht | hs
-          · exact h1 ht
-          · exact hnot1 hs
+          · exact False.elim (h1 ht)
+          · exact False.elim (hnot1 hs)
         · have hsub2 : n₀ + k + 1 + 1 - x = n₀ + (k + 2 - x) := by omega
           rw [hsub2] at hw
           have hnt := labelAt_add_ne_top_of_top h0 (d := k + 2 - x) (by omega) (by omega)
@@ -253,8 +253,8 @@ private theorem labelAt_eq_of_encode_eq {k n₁ n₂ : ℕ}
     (h : encodeLabel k (labelAt k n₁) = encodeLabel k (labelAt k n₂)) :
     labelAt k n₁ = labelAt k n₂ :=
   encodeLabel_eq_of_bounds
-    (fun q hq => (labelAt_single_bounds hq).2)
-    (fun q hq => (labelAt_single_bounds hq).2)
+    (fun _ hq => (labelAt_single_bounds hq).2)
+    (fun _ hq => (labelAt_single_bounds hq).2)
     h
 
 private def win (k n : ℕ) : Fin k → Fin (k + 3) :=
@@ -363,8 +363,9 @@ private theorem part2 (k : ℕ) (hk : 2 ≤ k) :
     have h1 : i + (n - i) = n := by omega
     have h2 : j + (n - i) = n + (j - i) := by omega
     have hl : labelAt k (n + (j - i)) = labelAt k n := by
-      rw [← h2, ← h1]
-      exact (hper (n - i)).symm
+      have hp := hper (n - i)
+      rw [h1, h2] at hp
+      exact hp.symm
     unfold W
     rw [hl]
   · refine ⟨topSeq k i, ?_, ?_⟩
@@ -374,7 +375,6 @@ private theorem part2 (k : ℕ) (hk : 2 ≤ k) :
       exact Nat.le_trans hmul (hseq i).2
     · unfold W
       rw [(hseq i).1]
-      simp
 
 theorem L0007 : L0007.Stmt :=
   ⟨part1, part2⟩
