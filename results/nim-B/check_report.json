@@ -1,5 +1,5 @@
 {
-  "timestamp_utc": "2026-12-28T18:51:58.569788+00:00",
+  "timestamp_utc": "2026-12-29T08:37:19.165885+00:00",
   "problem": "nim-B",
   "ns": "NimB",
   "mode": "lemma",
@@ -15,11 +15,17 @@
     "NimB.Problem",
     "NimB.DefsTest",
     "NimB.Statements.L0001",
-    "NimB.Lemmas.L0001"
+    "NimB.Statements.L0002",
+    "NimB.Statements.L0003",
+    "NimB.Lemmas.L0001",
+    "NimB.Lemmas.L0002",
+    "NimB.Lemmas.L0003"
   ],
   "build_exit_code": 0,
   "lemmas_verified": [
-    "L0001"
+    "L0001",
+    "L0002",
+    "L0003"
   ],
   "final_verified": false,
   "axioms": {
@@ -27,10 +33,17 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "L0002": [
+      "propext",
+      "Quot.sound"
+    ],
+    "L0003": [
+      "propext"
     ]
   },
   "axioms_ok": true,
   "status": "PASS",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 61 ms\nCompleted successfully!\nBuild completed successfully.\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  6.89M      0                              0\n100  1.03M 100  1.03M   0      0  6.89M      0                              0\n100  1.03M 100  1.03M   0      0  6.89M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 77 file(s) [attempted 77/5685 = 1%]\nDownloaded: 198 file(s) [attempted 198/5685 = 3%]\nDownloaded: 327 file(s) [attempted 327/5685 = 5%]\nDownloaded: 465 file(s) [attempted 465/5685 = 8%]\nDownloaded: 609 file(s) [attempted 609/5685 = 10%]\nDownloaded: 753 file(s) [attempted 753/5685 = 13%]\nDownloaded: 900 file(s) [attempted 900/5685 = 15%]\nDownloaded: 1044 file(s) [attempted 1044/5685 = 18%]\nDownloaded: 1191 file(s) [attempted 1191/5685 = 20%]\nDownloaded: 1338 file(s) [attempted 1338/5685 = 23%]\nDownloaded: 1486 file(s) [attempted 1486/5685 = 26%]\nDownloaded: 1633 file(s) [attempted 1633/5685 = 28%]\nDownloaded: 1782 file(s) [attempted 1782/5685 = 31%]\nDownloaded: 1921 file(s) [attempted 1921/5685 = 33%]\nDownloaded: 2072 file(s) [attempted 2072/5685 = 36%]\nDownloaded: 2221 file(s) [attempted 2221/5685 = 39%]\nDownloaded: 2370 file(s) [attempted 2370/5685 = 41%]\nDownloaded: 2523 file(s) [attempted 2523/5685 = 44%]\nDownloaded: 2670 file(s) [attempted 2670/5685 = 46%]\nDownloaded: 2812 file(s) [attempted 2812/5685 = 49%]\nDownloaded: 2958 file(s) [attempted 2958/5685 = 52%]\nDownloaded: 3107 file(s) [attempted 3107/5685 = 54%]\nDownloaded: 3260 file(s) [attempted 3260/5685 = 57%]\nDownloaded: 3407 file(s) [attempted 3407/5685 = 59%]\nDownloaded: 3560 file(s) [attempted 3560/5685 = 62%]\nDownloaded: 3709 file(s) [attempted 3709/5685 = 65%]\nDownloaded: 3856 file(s) [attempted 3856/5685 = 67%]\nDownloaded: 4002 file(s) [attempted 4002/5685 = 70%]\nDownloaded: 4149 file(s) [attempted 4149/5685 = 72%]\nDownloaded: 4296 file(s) [attempted 4296/5685 = 75%]\nDownloaded: 4441 file(s) [attempted 4441/5685 = 78%]\nDownloaded: 4588 file(s) [attempted 4588/5685 = 80%]\nDownloaded: 4741 file(s) [attempted 4741/5685 = 83%]\nDownloaded: 4888 file(s) [attempted 4888/5685 = 85%]\nDownloaded: 5030 file(s) [attempted 5030/5685 = 88%]\nDownloaded: 5176 file(s) [attempted 5176/5685 = 91%]\nDownloaded: 5327 file(s) [attempted 5327/5685 = 93%]\nDownloaded: 5469 file(s) [attempted 5469/5685 = 96%]\nDownloaded: 5620 file(s) [attempted 5620/5685 = 98%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 169 ms\nCompleted successfully!\n✔ [5702/5705] Built NimB.Statements.L0002\n✔ [5703/5705] Built NimB.Statements.L0003\n✔ [5704/5705] Built NimB.Lemmas.L0003\n✔ [5705/5705] Built NimB.Lemmas.L0002\nBuild completed successfully.\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  6.46M      0                              0\n100  1.03M 100  1.03M   0      0  6.46M      0                              0\n100  1.03M 100  1.03M   0      0  6.46M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 74 file(s) [attempted 74/5685 = 1%]\nDownloaded: 180 file(s) [attempted 180/5685 = 3%]\nDownloaded: 293 file(s) [attempted 293/5685 = 5%]\nDownloaded: 420 file(s) [attempted 420/5685 = 7%]\nDownloaded: 540 file(s) [attempted 540/5685 = 9%]\nDownloaded: 668 file(s) [attempted 668/5685 = 11%]\nDownloaded: 786 file(s) [attempted 786/5685 = 13%]\nDownloaded: 912 file(s) [attempted 912/5685 = 16%]\nDownloaded: 1034 file(s) [attempted 1034/5685 = 18%]\nDownloaded: 1156 file(s) [attempted 1156/5685 = 20%]\nDownloaded: 1283 file(s) [attempted 1283/5685 = 22%]\nDownloaded: 1406 file(s) [attempted 1406/5685 = 24%]\nDownloaded: 1533 file(s) [attempted 1533/5685 = 26%]\nDownloaded: 1650 file(s) [attempted 1650/5685 = 29%]\nDownloaded: 1772 file(s) [attempted 1772/5685 = 31%]\nDownloaded: 1896 file(s) [attempted 1896/5685 = 33%]\nDownloaded: 2016 file(s) [attempted 2016/5685 = 35%]\nDownloaded: 2142 file(s) [attempted 2142/5685 = 37%]\nDownloaded: 2267 file(s) [attempted 2267/5685 = 39%]\nDownloaded: 2391 file(s) [attempted 2391/5685 = 42%]\nDownloaded: 2508 file(s) [attempted 2508/5685 = 44%]\nDownloaded: 2623 file(s) [attempted 2623/5685 = 46%]\nDownloaded: 2747 file(s) [attempted 2747/5685 = 48%]\nDownloaded: 2862 file(s) [attempted 2862/5685 = 50%]\nDownloaded: 2986 file(s) [attempted 2986/5685 = 52%]\nDownloaded: 3108 file(s) [attempted 3108/5685 = 54%]\nDownloaded: 3228 file(s) [attempted 3228/5685 = 56%]\nDownloaded: 3354 file(s) [attempted 3354/5685 = 58%]\nDownloaded: 3476 file(s) [attempted 3476/5685 = 61%]\nDownloaded: 3598 file(s) [attempted 3598/5685 = 63%]\nDownloaded: 3722 file(s) [attempted 3722/5685 = 65%]\nDownloaded: 3842 file(s) [attempted 3842/5685 = 67%]\nDownloaded: 3959 file(s) [attempted 3959/5685 = 69%]\nDownloaded: 4081 file(s) [attempted 4081/5685 = 71%]\nDownloaded: 4207 file(s) [attempted 4207/5685 = 74%]\nDownloaded: 4331 file(s) [attempted 4331/5685 = 76%]\nDownloaded: 4458 file(s) [attempted 4458/5685 = 78%]\nDownloaded: 4584 file(s) [attempted 4584/5685 = 80%]\nDownloaded: 4708 file(s) [attempted 4708/5685 = 82%]\nDownloaded: 4835 file(s) [attempted 4835/5685 = 85%]\nDownloaded: 4954 file(s) [attempted 4954/5685 = 87%]\nDownloaded: 5076 file(s) [attempted 5076/5685 = 89%]\nDownloaded: 5200 file(s) [attempted 5200/5685 = 91%]\nDownloaded: 5324 file(s) [attempted 5324/5685 = 93%]\nDownloaded: 5446 file(s) [attempted 5446/5685 = 95%]\nDownloaded: 5575 file(s) [attempted 5575/5685 = 98%]\nDownloaded: 5683 file(s) [attempted 5683/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\n"
 }
