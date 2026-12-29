@@ -332,6 +332,7 @@ private lemma condD_zero (k : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5) : CondD k 0
     apply L_eq_single_of_mem_iff
     intro y
     rw [mem_collectA_LHist_take]
+    have hsub : j - 1 + 1 - j = 0 := by omega
     constructor
     · rintro ⟨hy1, _, hyj, hlbl⟩
       by_cases hy : y = j
@@ -350,7 +351,6 @@ private lemma condD_zero (k : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5) : CondD k 0
             omega
     · rintro rfl
       refine ⟨hj1, hjk, by omega, Or.inl ?_⟩
-      have hsub : j - 1 + 1 - j = 0 := by omega
       rw [hsub]
       exact hD1
   have hD4 : L k (0 + k + 1) = Label.single ((k + 1) / 2) := by
@@ -380,7 +380,7 @@ private lemma condD_zero (k : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5) : CondD k 0
       exact hD2 ((k + 1) / 2) (by omega) (by omega) (by omega)
   exact ⟨hD1, hD2, hD3, hD4⟩
 
-private lemma condE_of_condD (k s : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5)
+private lemma condE_of_condD (k s : ℕ) (_hk5 : 5 ≤ k) (hk8 : k % 8 = 5)
     (hD : CondD k s) : CondE k (s + k + 2) := by
   rcases hD with ⟨hD1, hD2, hD3, hD4⟩
   have hE1 : L k (s + k + 2) = Label.top := by
@@ -472,6 +472,7 @@ private lemma condD_of_condE (k t : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5)
     apply L_eq_single_of_mem_iff
     intro y
     rw [mem_collectA_LHist_take]
+    have hsub : t + k + 1 + j - 1 + 1 - j = t + k + 1 := by omega
     constructor
     · rintro ⟨hy1, hyk, _, hlbl⟩
       by_cases hy : y = j
@@ -503,7 +504,6 @@ private lemma condD_of_condE (k t : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5)
               omega
     · rintro rfl
       refine ⟨hj1, hjk, by omega, Or.inl ?_⟩
-      have hsub : t + k + 1 + j - 1 + 1 - j = t + k + 1 := by omega
       rw [hsub]
       exact hD1
   have hD4 : L k (t + k + 1 + k + 1) = Label.single ((k + 1) / 2) := by
@@ -554,7 +554,7 @@ private lemma W_mod8_5_iff (k : ℕ) (hk5 : 5 ≤ k) (hk8 : k % 8 = 5) (n : ℕ)
   have hdiv : n = q * M + r := by
     have h := Nat.div_add_mod n M
     rw [Nat.mul_comm] at h
-    omega
+    exact h.symm
   have hrlt : r < M := Nat.mod_lt n (by omega)
   rcases condDE_nat k hk5 hk8 q with ⟨hD, hE⟩
   have hW_iff : W k n = true ↔ L k n = Label.top := by
