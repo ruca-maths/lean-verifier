@@ -39,7 +39,7 @@ def labelAt (k : ℕ) (n : ℕ) : Label :=
           false) = true)
 termination_by n
 decreasing_by
-  exact Nat.sub_lt (Nat.succ_pos _) h.1
+  all_goals exact Nat.sub_lt (Nat.succ_pos _) h.1
 
 /-- 集合 A_k(n) = {x ∈ {1, ..., min(n, k)} | L_k(n - x) ∈ {⊤, x}}（n ≥ 1; n = 0 では ∅） -/
 def moveSet (k n : ℕ) : Finset ℕ :=
