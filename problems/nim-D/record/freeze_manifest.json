@@ -4,12 +4,12 @@
   "protocol": "v2",
   "status": "AUTO_FROZEN",
   "frozen_at": "2026-12-28T18:45:00+09:00",
-  "updated_at": "2026-12-29T16:45:00+09:00",
-  "frozen_by": "lead-003 (INIT Stage A3); L0001 in lead-010; L0003 in lead-012; L0001a2 (replaces L0001Stmt naming) in lead-014; L0002 in lead-015; L0004 in lead-025",
+  "updated_at": "2026-12-29T17:28:00+09:00",
+  "frozen_by": "lead-003 (INIT Stage A3); L0001 in lead-010; L0003 in lead-012; L0001a2 (replaces L0001Stmt naming) in lead-014; L0002 in lead-015; L0004 in lead-025; L0004a2 (replaces L0004 omega scope) in lead-026",
   "selected_candidate": "Cand1",
   "fidelity_verdict": "一致",
   "formalizer_confidence": 0.88,
-  "compile_status": "pending_ci_L0004",
+  "compile_status": "pending_ci_L0004a2",
   "files": {
     "lean/Defs.lean": "bad354fe5e52b19d817d7d771e10dd09c2f571e1e53cf18f0f2ae59c880be1f2",
     "lean/Problem.lean": "89dbaef76e55a5f7a4453b999c8c61046205d8608252a94d466efaeec31df34e",
@@ -19,6 +19,7 @@
     "lean/Statements/L0003.lean": "49d88976ca9dec422f222779c3ddf6ac9c5bca992e499af284bd00448e79eec5",
     "lean/Statements/L0001a2.lean": "df1f25a786ffb9101e36e24ad728ec4739af155beb512549cb2e660d234c2cbd",
     "lean/Statements/L0002.lean": "de21113fff9c3ebd67bc5bcbaebedcaf1a7722136644d6cbc1a1e2038b07024c",
-    "lean/Statements/L0004.lean": "813cae02f0d1f7488e2b9b31bb343e1862b6e65ea3346c2d2febd506e6cfd8d0"
+    "lean/Statements/L0004.lean": "813cae02f0d1f7488e2b9b31bb343e1862b6e65ea3346c2d2febd506e6cfd8d0",
+    "lean/Statements/L0004a2.lean": "c47974290535ef4632d2bb2290bb101963361fd6c972a2c7bac3b6cda1c0ec54"
   }
 }
