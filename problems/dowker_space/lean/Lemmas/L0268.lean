@@ -83,8 +83,8 @@ private def subtypeImageHomeomorph
     obtain ⟨z, _, hz⟩ := y.2
     exact hz ▸ z.2⟩, by
     obtain ⟨z, hzt, hz⟩ := y.2
-    have heq : (⟨y.1, hz ▸ z.2⟩ : ↥B) = z := Subtype.ext hz.symm
-    exact heq ▸ hzt⟩
+    convert hzt using 1
+    exact Subtype.ext hz.symm⟩
   left_inv x := by cases x with | mk val prop => cases val; rfl
   right_inv y := by cases y; rfl
   continuous_toFun := by
@@ -170,7 +170,6 @@ private lemma nfDeriv_isClosed_and_antitone (X : Type u) [TopologicalSpace X] :
       rcases lt_or_eq_of_le hβ with hlt | rfl
       · exact hsub.trans (ih.2 β (Order.lt_succ_iff.mp hlt))
       · rw [hsucc]
-        exact Set.Subset.rfl
   · intro α hα ih
     refine ⟨?_, ?_⟩
     · rw [nfDeriv_limit X hα]
