@@ -33,12 +33,13 @@ def labelAt (k : ℕ) (n : ℕ) : Label :=
   | m + 1 =>
     labelOfFinset <|
       ((Finset.range (min (m + 1) k)).image (· + 1)).filter (fun x =>
-        (if _h : 0 < x ∧ x ≤ m + 1 then
+        (if h : 0 < x ∧ x ≤ m + 1 then
           isWinningMove (labelAt k (m + 1 - x)) x
         else
           false) = true)
 termination_by n
-decreasing_by omega
+decreasing_by
+  exact Nat.sub_lt (Nat.succ_pos _) h.1
 
 /-- 集合 A_k(n) = {x ∈ {1, ..., min(n, k)} | L_k(n - x) ∈ {⊤, x}}（n ≥ 1; n = 0 では ∅） -/
 def moveSet (k n : ℕ) : Finset ℕ :=
