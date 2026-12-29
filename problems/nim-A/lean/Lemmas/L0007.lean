@@ -37,31 +37,31 @@ private theorem labelOfFinset_eq_top_iff (s : Finset ℕ) :
   | succ m =>
     cases m with
     | zero =>
-      simp only [reduceCtorEq, false_iff]
-      intro hs
-      simp [hs] at hc
+      constructor
+      · intro h; cases h
+      · intro hs; subst hs; simp at hc
     | succ m' =>
-      simp only [reduceCtorEq, false_iff]
-      intro hs
-      simp [hs] at hc
+      constructor
+      · intro h; cases h
+      · intro hs; subst hs; simp at hc
 
 private theorem labelOfFinset_eq_single_iff (s : Finset ℕ) (q : ℕ) :
     labelOfFinset s = .single q ↔ s = {q} := by
   unfold labelOfFinset
   cases hc : s.card with
   | zero =>
-    simp only [reduceCtorEq, false_iff]
-    intro hs
-    simp [hs] at hc
+    constructor
+    · intro h; cases h
+    · intro hs; subst hs; simp at hc
   | succ m =>
     cases m with
     | zero =>
       rcases Finset.card_eq_one.mp hc with ⟨a, rfl⟩
       simp
     | succ m' =>
-      simp only [reduceCtorEq, false_iff]
-      intro hs
-      simp [hs] at hc
+      constructor
+      · intro h; cases h
+      · intro hs; subst hs; simp at hc
 
 private theorem mem_implies_labelOfFinset_eq_single_or_bot {s : Finset ℕ} {d : ℕ} (hd : d ∈ s) :
     labelOfFinset s = .single d ∨ labelOfFinset s = .bot := by
@@ -105,7 +105,8 @@ private theorem labelAt_single_bounds {k n q : ℕ} (h : labelAt k n = .single q
     1 ≤ q ∧ q ≤ k := by
   cases n with
   | zero =>
-    simp [labelAt] at h
+    rw [labelAt] at h
+    cases h
   | succ m =>
     rw [labelAt_succ_eq_moveSet, labelOfFinset_eq_single_iff] at h
     have hmem : q ∈ moveSet k (m + 1) := by
@@ -121,24 +122,26 @@ private theorem part1 (k n₀ : ℕ) (hk : 2 ≤ k) (h0 : labelAt k n₀ = .top)
     have heq : n₀ + k + 1 = (n₀ + k) + 1 := by omega
     rw [heq, labelAt_succ_eq_moveSet, labelOfFinset_eq_top_iff]
     ext x
-    simp only [Finset.not_mem_empty, iff_false]
-    intro hx
-    rw [mem_moveSet_iff] at hx
-    rcases hx with ⟨hx1, hxk, hw⟩
-    rw [isWinningMove_eq_true_iff] at hw
-    have hxk' : x ≤ k := by omega
-    have hsub : n₀ + k + 1 - x = n₀ + (k + 1 - x) := by omega
-    rw [hsub] at hw
-    have hnt := labelAt_add_ne_top_of_top h0 (d := k + 1 - x) (by omega) (by omega)
-    rcases hw with ht | hs
-    · rcases hnt with hs' | hb'
-      · rw [ht] at hs'; cases hs'
-      · rw [ht] at hb'; cases hb'
-    · rcases hnt with hs' | hb'
-      · rw [hs] at hs'
-        injection hs' with hdx
-        omega
-      · rw [hs] at hb'; cases hb'
+    constructor
+    · intro hx
+      rw [mem_moveSet_iff] at hx
+      rcases hx with ⟨hx1, hxk, hw⟩
+      rw [isWinningMove_eq_true_iff] at hw
+      have hxk' : x ≤ k := by omega
+      have hsub : n₀ + k + 1 - x = n₀ + (k + 1 - x) := by omega
+      rw [hsub] at hw
+      have hnt := labelAt_add_ne_top_of_top h0 (d := k + 1 - x) (by omega) (by omega)
+      rcases hw with ht | hs
+      · rcases hnt with hs' | hb'
+        · rw [ht] at hs'; cases hs'
+        · rw [ht] at hb'; cases hb'
+      · rcases hnt with hs' | hb'
+        · rw [hs] at hs'
+          injection hs' with hdx
+          omega
+        · rw [hs] at hb'; cases hb'
+    · intro hx
+      simp at hx
   · by_cases h1 : labelAt k (n₀ + k + 1) = .top
     · exact Or.inl h1
     · right
@@ -167,31 +170,33 @@ private theorem part1 (k n₀ : ℕ) (hk : 2 ≤ k) (h0 : labelAt k n₀ = .top)
       have heq2 : n₀ + k + 2 = (n₀ + k + 1) + 1 := by omega
       rw [heq2, labelAt_succ_eq_moveSet, labelOfFinset_eq_top_iff]
       ext x
-      simp only [Finset.not_mem_empty, iff_false]
-      intro hx
-      rw [mem_moveSet_iff] at hx
-      rcases hx with ⟨hx1, hxk, hw⟩
-      rw [isWinningMove_eq_true_iff] at hw
-      have hxk' : x ≤ k := by omega
-      by_cases hx_one : x = 1
-      · subst hx_one
-        have hsub1 : n₀ + k + 1 + 1 - 1 = n₀ + k + 1 := by omega
-        rw [hsub1] at hw
-        rcases hw with ht | hs
-        · exact h1 ht
-        · exact hnot1 hs
-      · have hsub2 : n₀ + k + 1 + 1 - x = n₀ + (k + 2 - x) := by omega
-        rw [hsub2] at hw
-        have hnt := labelAt_add_ne_top_of_top h0 (d := k + 2 - x) (by omega) (by omega)
-        rcases hw with ht | hs
-        · rcases hnt with hs' | hb'
-          · rw [ht] at hs'; cases hs'
-          · rw [ht] at hb'; cases hb'
-        · rcases hnt with hs' | hb'
-          · rw [hs] at hs'
-            injection hs' with hdx
-            omega
-          · rw [hs] at hb'; cases hb'
+      constructor
+      · intro hx
+        rw [mem_moveSet_iff] at hx
+        rcases hx with ⟨hx1, hxk, hw⟩
+        rw [isWinningMove_eq_true_iff] at hw
+        have hxk' : x ≤ k := by omega
+        by_cases hx_one : x = 1
+        · subst hx_one
+          have hsub1 : n₀ + k + 1 + 1 - 1 = n₀ + k + 1 := by omega
+          rw [hsub1] at hw
+          rcases hw with ht | hs
+          · exact h1 ht
+          · exact hnot1 hs
+        · have hsub2 : n₀ + k + 1 + 1 - x = n₀ + (k + 2 - x) := by omega
+          rw [hsub2] at hw
+          have hnt := labelAt_add_ne_top_of_top h0 (d := k + 2 - x) (by omega) (by omega)
+          rcases hw with ht | hs
+          · rcases hnt with hs' | hb'
+            · rw [ht] at hs'; cases hs'
+            · rw [ht] at hb'; cases hb'
+          · rcases hnt with hs' | hb'
+            · rw [hs] at hs'
+              injection hs' with hdx
+              omega
+            · rw [hs] at hb'; cases hb'
+      · intro hx
+        simp at hx
 
 private def encodeLabel (k : ℕ) (l : Label) : Fin (k + 3) :=
   match l with
@@ -203,48 +208,54 @@ private def encodeLabel (k : ℕ) (l : Label) : Fin (k + 3) :=
     else
       ⟨0, by omega⟩
 
-private theorem labelAt_eq_of_encode_eq {k n₁ n₂ : ℕ}
-    (h : encodeLabel k (labelAt k n₁) = encodeLabel k (labelAt k n₂)) :
-    labelAt k n₁ = labelAt k n₂ := by
-  have hb1 : ∀ q, labelAt k n₁ = .single q → q ≤ k := fun q hq => (labelAt_single_bounds hq).2
-  have hb2 : ∀ q, labelAt k n₂ = .single q → q ≤ k := fun q hq => (labelAt_single_bounds hq).2
-  unfold encodeLabel at h
-  cases h1 : labelAt k n₁ with
+private theorem encodeLabel_eq_of_bounds {k : ℕ} {l₁ l₂ : Label}
+    (hb₁ : ∀ q, l₁ = .single q → q ≤ k)
+    (hb₂ : ∀ q, l₂ = .single q → q ≤ k)
+    (h : encodeLabel k l₁ = encodeLabel k l₂) :
+    l₁ = l₂ := by
+  cases l₁ with
   | top =>
-    cases h2 : labelAt k n₂ with
+    cases l₂ with
     | top => rfl
-    | bot => simp [h1, h2] at h
+    | bot =>
+      have hv := congrArg Fin.val h
+      simp [encodeLabel] at hv
     | single q =>
-      have hq := hb2 q h2
-      rw [h1, h2, dif_pos hq] at h
-      simp only [Fin.mk.injEq] at h
-      omega
+      have hq := hb₂ q rfl
+      have hv := congrArg Fin.val h
+      simp [encodeLabel, dif_pos hq] at hv
   | bot =>
-    cases h2 : labelAt k n₂ with
-    | top => simp [h1, h2] at h
+    cases l₂ with
+    | top =>
+      have hv := congrArg Fin.val h
+      simp [encodeLabel] at hv
     | bot => rfl
     | single q =>
-      have hq := hb2 q h2
-      rw [h1, h2, dif_pos hq] at h
-      simp only [Fin.mk.injEq] at h
-      omega
-  | single q1 =>
-    have hq1 := hb1 q1 h1
-    cases h2 : labelAt k n₂ with
+      have hq := hb₂ q rfl
+      have hv := congrArg Fin.val h
+      simp [encodeLabel, dif_pos hq] at hv
+  | single q₁ =>
+    have hq₁ := hb₁ q₁ rfl
+    cases l₂ with
     | top =>
-      rw [h1, h2, dif_pos hq1] at h
-      simp only [Fin.mk.injEq] at h
-      omega
+      have hv := congrArg Fin.val h
+      simp [encodeLabel, dif_pos hq₁] at hv
     | bot =>
-      rw [h1, h2, dif_pos hq1] at h
-      simp only [Fin.mk.injEq] at h
-      omega
-    | single q2 =>
-      have hq2 := hb2 q2 h2
-      rw [h1, h2, dif_pos hq1, dif_pos hq2] at h
-      simp only [Fin.mk.injEq] at h
-      congr 1
-      omega
+      have hv := congrArg Fin.val h
+      simp [encodeLabel, dif_pos hq₁] at hv
+    | single q₂ =>
+      have hq₂ := hb₂ q₂ rfl
+      have hv := congrArg Fin.val h
+      simp only [encodeLabel, dif_pos hq₁, dif_pos hq₂] at hv
+      exact congrArg Label.single (by omega)
+
+private theorem labelAt_eq_of_encode_eq {k n₁ n₂ : ℕ}
+    (h : encodeLabel k (labelAt k n₁) = encodeLabel k (labelAt k n₂)) :
+    labelAt k n₁ = labelAt k n₂ :=
+  encodeLabel_eq_of_bounds
+    (fun q hq => (labelAt_single_bounds hq).2)
+    (fun q hq => (labelAt_single_bounds hq).2)
+    h
 
 private def win (k n : ℕ) : Fin k → Fin (k + 3) :=
   fun r => encodeLabel k (labelAt k (n + r.val))
@@ -278,10 +289,9 @@ private theorem labelAt_add_k_eq {k u v : ℕ} (hk : 1 ≤ k)
 private def topSeq (k : ℕ) : ℕ → ℕ
   | 0 => 0
   | t + 1 =>
-    if labelAt k (topSeq k t + k + 1) = .top then
-      topSeq k t + k + 1
-    else
-      topSeq k t + k + 2
+    match labelAt k (topSeq k t + k + 1) with
+    | .top => topSeq k t + k + 1
+    | _ => topSeq k t + k + 2
 
 private theorem part2 (k : ℕ) (hk : 2 ≤ k) :
     ∃ (P T : ℕ), 1 ≤ T ∧
@@ -319,21 +329,34 @@ private theorem part2 (k : ℕ) (hk : 2 ≤ k) :
     intro t
     induction t with
     | zero =>
-      exact ⟨by simp [topSeq, labelAt], by simp [topSeq]⟩
+      exact ⟨by rw [topSeq, labelAt], by rw [topSeq]; omega⟩
     | succ t ih =>
       rcases ih with ⟨htop, hle⟩
       have hstep := part1 k (topSeq k t) hk htop
-      unfold topSeq
-      split_ifs with h
-      · refine ⟨h, ?_⟩
-        rw [Nat.succ_mul]
+      rw [topSeq]
+      cases h1 : labelAt k (topSeq k t + k + 1) with
+      | top =>
+        dsimp only
+        refine ⟨h1, ?_⟩
+        rw [Nat.add_mul, Nat.one_mul]
         omega
-      · have h2 : labelAt k (topSeq k t + k + 2) = .top := by
-          rcases hstep with h1 | h2
-          · exact absurd h1 h
+      | bot =>
+        dsimp only
+        have h2 : labelAt k (topSeq k t + k + 2) = .top := by
+          rcases hstep with ht | h2
+          · rw [h1] at ht; cases ht
           · exact h2
         refine ⟨h2, ?_⟩
-        rw [Nat.succ_mul]
+        rw [Nat.add_mul, Nat.one_mul]
+        omega
+      | single q =>
+        dsimp only
+        have h2 : labelAt k (topSeq k t + k + 2) = .top := by
+          rcases hstep with ht | h2
+          · rw [h1] at ht; cases ht
+          · exact h2
+        refine ⟨h2, ?_⟩
+        rw [Nat.add_mul, Nat.one_mul]
         omega
   refine ⟨i, j - i, by omega, ?_, ?_⟩
   · intro n hn
@@ -345,10 +368,13 @@ private theorem part2 (k : ℕ) (hk : 2 ≤ k) :
     unfold W
     rw [hl]
   · refine ⟨topSeq k i, ?_, ?_⟩
-    · have hmul : i ≤ i * (k + 1) := Nat.le_mul_of_pos_right i (by omega)
-      exact le_trans hmul (hseq i).2
+    · have hmul : i ≤ i * (k + 1) := by
+        rw [Nat.mul_add, Nat.mul_one]
+        omega
+      exact Nat.le_trans hmul (hseq i).2
     · unfold W
       rw [(hseq i).1]
+      simp
 
 theorem L0007 : L0007.Stmt :=
   ⟨part1, part2⟩
