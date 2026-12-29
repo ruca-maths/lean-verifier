@@ -311,7 +311,8 @@ private lemma after_top_single_iff (k n j : ℕ) (hj1 : 1 ≤ j) (hjk : j ≤ k)
     exact (h y).mp hy
   · intro h y
     refine ⟨h y, ?_⟩
-    rintro rfl
+    intro hyj
+    rw [hyj]
     exact after_top_mem k n j hj1 hjk htop
 
 private lemma exists_gt_W_true (k : ℕ) (hk3 : 3 ≤ k) :
@@ -340,8 +341,8 @@ private lemma exists_gt_W_true (k : ℕ) (hk3 : 3 ≤ k) :
         by_contra hne
         have hlt : M < x := by omega
         exact hWx (hM_after x hlt)
-      subst hxeq
-      cases hW : W k x with
+      rw [hxeq, hM0] at hWx
+      cases hW : W k (m' + 1) with
       | true => rfl
       | false => exact absurd hW hWx
   have hS2 : ∀ n : ℕ, M + 1 ≤ n → ∀ x : ℕ, 1 ≤ x → x ≤ k →
@@ -464,7 +465,7 @@ private lemma enumOnePos_mem_iff (k : ℕ) (hk3 : 3 ≤ k) (x : ℕ) :
   · intro hWx
     have hex : ∃ j : ℕ, x < enumOnePos k hk3 j := by
       refine ⟨x + 1, ?_⟩
-      have hle := (enumOnePos_strictMono k hk3).id_le (x + 1)
+      have hle : x + 1 ≤ enumOnePos k hk3 (x + 1) := (enumOnePos_strictMono k hk3).id_le (x + 1)
       omega
     let j : ℕ := Nat.find hex
     have hj_gt : x < enumOnePos k hk3 j := Nat.find_spec hex
