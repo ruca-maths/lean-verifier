@@ -1620,24 +1620,32 @@ private lemma S17_period_S {ℓ : ℕ} (hℓ : 2 ≤ ℓ) :
         rw [mul_comm]; exact Nat.mul_div_right 6 (Nat.pos_pow_of_pos _ (by decide))
       have ho6 : oddPart 6 = 3 :=
         (v2_and_oddPart_of_decomp (n := 6) (e := 1) (b := 3) (by decide) (by decide)).2
-      simp [PPred, hdiv, ho6, show (3 : ℕ) + 1 = 2 ^ 2 by decide, v2_pow_two]
+      intro hP
+      have hv : v2 (oddPart (6 * sVal ℓ / sVal ℓ) + 1) % 2 = 1 := hP.2
+      rw [hdiv, ho6, show (3 : ℕ) + 1 = 2 ^ 2 by decide, v2_pow_two] at hv
+      exact absurd hv (by decide)
     have hnot_H : ¬ HPred k m ℓ (m + j) := by
       have hEu := hEℓ (m + j) (by omega) (by omega)
       split_ifs at hEu with h1 h2
       · omega
-      · rw [hEu]; exact hnot_P
+      · subst h2; rw [hEu]; exact hnot_P
       · rw [hEu]; exact fun h => hnot_P h.1
     have hS0_mj : SSeq k m 0 (m + j) = false := by
       rw [S0_eq_v2_even hm rfl (by omega) (by omega)]
+      have hvm : v2 m = 2 * ℓ := v2_pow_two (2 * ℓ)
       have hvmj : v2 (m + j) = v2 j :=
-        v2_add_lt (by omega) (by omega) (by simp [m, v2_pow_two, hvj]; omega)
+        v2_add_lt (by omega) (by omega) (by rw [hvm, hvj]; omega)
       rw [hvmj, hvj]; simp [show (2 * ℓ - 1) % 2 = 1 by omega]
     have hSℓ_mj : SSeq k m ℓ (m + j) = false := by
       by_contra hne; push_neg at hne
       exact hnot_H (by simp [HPred, hS0_mj, hne])
-    have hFE := S8_FE hm rfl hfalseℓ (by omega) (by omega)
+    have hFE := S8_FE (u := m) hm rfl hfalseℓ (by omega) (by omega)
     have hm_even : m % 2 = 0 := by omega
-    simp [hFE, hm_even, show m / 2 = j from rfl, hS_j, hSℓ_mj, hS0_m]
+    have hS_j' : SSeq (2 * m - 1) m (ℓ + 1) j = false := hS_j
+    have hSℓ_mj' : SSeq (2 * m - 1) m ℓ (m + j) = false := hSℓ_mj
+    change SSeq (2 * m - 1) m (ℓ + 1) m = SSeq (2 * m - 1) m 0 m
+    rw [hFE, show SSeq (2 * m - 1) m 0 m = true from hS0_m]
+    simp [hm_even, show m / 2 = j from rfl, hS_j', hSℓ_mj']
 
 /-! ### Main theorem `L0007` (S18–S22) -/
 
@@ -1661,7 +1669,7 @@ theorem L0007 : L0007.Stmt := by
     rw [padicValNat.prime_pow]
     omega
   set T := (ℓ + 1) * (k + 1) + 1
-  have hT_pos : 0 < T := by omega
+  have hT_pos : 0 < T := Nat.succ_pos _
   have hg0 : gSeq k m 0 = k + 2 := (gSeq_of_true (S11_S0_m_true hℓ)).1
   have hg_mid : ∀ t : ℕ, 1 ≤ t → t ≤ ℓ → gSeq k m t = k + 1 := fun t ht1 htℓ =>
     (gSeq_of_false (S16_all_E hℓ t ht1 htℓ).2).1
@@ -1673,9 +1681,10 @@ theorem L0007 : L0007.Stmt := by
       | succ t ih =>
         by_cases ht0 : t = 0
         · subst ht0
-          have := (gSeq_of_true (S11_S0_m_true hℓ)).2
-          simp [pSeq] at this ⊢
-          omega
+          have h0 := (gSeq_of_true (S11_S0_m_true hℓ)).2
+          have hp0 : pSeq k m 0 = 0 := rfl
+          rw [h0, hp0]
+          ring
         · have ih' := ih (by omega) (by omega)
           have hgt := (gSeq_of_false (S16_all_E hℓ t (by omega) (by omega)).2).2
           rw [hgt, ih']
@@ -1697,13 +1706,16 @@ theorem L0007 : L0007.Stmt := by
         have h0m : SSeq k m 0 m = true := S11_S0_m_true hℓ
         rw [h0m] at hm_eq
         rw [(gSeq_of_true hm_eq).1, (gSeq_of_true h0m).1]
-      exact ⟨by simpa using hS0, by simpa using hg_eq, by simp [pSeq, hp_ell1]⟩
+      have hp0 : pSeq k m 0 = 0 := rfl
+      exact ⟨by simpa using hS0, by simpa using hg_eq, by rw [zero_add, hp0, zero_add, hp_ell1]⟩
     | succ t ih =>
       rcases ih with ⟨hSt, hgt, hpt⟩
       have hm_eq : SSeq k m (t + (ℓ + 1)) m = SSeq k m t m := hSt m (by omega) (by omega)
       have hpt1 : pSeq k m (t + 1 + (ℓ + 1)) = pSeq k m (t + 1) + T := by
-        have hlt1 := pSeq_strictMono k m (Nat.lt_succ_self (t + (ℓ + 1)))
-        have hlt2 := pSeq_strictMono k m (Nat.lt_succ_self t)
+        have hlt1 : pSeq k m (t + (ℓ + 1)) < pSeq k m (t + (ℓ + 1) + 1) :=
+          pSeq_strictMono k m (by omega)
+        have hlt2 : pSeq k m t < pSeq k m (t + 1) :=
+          pSeq_strictMono k m (by omega)
         simp only [gSeq] at hgt
         have hadd : t + 1 + (ℓ + 1) = t + (ℓ + 1) + 1 := by omega
         rw [hadd]
@@ -1770,8 +1782,10 @@ theorem L0007 : L0007.Stmt := by
     · rintro ⟨t, rfl⟩
       exact ⟨t + (ℓ + 1), (hshift t).2.2.symm⟩
   have hT0_le : T0 k ≤ T := Nat.sInf_le ⟨hT_pos, 0, hper_T⟩
-  have hT0_mem : 0 < T0 k ∧ ∃ p, IsPeriodFrom (W k) p (T0 k) :=
-    Nat.sInf_mem ⟨T, hT_pos, 0, hper_T⟩
+  have hT0_mem : 0 < T0 k ∧ ∃ p, IsPeriodFrom (W k) p (T0 k) := by
+    have hne : ({T' : ℕ | 0 < T' ∧ ∃ p, IsPeriodFrom (W k) p T'}).Nonempty :=
+      ⟨T, hT_pos, 0, hper_T⟩
+    exact Nat.sInf_mem hne
   have hT0_pos : 0 < T0 k := hT0_mem.1
   have hP0_mem : IsPeriodFrom (W k) (P0 k) (T0 k) := Nat.sInf_mem hT0_mem.2
   have hT0_eq : T0 k = T := by
@@ -1786,7 +1800,7 @@ theorem L0007 : L0007.Stmt := by
     have hgi : gSeq k m i = k + 2 := by
       have := hg_add_q q 0; simp [hg0] at this; exact this
     have hpi1 : pSeq k m (i + 1) = pSeq k m i + k + 2 := by
-      have hlt := pSeq_strictMono k m (Nat.lt_succ_self i)
+      have hlt : pSeq k m i < pSeq k m (i + 1) := pSeq_strictMono k m (by omega)
       simp only [gSeq] at hgi
       omega
     have hw1 : W k (pSeq k m i + T0 k) = true := by
@@ -1807,7 +1821,7 @@ theorem L0007 : L0007.Stmt := by
       rw [hg_mid r hr1 hrℓ] at this
       exact this
     have hpir1 : pSeq k m (i + r + 1) = pSeq k m (i + r) + k + 1 := by
-      have hlt := pSeq_strictMono k m (Nat.lt_succ_self (i + r))
+      have hlt : pSeq k m (i + r) < pSeq k m (i + r + 1) := pSeq_strictMono k m (by omega)
       simp only [gSeq] at hgr
       omega
     have hpi1_ge : P0 k ≤ pSeq k m (i + 1) := by omega
