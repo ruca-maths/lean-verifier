@@ -1031,6 +1031,7 @@ private lemma S12_E1 {ℓ : ℕ} (hℓ : 2 ≤ ℓ) :
           omega
         have hP : PPred 1 k := by
           simp [PPred, hs1, oddPart_odd hodd, hkp1, v2_pow_two]
+          omega
         have hH : ¬ HPred k m 1 k := by
           simp [HPred, hS1_u, hum, hS0_u, v2_odd hodd]
         simp [hH, hP]
@@ -1081,10 +1082,13 @@ private lemma S12_E1 {ℓ : ℕ} (hℓ : 2 ≤ ℓ) :
               simp [PPred, hs1, oddPart_odd hodd_j, show j + 1 = m by omega, m, v2_pow_two]
             have hH_j : HPred k m 1 j := by
               have : SSeq k m 1 j = false := by
-                have := S9_FD (t := 0) hm rfl h0m hj1 (by omega)
-                simp [this, hjm]
+                have hFDj := S9_FD (t := 0) hm rfl h0m hj1 (by omega)
+                change SSeq (2 * m - 1) m (0 + 1) j = false
+                rw [hFDj]
+                simp [hjm]
               simp [HPred, this, hS0_j, v2_odd hodd_j]
-            simp [hH_eq, hP_eq, hH_j, hP_j, huk1]
+            rw [hH_eq, hP_eq]
+            simp [hH_j, hP_j, huk1]
           · have hne_k1 : u ≠ k - 1 := by omega
             have hne_j_k1 : j ≠ k - 1 := by omega
             have hne_j_k : j ≠ k := by omega
@@ -1098,9 +1102,10 @@ private lemma S13_m_false {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (ht�
   have hk_eq : 2 ^ (2 * ℓ + 1) - 1 = k := by
     simp only [k, m, two_pow_odd_eq_two_mul]
   rw [hk_eq] at hE ⊢
-  have hm : 2 ≤ m := by
-    have : 2 ^ 2 ≤ 2 ^ (2 * ℓ) := Nat.pow_le_pow_right (by decide) (by omega)
+  have hm4 : 16 ≤ m := by
+    have : 2 ^ 4 ≤ 2 ^ (2 * ℓ) := Nat.pow_le_pow_right (by decide) (by omega)
     omega
+  have hm : 2 ≤ m := by omega
   have hS0_m : SSeq k m 0 m = true := by
     rw [S0_eq_v2_even hm rfl (by omega) (by omega)]
     simp [m, v2_pow_two]
@@ -1117,7 +1122,7 @@ private lemma S13_m_false {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (ht�
       exact Nat.mul_div_right _ (Nat.pos_pow_of_pos _ (by decide))
     rw [hdiv]
     have ho : oddPart (2 ^ (2 * ℓ - (2 * t - 2))) = 1 :=
-      (v2_and_oddPart_of_decomp (by decide) (by simp)).2
+      (v2_and_oddPart_of_decomp (e := 2 * ℓ - (2 * t - 2)) (b := 1) (by decide) (by simp)).2
     rw [ho]
     simp [v2_pow_two]
   have hHm : HPred k m t m := by
