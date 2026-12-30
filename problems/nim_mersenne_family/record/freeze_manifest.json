@@ -1,0 +1,13 @@
+{
+  "protocol": "v2",
+  "namespace": "nim_mersenne_family",
+  "status": "PENDING",
+  "recommended_candidate": "cand1",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.97,
+  "updated_at": "2026-12-30T09:28:30+09:00",
+  "files": {
+    "lean/Defs.lean": "PENDING",
+    "lean/Problem.lean": "PENDING"
+  }
+}
