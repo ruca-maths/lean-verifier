@@ -40,25 +40,27 @@ private lemma countable_Iio_of_lt_aleph_one_ord (lam : Ordinal.{u})
 private lemma not_countable_Iio_aleph_one_ord :
     ¬ (Set.Iio (Cardinal.aleph.{u} 1).ord).Countable := by
   intro hcnt
-  have hle_al0 : Cardinal.mk (Set.Iio (Cardinal.aleph.{u} 1).ord) ≤ Cardinal.aleph0.{u} :=
-    Cardinal.mk_le_aleph0_iff.mpr (Set.countable_coe_iff.mpr hcnt)
-  have hge_al1 : Cardinal.aleph.{u} 1 ≤ Cardinal.mk (Set.Iio (Cardinal.aleph.{u} 1).ord) := by
+  have hle_al0 : Cardinal.aleph.{u} 1 ≤ Cardinal.aleph0.{u} := by
     have hcard_eq : (Cardinal.aleph.{u} 1).ord.card = Cardinal.aleph.{u} 1 :=
       Cardinal.card_ord (Cardinal.aleph.{u} 1)
     rw [← hcard_eq]
-    refine Ordinal.inductionOn (Cardinal.aleph.{u} 1).ord (fun α r _ => ?_)
-    rw [Ordinal.card_type]
-    let f : α → Set.Iio (Ordinal.type r) := fun a =>
-      ⟨Ordinal.typein r a, Ordinal.typein_lt_type r a⟩
-    have hf : Function.Injective f := by
-      intro a b hab
-      have h : Ordinal.typein r a = Ordinal.typein r b := congrArg Subtype.val hab
-      exact Ordinal.typein_inj.mp h
-    exact Cardinal.mk_le_of_injective hf
+    have haux : ∀ o : Ordinal.{u}, (Set.Iio o).Countable → o.card ≤ Cardinal.aleph0.{u} := by
+      intro o
+      refine Ordinal.inductionOn o (fun α r _ ho => ?_)
+      rw [Ordinal.card_type]
+      let f : α → Set.Iio (Ordinal.type r) := fun a =>
+        ⟨Ordinal.typein r a, Ordinal.typein_lt_type r a⟩
+      have hf : Function.Injective f := by
+        intro a b hab
+        have h : Ordinal.typein r a = Ordinal.typein r b := congrArg Subtype.val hab
+        exact Ordinal.typein_inj.mp h
+      haveI : Countable (Set.Iio (Ordinal.type r)) := Set.countable_coe_iff.mpr ho
+      exact Cardinal.mk_le_aleph0_iff.mpr hf.countable
+    exact haux _ hcnt
   have hlt : Cardinal.aleph0.{u} < Cardinal.aleph.{u} 1 := by
     rw [← Cardinal.aleph_zero]
     exact Cardinal.aleph_lt_aleph.mpr zero_lt_one
-  exact not_lt_of_ge (le_trans hge_al1 hle_al0) hlt
+  exact not_lt_of_ge hle_al0 hlt
 
 private lemma add_one_lt_aleph_one_ord (α : Ordinal.{u})
     (hα : α < (Cardinal.aleph.{u} 1).ord) :
@@ -396,7 +398,7 @@ private lemma exists_seq_O_of_dowker {Z : Type u} [TopologicalSpace Z]
     have hA_disj : Disjoint A0 A1 := by
       rw [Set.disjoint_left]
       rintro _ ⟨a, ha, rfl⟩ ⟨b, hb, hab⟩
-      have : a = b := Subtype.ext hab
+      have : a = b := Subtype.ext hab.symm
       subst this
       have : a ∈ B0 ∩ B1 := ⟨ha, hb⟩
       rw [hB_disj] at this
@@ -639,22 +641,24 @@ theorem L0272 : L0272.Stmt.{u} := by
       exact not_lt_of_ge (Ordinal.zero_le γ) hlt
     have hs : ∃ γ' : Ordinal.{u}, γ + 1 = γ' + 1 := ⟨γ, rfl⟩
     have hch : Classical.choose hs = γ := by
-      have heq := Classical.choose_spec hs
-      rcases lt_trichotomy (Classical.choose hs) γ with hlt | hEq | hgt
+      have heq : γ + 1 = Classical.choose hs + 1 := Classical.choose_spec hs
+      generalize Classical.choose hs = c at heq ⊢
+      rcases lt_trichotomy c γ with hlt | hEq | hgt
       · exfalso
-        have hle : Classical.choose hs + 1 ≤ γ := by
+        have hle : c + 1 ≤ γ := by
           rw [← Order.succ_eq_add_one]; exact Order.succ_le_of_lt hlt
         have hlt2 : γ < γ + 1 := by
           rw [← Order.succ_eq_add_one]; exact Order.lt_succ γ
-        exact not_lt_of_ge (le_of_eq heq ▸ hle) hlt2
+        rw [← heq] at hle
+        exact not_lt_of_ge hle hlt2
       · exact hEq
       · exfalso
-        have hle : γ + 1 ≤ Classical.choose hs := by
+        have hle : γ + 1 ≤ c := by
           rw [← Order.succ_eq_add_one]; exact Order.succ_le_of_lt hgt
-        have hlt2 : Classical.choose hs < Classical.choose hs + 1 := by
-          generalize Classical.choose hs = c
+        have hlt2 : c < c + 1 := by
           rw [← Order.succ_eq_add_one]; exact Order.lt_succ c
-        exact not_lt_of_ge (heq ▸ hle) hlt2
+        rw [heq] at hle
+        exact not_lt_of_ge hle hlt2
     conv_lhs =>
       dsimp only [W]
       rw [WellFoundedLT.fix_eq, dif_neg hne0, dif_pos hs]
@@ -677,9 +681,10 @@ theorem L0272 : L0272.Stmt.{u} := by
   have hmain : ∀ α : Ordinal.{u}, α < (Cardinal.aleph.{u} 1).ord →
       W α ∈ D_cal ∧ ∀ β : Ordinal.{u}, β < α → W α ⊆ W β := by
     intro α
-    change (fun α : Ordinal.{u} => α < (Cardinal.aleph.{u} 1).ord →
-      W α ∈ D_cal ∧ ∀ β : Ordinal.{u}, β < α → W α ⊆ W β) α
-    refine WellFoundedLT.induction α ?_
+    refine @WellFounded.induction (Ordinal.{u}) (· < ·) WellFoundedLT.wf
+      (fun α : Ordinal.{u} => α < (Cardinal.aleph.{u} 1).ord →
+        W α ∈ D_cal ∧ ∀ β : Ordinal.{u}, β < α → W α ⊆ W β)
+      α ?_
     intro α ih hα_lt
     by_cases h0 : α = 0
     · subst h0
@@ -934,9 +939,10 @@ theorem L0272 : L0272.Stmt.{u} := by
   have hT_eq : ∀ α : Ordinal.{u}, α0 ≤ α → α < (Cardinal.aleph.{u} 1).ord →
       T ∩ W α = T ∩ W α0 := by
     intro α
-    change (fun α : Ordinal.{u} => α0 ≤ α → α < (Cardinal.aleph.{u} 1).ord →
-      T ∩ W α = T ∩ W α0) α
-    refine WellFoundedLT.induction α ?_
+    refine @WellFounded.induction (Ordinal.{u}) (· < ·) WellFoundedLT.wf
+      (fun α : Ordinal.{u} => α0 ≤ α → α < (Cardinal.aleph.{u} 1).ord →
+        T ∩ W α = T ∩ W α0)
+      α ?_
     intro α ih hα0 hα_lt
     rcases lt_or_eq_of_le hα0 with hgt | rfl
     · by_cases hs : ∃ γ : Ordinal.{u}, α = γ + 1
