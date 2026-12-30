@@ -480,9 +480,10 @@ theorem L0271 : L0271.Stmt.{u} := by
           intro m a b hab x hx
           rw [Set.mem_iInter] at hx ⊢
           intro i
-          rw [Set.mem_iInter] at hx ⊢
+          have hxi := hx i
+          rw [Set.mem_iInter] at hxi ⊢
           intro hi
-          exact hx i (Finset.mem_range.mpr (Nat.lt_of_lt_of_le (Finset.mem_range.mp hi) (Nat.succ_le_succ hab)))
+          exact hxi (Finset.mem_range.mpr (Nat.lt_of_lt_of_le (Finset.mem_range.mp hi) (Nat.succ_le_succ hab)))
         have hH_sub : ∀ m n : ℕ, (Subtype.val : ↥(K_W m) → ↥W) ⁻¹' F_W n ⊆ H m n := by
           intro m n x hx
           rw [Set.mem_iInter]
