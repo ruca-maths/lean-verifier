@@ -27,7 +27,7 @@ private lemma v2_and_oddPart_of_decomp {n e b : ℕ} (hb : b % 2 = 1) (hn : n = 
     rw [padicValNat.mul (pow_ne_zero e (by decide)) (Nat.ne_of_gt hb_pos), hve, hvb, add_zero]
   refine ⟨hv, ?_⟩
   simp only [oddPart, hv, hn]
-  exact Nat.mul_div_right b (Nat.pos_pow_of_pos e (by decide))
+  exact Nat.mul_div_right b (Nat.pos_pow_of_pos e (show 0 < (2 : ℕ) by decide))
 
 private lemma exists_two_pow_mul_odd (n : ℕ) (hn : 0 < n) :
     ∃ e b : ℕ, b % 2 = 1 ∧ n = 2 ^ e * b := by
@@ -117,8 +117,7 @@ private lemma v2_add_lt {a b : ℕ} (ha : 0 < a) (hb : 0 < b) (h : v2 b < v2 a) 
   have hodd : (2 ^ d * oddPart a + oddPart b) % 2 = 1 := by
     have h2 : 2 ∣ 2 ^ d := dvd_pow_self 2 (by omega)
     rcases h2 with ⟨q, hq⟩
-    rw [hq]
-    omega
+    rw [hq, mul_assoc, Nat.mul_add_mod, hOddB]
   exact (v2_and_oddPart_of_decomp hodd hsum).1
 
 private lemma v2_lt_of_lt_two_pow {a e : ℕ} (ha : 0 < a) (hlt : a < 2 ^ e) : v2 a < e := by
@@ -449,7 +448,7 @@ private lemma S3_after_top (k n0 d : ℕ) (hd1 : 1 ≤ d) (hdk : d ≤ k)
     rw [this]; exact htop
   have hrew : L k (n0 + d) = stepLabel k (LHist k (n0 + d - 1)) := by
     have : n0 + d = (n0 + d - 1) + 1 := by omega
-    rw [this, L_succ]
+    rw [this, L_succ, Nat.add_sub_cancel]
   rw [hrew, stepLabel]
   cases hl : collectA 1 ((LHist k (n0 + d - 1)).take k) with
   | nil => rw [hl] at hmem; simp at hmem
@@ -698,7 +697,7 @@ private lemma S0_eq_v2_even {k m : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
         omega
       · have hu : L k u = Label.single u := hs_iff.2 hj
         simp [hj] at hih
-        have hvj : v2 j % 2 ≠ 0 := hih
+        have hvj : v2 j % 2 ≠ 0 := by omega
         simp [hu]
         omega
 
@@ -862,8 +861,8 @@ private lemma S9_FD {k m t u : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
     exact this hmid
   · simp only [hum, ↓reduceIte]
     by_cases huk_eq : u = k
-    · subst huk_eq
-      simp only [↓reduceIte, SSeq, decide_eq_true_iff]
+    · rw [huk_eq] at hiff
+      simp only [huk_eq, eq_self, ↓reduceIte, SSeq, decide_eq_true_iff]
       rw [hiff]
       intro y hy1 hyk hne hs
       have hlt : y < k := by omega
@@ -1131,7 +1130,6 @@ private lemma S13_m_false {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (ht�
     have ho : oddPart (2 ^ (2 * ℓ - (2 * t - 2))) = 1 :=
       (v2_and_oddPart_of_decomp (e := 2 * ℓ - (2 * t - 2)) (b := 1) (by decide) (by simp)).2
     rw [ho, show (1 : ℕ) + 1 = 2 ^ 1 by decide, v2_pow_two]
-    rfl
   have hHm : HPred k m t m := by
     have hEu := hE m (by omega) (by omega)
     split_ifs at hEu with h1 h2
