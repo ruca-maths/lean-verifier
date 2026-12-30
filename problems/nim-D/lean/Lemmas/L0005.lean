@@ -267,6 +267,17 @@ private lemma FDVal_idx_lt (k n : ℕ) (_hk : 9 ≤ k) (hk8 : k % 8 = 1) (hn : n
   have := oddPart_le n
   omega
 
+private lemma FDVal_step (k : ℕ) (S : Fin k → Bool) {n : ℕ}
+    (h0 : n ≠ 0) (hne_k : n ≠ k) (hn_m : n ≠ (k + 1) / 2 - 1) :
+    L0005.FDVal k S n =
+      if n % 2 = 1 then
+        if h : (k + 1) / 2 + (n + 1) / 2 - 1 < k then
+          !(S ⟨(k + 1) / 2 + (n + 1) / 2 - 1, h⟩)
+        else false
+      else !(L0005.FDVal k S (n / 2)) := by
+  conv_lhs => rw [L0005.FDVal]
+  simp only [h0, hne_k, hn_m, ↓reduceDIte, ↓reduceIte]
+
 private lemma FDVal_ne_iff (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1)
     (S S' : Fin k → Bool) :
     ∀ (n : ℕ) (_hn_pos : 0 < n) (hn_le : n ≤ k - 2) (_hn_m : n ≠ (k + 1) / 2 - 1),
@@ -279,9 +290,7 @@ private lemma FDVal_ne_iff (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1)
     intro hn_pos hn_le hn_m
     have h0 : n ≠ 0 := by omega
     have hne_k : n ≠ k := by omega
-    conv_lhs =>
-      rw [L0005.FDVal k S n, L0005.FDVal k S' n]
-    simp only [h0, hne_k, hn_m, ↓reduceDIte, ↓reduceIte]
+    rw [FDVal_step k S h0 hne_k hn_m, FDVal_step k S' h0 hne_k hn_m]
     by_cases hodd : n % 2 = 1
     · have hidx : (k + 1) / 2 + (n + 1) / 2 - 1 < k := by omega
       simp only [hodd, hidx, ↓reduceIte, ↓reduceDIte]
