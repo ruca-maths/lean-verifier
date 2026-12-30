@@ -1166,7 +1166,7 @@ private lemma S14_low_v2_eq_S0 {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) 
       have hS0_j := S0_eq_v2_even hm rfl hj1 (by omega)
       simp only [hFE, hodd, ↓reduceIte, hih]
       by_cases hj_even : v2 j % 2 = 0
-      · simp [hS0_u, hS0_j, hv_eq, hj_even]
+      · simp [hS0_u, hS0_j, hv_eq, hj_even, show (v2 j + 1) % 2 = 1 by omega]
       · have hj_odd : v2 j % 2 = 1 := by omega
         have hvmj : v2 (m + j) = v2 j :=
           v2_add_lt (by omega) (by omega) (by
@@ -1189,7 +1189,7 @@ private lemma S14_low_v2_eq_S0 {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) 
           by_contra hne
           push_neg at hne
           exact hnot_H (by simp [HPred, hS0_mj, hne])
-        simp [hS0_u, hS0_j, hSt_mj, hv_eq, hj_odd]
+        simp [hS0_u, hS0_j, hSt_mj, hv_eq, hj_odd, show (v2 j + 1) % 2 = 0 by omega]
 
 set_option maxHeartbeats 800000 in
 private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : t < ℓ)
@@ -1319,7 +1319,7 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
       · have hvj_eq : v2 j = 2 * t - 1 := by omega
         have hS_j : SSeq k m (t + 1) j = false := by
           have := S14_low_v2_eq_S0 hℓ ht1 (le_of_lt htlt)
-            (by rwa [hk_eq]) (by rwa [hk_eq]) hj1 (by rwa [hk_eq]; omega) (by omega)
+            (by rwa [hk_eq]) (by rwa [hk_eq]) hj1 (by rw [hk_eq]; omega) (by omega)
           rw [hk_eq] at this
           rw [this, S0_eq_v2_even hm rfl hj1 (by omega), hvj_eq]
           simp [show (2 * t - 1) % 2 = 1 by omega]
