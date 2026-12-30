@@ -254,7 +254,8 @@ private theorem mem_collectA_LHist_iff (k n x : ℕ) :
     refine ⟨by omega, by omega, by omega, ?_⟩
     have hsub : n - d = n + 1 - x := by omega
     rw [hsub] at hlbl
-    exact hxeq ▸ hlbl
+    rw [← hxeq] at hlbl
+    exact hlbl
   · rintro ⟨hx1, hxk, hxn, hlbl⟩
     refine ⟨x - 1, ?_, by omega, ?_⟩
     · rw [List.length_take, LHist_length]
@@ -639,7 +640,7 @@ private theorem xSeq_stop (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1) :
       have hmem := hall t (Finset.mem_range.mp ht)
       exact Finset.mem_Ico.mpr ⟨hmem.1, by omega⟩
     have hcard := Finset.card_le_card hsub
-    rw [Finset.card_image_of_injOn hinj, Finset.card_range, Finset.card_Ico] at hcard
+    rw [Finset.card_image_of_injOn hinj, Finset.card_range, Nat.card_Ico] at hcard
     unfold mVal at hcard
     omega
   let d := Nat.find hex
@@ -941,11 +942,16 @@ theorem L0006 : L0006.Stmt := by
     rcases L0004a2 k (by omega) (by omega) 0 (fun a b ha0 hab ha hb hmin =>
         auxC k (by omega) (by omega) a b ha0 hab ha hb hmin)
       with ⟨n, hmono, hiff, hstep, hper, hN_le⟩
-    dsimp only at hstep hper hN_le
     set S : ℕ → (Fin k → Bool) :=
       fun i idx => decide (L k (n i + (idx.val + 1)) = Label.single (idx.val + 1))
     set PS : ℕ := minPreperiod S
     set NS : ℕ := minPeriod S
+    have hstep' : ∀ i : ℕ,
+        (S i ⟨(k + 1) / 2 - 1, by omega⟩ = true →
+          n (i + 1) - n i = k + 2 ∧ S (i + 1) = L0004a2.FD k (S i)) ∧
+        (S i ⟨(k + 1) / 2 - 1, by omega⟩ = false →
+          n (i + 1) - n i = k + 1 ∧ S (i + 1) = L0004a2.FE k (S i)) :=
+      fun i => hstep i (Nat.zero_le _)
     set E : Finset ℕ :=
       (Finset.Ico PS (PS + NS)).filter (fun j : ℕ => S j ⟨(k + 1) / 2 - 1, by omega⟩ = false)
     have hNS_pos : 0 < NS := by
@@ -985,7 +991,7 @@ theorem L0006 : L0006.Stmt := by
         have ht_true : S (a + t) ⟨(k + 1) / 2 - 1, by omega⟩ = true := by
           rw [hrec]
           exact htrue t (by omega)
-        have hnext := ((hstep (a + t) (Nat.zero_le _)).1 ht_true).2
+        have hnext := ((hstep' (a + t)).1 ht_true).2
         have hadd : a + (t + 1) = (a + t) + 1 := by omega
         rw [hadd, hnext, hrec, ← Function.iterate_succ_apply']
     rcases FD_run_bound k hk hk8 (S 0) hS0_in_I with ⟨r0, hr0_le, hr0_true, hr0_false⟩
@@ -1013,7 +1019,7 @@ theorem L0006 : L0006.Stmt := by
       have hj_false : S j ⟨(k + 1) / 2 - 1, by omega⟩ = false :=
         (Finset.mem_filter.mp hj_mem).2
       have hSjp1_in_I : L0006.InI k (S (j + 1)) := by
-        rw [((hstep j (Nat.zero_le _)).2 hj_false).2]
+        rw [((hstep' j).2 hj_false).2]
         exact FE_in_I k (S j)
       rcases FD_run_bound k hk hk8 (S (j + 1)) hSjp1_in_I with ⟨r, hr_le, hr_true, hr_false⟩
       have hnext_false : S (j + 1 + r) ⟨(k + 1) / 2 - 1, by omega⟩ = false := by
@@ -1058,13 +1064,13 @@ theorem L0006 : L0006.Stmt := by
       have hcard := Finset.card_le_card hsub
       calc
         NS = (Finset.Ico PS (PS + NS)).card := by
-          rw [Finset.card_Ico]
+          rw [Nat.card_Ico]
           omega
         _ ≤ ((E ×ˢ Finset.range ((k + 1) / 2)).image φ).card := hcard
         _ ≤ (E ×ˢ Finset.range ((k + 1) / 2)).card := Finset.card_image_le
         _ = E.card * (Finset.range ((k + 1) / 2)).card := Finset.card_product _ _
         _ = E.card * ((k + 1) / 2) := by rw [Finset.card_range]
         _ = ((k + 1) / 2) * E.card := mul_comm _ _
-    exact ⟨n, hmono, hiff, fun i => hstep i (Nat.zero_le _), hper, hE_pos, hN_le, hNS_le⟩
+    exact ⟨n, hmono, hiff, hstep', hper, hE_pos, hN_le, hNS_le⟩
 
 end NimD
