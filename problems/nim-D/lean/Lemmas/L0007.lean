@@ -676,7 +676,8 @@ private lemma S0_eq_v2_even {k m : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
         rw [hiff]
         constructor
         · intro h hs
-          exact h j hj1 hju (by have : u - j = j := by omega; rw [this]; exact hs)
+          have hsub : u - j = j := by omega
+          exact h j hj1 hju (by rw [hsub]; exact hs)
         · intro hnot y hy1 hyu hs
           have hsub : u - y = 0 + (u - y) := by omega
           rw [hsub] at hs
@@ -768,9 +769,11 @@ private lemma S8_FE {k m t u : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
       · intro h
         refine ⟨?_, ?_⟩
         · intro hs
-          exact h j hj1 (by omega) (by omega) (by have : pSeq k m (t + 1) + u - j = pSeq k m (t + 1) + j := by omega; rw [this]; exact hs)
+          have hsub : pSeq k m (t + 1) + u - j = pSeq k m (t + 1) + j := by omega
+          exact h j hj1 (by omega) (by omega) (by rw [hsub]; exact hs)
         · intro hs
-          exact h (m + j) (by omega) (by omega) (by omega) (by have : pSeq k m (t + 1) + u - (m + j) = pSeq k m t + (m + j) := by omega; rw [this]; exact hs)
+          have hsub : pSeq k m (t + 1) + u - (m + j) = pSeq k m t + (m + j) := by omega
+          exact h (m + j) (by omega) (by omega) (by omega) (by rw [hsub]; exact hs)
       · rintro ⟨h1, h2⟩ y hy1 hyk hne hs
         rcases lt_or_gt_of_ne hne with hlt | hgt
         · set d := u - y
@@ -850,7 +853,8 @@ private lemma S9_FD {k m t u : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
             · exact absurd ht (S3_ne_top (by omega) (by omega) hp_t)
             · exact absurd (by rwa [hsub]) (h z hz1 hzk heq)
   by_cases hum : u = m - 1
-  · simp only [hum, ↓reduceIte, SSeq, decide_eq_false_iff_not]
+  · subst hum
+    simp only [↓reduceIte, SSeq, decide_eq_false_iff_not]
     intro hu
     have := (hiff.1 hu) m (by omega) (by omega) (by omega)
     have hsub : pSeq k m (t + 1) + (m - 1) - m = pSeq k m t + 2 * m := by omega
@@ -858,7 +862,8 @@ private lemma S9_FD {k m t u : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
     exact this hmid
   · simp only [hum, ↓reduceIte]
     by_cases huk_eq : u = k
-    · simp only [huk_eq, ↓reduceIte, SSeq, decide_eq_true_iff]
+    · subst huk_eq
+      simp only [↓reduceIte, SSeq, decide_eq_true_iff]
       rw [hiff]
       intro y hy1 hyk hne hs
       have hlt : y < k := by omega
@@ -878,7 +883,8 @@ private lemma S9_FD {k m t u : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
           rw [hiff]
           constructor
           · intro h hs
-            exact h j hj1 (by omega) (by omega) (by have : pSeq k m (t + 1) + u - j = pSeq k m (t + 1) + j := by omega; rw [this]; exact hs)
+            have hsub : pSeq k m (t + 1) + u - j = pSeq k m (t + 1) + j := by omega
+            exact h j hj1 (by omega) (by omega) (by rw [hsub]; exact hs)
           · intro hnot y hy1 hyk hne hs
             rcases lt_or_gt_of_ne hne with hlt | hgt
             · set d := u - y
@@ -913,7 +919,8 @@ private lemma S9_FD {k m t u : ℕ} (hm : 2 ≤ m) (hk : k = 2 * m - 1)
           rw [hiff]
           constructor
           · intro h hs
-            exact h q (by omega) hqk (by omega) (by have : pSeq k m (t + 1) + u - q = pSeq k m t + q := by omega; rw [this]; exact hs)
+            have hsub : pSeq k m (t + 1) + u - q = pSeq k m t + q := by omega
+            exact h q (by omega) hqk (by omega) (by rw [hsub]; exact hs)
           · intro hnot y hy1 hyk hne hs
             rcases lt_or_gt_of_ne hne with hlt | hgt
             · set d := u - y
@@ -1123,8 +1130,8 @@ private lemma S13_m_false {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (ht�
     rw [hdiv]
     have ho : oddPart (2 ^ (2 * ℓ - (2 * t - 2))) = 1 :=
       (v2_and_oddPart_of_decomp (e := 2 * ℓ - (2 * t - 2)) (b := 1) (by decide) (by simp)).2
-    rw [ho]
-    simp [v2_pow_two]
+    rw [ho, show (1 : ℕ) + 1 = 2 ^ 1 by decide, v2_pow_two]
+    rfl
   have hHm : HPred k m t m := by
     have hEu := hE m (by omega) (by omega)
     split_ifs at hEu with h1 h2
