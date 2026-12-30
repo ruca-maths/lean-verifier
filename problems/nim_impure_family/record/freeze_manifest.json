@@ -1,0 +1,13 @@
+{
+  "protocol": "v2",
+  "namespace": "nim_impure_family",
+  "status": "PENDING",
+  "recommended_candidate": "candB",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.99,
+  "updated_at": "2026-12-30T11:27:00+09:00",
+  "files": {
+    "lean/Defs.lean": "PENDING",
+    "lean/Problem.lean": "PENDING"
+  }
+}
