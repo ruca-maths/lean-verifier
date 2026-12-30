@@ -424,6 +424,18 @@ private lemma char_le_char_subtype_of_mem_open {X : Type u} [TopologicalSpace X]
     _ ≤ Cardinal.mk ↥BZ := hle_mk
     _ = L0273.char ↥Z x := hBZ_mk
 
+private lemma homeomorph_isOpen_image {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+    (e : X ≃ₜ Y) {s : Set X} (hs : IsOpen s) : IsOpen (e '' s) := by
+  have heq : e '' s = e.symm ⁻¹' s := by
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      simpa only [Set.mem_preimage, Homeomorph.symm_apply_apply] using hx
+    · intro hy
+      exact ⟨e.symm y, hy, e.apply_symm_apply y⟩
+  rw [heq]
+  exact hs.preimage e.symm.continuous
+
 /-! ### Part 1 and Part 2 -/
 
 private lemma part1 (X : Type u) [TopologicalSpace X]
@@ -451,8 +463,8 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
         exact hdisj
       exact hemp ⟨K, hKclosed, ⟨hKT4, hKnotcp⟩, hKdisj⟩
     exact hX.2 ((L0268.{u}).1 X (L0268.nfDeriv X lam) (nfDeriv_isClosed X lam) hlam_cp hall)
-  -- Step 2: Pick `W₀ ∈ WCal X lam` attaining `γ* = minProperDerivRank X lam`.
-  set γ : Ordinal.{u} := L0273.minProperDerivRank X lam with hγ_def
+  -- Step 2: Pick `W₀ ∈ WCal X lam` attaining `γ = minProperDerivRank X lam`.
+  let γ : Ordinal.{u} := L0273.minProperDerivRank X lam
   have himg_ne : (L0273.properDerivRank X lam '' L0273.WCal X lam).Nonempty :=
     hWCal_ne.image _
   obtain ⟨W₀, hW₀_mem, hW₀_rank⟩ := csInf_mem himg_ne
@@ -470,28 +482,37 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
       rw [hW₀_disj] at this
       exact this
     exact cp_of_isEmpty _
+  have hW₀_rank_eq : L0273.properDerivRank X lam W₀ = γ := hW₀_rank
   have hγ_cp : CountablyParacompactSpace ↥(L0268.nfDeriv ↥W₀ γ) := by
-    have hmem := csInf_mem hrank_set_ne
-    rw [show sInf { α : Ordinal.{u} |
-        α ≤ lam ∧ CountablyParacompactSpace ↥(L0268.nfDeriv ↥W₀ α) } = γ by
-      exact hW₀_rank] at hmem
+    have hmem : L0273.properDerivRank X lam W₀ ≤ lam ∧
+        CountablyParacompactSpace ↥(L0268.nfDeriv ↥W₀ (L0273.properDerivRank X lam W₀)) :=
+      csInf_mem hrank_set_ne
+    rw [hW₀_rank_eq] at hmem
     exact hmem.2
-  -- Step 4: `0 < γ`, so `Set.Iio γ` is nonempty and countable.
+  -- Step 4: `0 < γ`, so `Set.Iio γ` is nonempty and countable, yielding a surjection `ℕ → Set.Iio γ`.
   have hγ_pos : 0 < γ := by
     by_contra hnotpos
-    have hγ0 : γ = 0 := le_antisymm (le_of_not_gt hnotpos) (Ordinal.zero_le γ)
+    have hγ0 : γ = 0 := le_antisymm (le_of_not_gt hnotpos) (zero_le γ)
     rw [hγ0] at hγ_cp
     have e0 : ↥(L0268.nfDeriv ↥W₀ 0) ≃ₜ ↥W₀ :=
       { toFun := Subtype.val
-        invFun := fun y => ⟨y, by rw [nfDeriv_zero]; trivial⟩
-        left_inv := fun y => by ext; rfl
+        invFun := fun y => ⟨y, by rw [nfDeriv_zero]; exact Set.mem_univ y⟩
+        left_inv := fun _ => Subtype.ext rfl
         right_inv := fun _ => rfl
         continuous_toFun := continuous_subtype_val
         continuous_invFun := Continuous.subtype_mk continuous_id _ }
     exact hW₀_dowker.2 (cp_of_homeomorph e0 hγ_cp)
-  haveI : Nonempty (Set.Iio γ) := ⟨⟨0, hγ_pos⟩⟩
-  haveI : Countable (Set.Iio γ) := countable_Iio_of_lt_aleph_one_ord hmin_lt
-  obtain ⟨f, hf_surj⟩ := exists_surjective_nat (Set.Iio γ)
+  have hIio_cnt : Countable ↥(Set.Iio γ) := countable_Iio_of_lt_aleph_one_ord hmin_lt
+  obtain ⟨g, hg⟩ := hIio_cnt.exists_injective_nat
+  let f : ℕ → ↥(Set.Iio γ) := fun n =>
+    if h : ∃ x : ↥(Set.Iio γ), g x = n then Classical.choose h else ⟨0, hγ_pos⟩
+  have hf_surj : Function.Surjective f := by
+    intro x
+    refine ⟨g x, ?_⟩
+    have hex : ∃ y : ↥(Set.Iio γ), g y = g x := ⟨x, rfl⟩
+    change (if h : ∃ y : ↥(Set.Iio γ), g y = g x then Classical.choose h else ⟨0, hγ_pos⟩) = x
+    rw [dif_pos hex]
+    exact hg (Classical.choose_spec hex)
   -- Step 5: Build the countable closed cover `K` of `↥W₀`.
   let C : Ordinal.{u} → Set ↥W₀ := fun α =>
     (Subtype.val : ↥(L0268.nfDeriv ↥W₀ α) → ↥W₀) ''
@@ -541,7 +562,7 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
   | zero =>
     exact absurd hγ_cp hn_not_cp
   | succ m =>
-    set α : Ordinal.{u} := (f m).1
+    let α : Ordinal.{u} := (f m).1
     let U : Set ↥(L0268.nfDeriv ↥W₀ α) :=
       L0273.firstCountableOpenUnion ↥(L0268.nfDeriv ↥W₀ α)
     let W' : Set X := (Subtype.val : ↥W₀ → X) '' C α
@@ -578,7 +599,7 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
       have heV_open : IsOpen (e '' V) := by
         have hV_open : IsOpen V :=
           (isOpen_firstCountableOpenUnion _).preimage continuous_subtype_val
-        exact e.isOpenMap V hV_open
+        exact homeomorph_isOpen_image e hV_open
       have heV_fc : L0268.IsFirstCountableSpace ↥(e '' V) := by
         intro p
         obtain ⟨q, hqV, hqp⟩ := p.2
@@ -592,7 +613,7 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
           obtain ⟨B, hB, hBref⟩ := hq_fc_cl
           refine ⟨fun n => e '' B n, ?_, ?_⟩
           · intro n
-            exact ⟨e.isOpenMap (B n) (hB n).1, ⟨q, (hB n).2, hqp⟩⟩
+            exact ⟨homeomorph_isOpen_image e (hB n).1, ⟨q, (hB n).2, hqp⟩⟩
           · intro G hGopen hpG
             obtain ⟨n, hn⟩ := hBref (e ⁻¹' G) (hGopen.preimage e.continuous) (by
               change e q ∈ G
@@ -605,7 +626,7 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
       intro p hp
       exact ⟨e '' V, ⟨heV_open, heV_fc⟩, hp⟩
     refine ⟨W', ⟨hW'_closed, ⟨hW'_T4, hW'_not_cp⟩, hW'_disj⟩, ?_, ?_, ?_⟩
-    · exact heV_dense.mono heV_sub
+    · exact Dense.mono heV_sub heV_dense
     · exact isOpen_firstCountableOpenUnion ↥W'
     · exact isFirstCountableSpace_firstCountableOpenUnion ↥W'
 
