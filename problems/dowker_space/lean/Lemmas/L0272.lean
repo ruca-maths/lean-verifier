@@ -53,7 +53,7 @@ private lemma not_countable_Iio_aleph_one_ord :
       have hf : Function.Injective f := by
         intro a b hab
         have h : Ordinal.typein r a = Ordinal.typein r b := congrArg Subtype.val hab
-        exact Ordinal.typein_inj.mp h
+        exact (Ordinal.typein_inj r).mp h
       haveI : Countable (Set.Iio (Ordinal.type r)) := Set.countable_coe_iff.mpr ho
       exact Cardinal.mk_le_aleph0_iff.mpr hf.countable
     exact haux _ hcnt
@@ -681,7 +681,7 @@ theorem L0272 : L0272.Stmt.{u} := by
   have hmain : ∀ α : Ordinal.{u}, α < (Cardinal.aleph.{u} 1).ord →
       W α ∈ D_cal ∧ ∀ β : Ordinal.{u}, β < α → W α ⊆ W β := by
     intro α
-    refine @WellFounded.induction (Ordinal.{u}) (· < ·) WellFoundedLT.wf
+    refine @WellFounded.induction (Ordinal.{u}) (· < ·) wellFounded_lt
       (fun α : Ordinal.{u} => α < (Cardinal.aleph.{u} 1).ord →
         W α ∈ D_cal ∧ ∀ β : Ordinal.{u}, β < α → W α ⊆ W β)
       α ?_
@@ -805,7 +805,7 @@ theorem L0272 : L0272.Stmt.{u} := by
           have hOγ := Classical.choose_spec (hΦ_ex (W γ)) hWγ_D
           have hWγ_sub_W0 : W γ ⊆ W0 := by
             by_cases hγ0 : γ = 0
-            · subst hγ0; rw [hW_zero]
+            · rw [hγ0, hW_zero]; exact Set.Subset.rfl
             · rw [← hW_zero]
               exact (ih γ hγ_lt (lt_trans hγ_lt hα_lt)).2 0 (Ordinal.pos_iff_ne_zero.mpr hγ0)
           haveI : NormalSpace (↥(closure (O γ n) ∩ W γ)) :=
@@ -837,7 +837,8 @@ theorem L0272 : L0272.Stmt.{u} := by
               rw [hemp] at this
               exact this
             exact hxnα hxα
-          obtain ⟨β, ⟨hβ_lt, hxnβ⟩, hβ_min⟩ := WellFoundedLT.wf.has_min Bad hBad_ne
+          obtain ⟨β, ⟨hβ_lt, hxnβ⟩, hβ_min⟩ :=
+            (wellFounded_lt : WellFounded ((· < ·) : Ordinal.{u} → Ordinal.{u} → Prop)).has_min Bad hBad_ne
           have hmin_in : ∀ δ : Ordinal.{u}, δ < β → x ∈ W δ := by
             intro δ hδ
             by_contra hxnδ
@@ -939,7 +940,7 @@ theorem L0272 : L0272.Stmt.{u} := by
   have hT_eq : ∀ α : Ordinal.{u}, α0 ≤ α → α < (Cardinal.aleph.{u} 1).ord →
       T ∩ W α = T ∩ W α0 := by
     intro α
-    refine @WellFounded.induction (Ordinal.{u}) (· < ·) WellFoundedLT.wf
+    refine @WellFounded.induction (Ordinal.{u}) (· < ·) wellFounded_lt
       (fun α : Ordinal.{u} => α0 ≤ α → α < (Cardinal.aleph.{u} 1).ord →
         T ∩ W α = T ∩ W α0)
       α ?_
