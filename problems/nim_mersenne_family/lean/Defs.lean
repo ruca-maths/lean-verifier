@@ -53,7 +53,7 @@ def L (k : ℕ) : ℕ → State
     stateOfMoves A
 termination_by n => n
 decreasing_by
-  omega
+  all_goals omega
 
 /--
 SPEC 1「対象と定義域」：勝ち負け指示列 `W_k : ℕ → Bool`。
