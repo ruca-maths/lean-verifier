@@ -654,9 +654,11 @@ theorem L0272 : L0272.Stmt.{u} := by
         have hlt2 : Classical.choose hs < Classical.choose hs + 1 := by
           rw [← Order.succ_eq_add_one]; exact Order.lt_succ (Classical.choose hs)
         exact not_lt_of_ge (heq ▸ hle) hlt2
-    dsimp only [W]
-    rw [WellFoundedLT.fix_eq]
-    simp only [hne0, ↓reduceDIte, hs, hch]
+    conv_lhs =>
+      dsimp only [W]
+      rw [WellFoundedLT.fix_eq, dif_neg hne0, dif_pos hs]
+      dsimp only
+    rw [hch]
     rfl
   have hW_lim : ∀ lam : Ordinal.{u},
       0 < lam →
@@ -675,7 +677,8 @@ theorem L0272 : L0272.Stmt.{u} := by
   have hmain : ∀ α : Ordinal.{u}, α < (Cardinal.aleph.{u} 1).ord →
       W α ∈ D_cal ∧ ∀ β : Ordinal.{u}, β < α → W α ⊆ W β := by
     intro α
-    refine WellFoundedLT.induction α (fun α ih hα_lt => ?_)
+    refine WellFoundedLT.induction α ?_
+    intro α ih hα_lt
     by_cases h0 : α = 0
     · subst h0
       rw [hW_zero]
@@ -929,7 +932,8 @@ theorem L0272 : L0272.Stmt.{u} := by
   have hT_eq : ∀ α : Ordinal.{u}, α0 ≤ α → α < (Cardinal.aleph.{u} 1).ord →
       T ∩ W α = T ∩ W α0 := by
     intro α
-    refine WellFoundedLT.induction α (fun α ih hα0 hα_lt => ?_)
+    refine WellFoundedLT.induction α ?_
+    intro α ih hα0 hα_lt
     rcases lt_or_eq_of_le hα0 with hgt | rfl
     · by_cases hs : ∃ γ : Ordinal.{u}, α = γ + 1
       · obtain ⟨γ, rfl⟩ := hs
@@ -993,7 +997,8 @@ theorem L0272 : L0272.Stmt.{u} := by
           rw [hW_succ α]
           intro h
           exact h.2 (Set.mem_iUnion.mpr ⟨0, x.2.1⟩)⟩
-      exact Cardinal.mk_le_of_injective (fun _ _ h => Subtype.ext (congrArg Subtype.val h))
+      have hι : Function.Injective ι := fun _ _ h => Subtype.ext (congrArg Subtype.val h)
+      exact Cardinal.mk_le_of_injective hι
     exact le_antisymm hle hge
   exact ⟨hW_succ α, hOα.1, hOα.2.1, hOα.2.2.1, hOα.2.2.2.1, hOα.2.2.2.2, hmk_diff⟩
 
