@@ -57,17 +57,27 @@ private def subtypeImageHomeomorph {X : Type u} [TopologicalSpace X]
     ↥t ≃ₜ ↥((Subtype.val : ↥B → X) '' t) where
   toFun x := ⟨x.1.1, ⟨x.1, x.2, rfl⟩⟩
   invFun y :=
-    let hyB : y.1 ∈ B := by rcases y.2 with ⟨z, _, hz⟩; exact hz ▸ z.2
-    ⟨⟨y.1, hyB⟩,
+    ⟨⟨y.1, by rcases y.2 with ⟨z, _, hz⟩; exact hz ▸ z.2⟩,
      by
        rcases y.2 with ⟨z, hz1, hz2⟩
-       have hz : (⟨y.1, hyB⟩ : ↥B) = z := Subtype.ext hz2.symm
+       have hz : (⟨y.1, hz2 ▸ z.2⟩ : ↥B) = z := Subtype.ext hz2.symm
        rw [hz]
        exact hz1⟩
   left_inv _ := Subtype.ext (Subtype.ext rfl)
   right_inv _ := Subtype.ext rfl
-  continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
-  continuous_invFun := (continuous_subtype_val.subtype_mk _).subtype_mk _
+  continuous_toFun :=
+    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk
+      (fun x => ⟨x.1, x.2, rfl⟩)
+  continuous_invFun := by
+    have hB : Continuous (fun y : ↥((Subtype.val : ↥B → X) '' t) =>
+        (⟨y.1, by rcases y.2 with ⟨z, _, hz⟩; exact hz ▸ z.2⟩ : ↥B)) :=
+      continuous_subtype_val.subtype_mk
+        (fun y => by rcases y.2 with ⟨z, _, hz⟩; exact hz ▸ z.2)
+    exact hB.subtype_mk (fun y => by
+      rcases y.2 with ⟨z, hz1, hz2⟩
+      have hz : (⟨y.1, hz2 ▸ z.2⟩ : ↥B) = z := Subtype.ext hz2.symm
+      rw [hz]
+      exact hz1)
 
 private lemma isClosed_image_subtypeVal {X : Type u} [TopologicalSpace X]
     {K : Set X} {S : Set ↥K} (hKclosed : IsClosed K) (hSclosed : IsClosed S) :
@@ -85,11 +95,22 @@ private lemma isClosed_image_subtypeVal {X : Type u} [TopologicalSpace X]
   rw [h]
   exact hKclosed.inter hFclosed
 
+private theorem isOpen_singleton_iff_discrete {X : Type u} [TopologicalSpace X] :
+    (∀ a : X, IsOpen ({a} : Set X)) ↔ DiscreteTopology X := by
+  constructor
+  · intro h
+    refine ⟨TopologicalSpace.ext_iff.mpr fun s => ⟨fun _ => trivial, fun _ => ?_⟩⟩
+    have hs : s = ⋃ a ∈ s, ({a} : Set X) := by ext x; simp
+    rw [hs]
+    exact isOpen_biUnion fun a _ => h a
+  · intro h a
+    exact (TopologicalSpace.ext_iff.mp h.eq_bot {a}).mpr trivial
+
 private lemma discreteTopology_of_homeomorph {X Y : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
     (hX : DiscreteTopology X) : DiscreteTopology Y := by
-  rw [discreteTopology_iff_isOpen_singleton X] at hX
-  rw [discreteTopology_iff_isOpen_singleton Y]
+  rw [← isOpen_singleton_iff_discrete] at hX
+  rw [← isOpen_singleton_iff_discrete]
   intro y
   have h : e '' {e.symm y} = {y} := by
     ext z
@@ -245,8 +266,13 @@ private lemma isOmega1CwH_of_homeomorph {X Y : Type u}
         ⟨e.symm y.1, by show e (e.symm y.1) ∈ D; rw [e.apply_symm_apply]; exact y.2⟩
       left_inv := fun x => Subtype.ext (e.symm_apply_apply x.1)
       right_inv := fun y => Subtype.ext (e.apply_symm_apply y.1)
-      continuous_toFun := (e.continuous.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun :=
+        (e.continuous.comp continuous_subtype_val).subtype_mk (fun x => x.2)
+      continuous_invFun :=
+        (e.symm.continuous.comp continuous_subtype_val).subtype_mk (fun x => by
+          show e (e.symm x.1) ∈ D
+          rw [e.apply_symm_apply]
+          exact x.2) }
   have hD'disc : DiscreteTopology ↥D' := discreteTopology_of_homeomorph eD.symm hDdisc
   have hD'card : Cardinal.mk ↥D' ≤ Cardinal.aleph 1 := by
     rw [Cardinal.mk_congr eD.toEquiv]
@@ -272,14 +298,14 @@ private lemma isClosed_and_discrete_of_subset {X : Type u} [TopologicalSpace X]
     {D S : Set X} (hDclosed : IsClosed D) (hDdisc : DiscreteTopology ↥D) (hSD : S ⊆ D) :
     IsClosed S ∧ DiscreteTopology ↥S := by
   have hDopen_sing : ∀ d : ↥D, IsOpen ({d} : Set ↥D) :=
-    (discreteTopology_iff_isOpen_singleton ↥D).mp hDdisc
+    isOpen_singleton_iff_discrete.mpr hDdisc
   have hS_in_D_closed : IsClosed ((Subtype.val : ↥D → X) ⁻¹' S) := by
     have hcomp_open : IsOpen (((Subtype.val : ↥D → X) ⁻¹' S)ᶜ) := by
       rw [isOpen_iff_forall_mem_open]
       intro d hd
       exact ⟨{d}, fun x hx => by
         rw [Set.mem_singleton_iff.mp hx]; exact hd, hDopen_sing d, Set.mem_singleton d⟩
-    exact hcomp_open.isClosed_compl
+    exact isOpen_compl_iff.mp hcomp_open
   have hSclosed : IsClosed S := by
     rcases isClosed_induced_iff.mp hS_in_D_closed with ⟨F, hFclosed, hFeq⟩
     have hSeq : S = D ∩ F := by
@@ -297,7 +323,7 @@ private lemma isClosed_and_discrete_of_subset {X : Type u} [TopologicalSpace X]
     rw [hSeq]
     exact hDclosed.inter hFclosed
   have hSdisc : DiscreteTopology ↥S := by
-    rw [discreteTopology_iff_isOpen_singleton ↥S]
+    rw [← isOpen_singleton_iff_discrete]
     intro s
     have hd_open : IsOpen ({(⟨s.1, hSD s.2⟩ : ↥D)} : Set ↥D) := hDopen_sing ⟨s.1, hSD s.2⟩
     rcases isOpen_induced_iff.mp hd_open with ⟨U, hUopen, hUeq⟩
