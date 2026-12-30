@@ -752,6 +752,7 @@ private theorem FD_run_bound (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1)
       have h := xSeq_pos_of_le k hk hk8 d hprev (d - 1) (by omega)
       omega⟩ = true := by
     apply hS.1
+    dsimp only
     have h := xSeq_pos_of_le k hk hk8 d hprev (d - 1) (by omega)
     omega
   have h_v2_zero : v2 (xSeq k (d - 1)) = 0 := v2_eq_zero_of_odd _ h_xdm1_odd
@@ -916,7 +917,7 @@ private theorem isPeriodFrom_add_mul {α : Type*} {f : ℕ → α} {p t : ℕ}
     rw [h1, hper (x + q * t) (by omega), ih]
 
 private theorem isPeriodFrom_mod {α : Type*} {f : ℕ → α} {p t : ℕ}
-    (ht : 0 < t) (hper : IsPeriodFrom f p t) (x : ℕ) (hx : p ≤ x) :
+    (_ht : 0 < t) (hper : IsPeriodFrom f p t) (x : ℕ) (hx : p ≤ x) :
     f (p + (x - p) % t) = f x := by
   have hdecomp : (p + (x - p) % t) + ((x - p) / t) * t = x := by
     have h := Nat.div_add_mod (x - p) t
@@ -993,11 +994,14 @@ theorem L0006 : L0006.Stmt := by
           exact htrue t (by omega)
         have hnext := ((hstep' (a + t)).1 ht_true).2
         have hadd : a + (t + 1) = (a + t) + 1 := by omega
-        rw [hadd, hnext, hrec, ← Function.iterate_succ_apply']
+        rw [hadd, hnext, hrec]
+        exact (Function.iterate_succ_apply' (L0004a2.FD k) t (S a)).symm
     rcases FD_run_bound k hk hk8 (S 0) hS0_in_I with ⟨r0, hr0_le, hr0_true, hr0_false⟩
     have hSr0_false : S r0 ⟨(k + 1) / 2 - 1, by omega⟩ = false := by
-      have heq := hstep_iterate 0 r0 hr0_true r0 le_rfl
-      simpa [heq] using hr0_false
+      have heq : S r0 = (L0004a2.FD k)^[r0] (S 0) := by
+        simpa [Nat.zero_add] using hstep_iterate 0 r0 hr0_true r0 le_rfl
+      rw [heq]
+      exact hr0_false
     let φ : ℕ × ℕ → ℕ := fun p => PS + (p.1 + p.2 - PS) % NS
     have hsub : Finset.Ico PS (PS + NS) ⊆ (E ×ˢ Finset.range ((k + 1) / 2)).image φ := by
       intro i hi
