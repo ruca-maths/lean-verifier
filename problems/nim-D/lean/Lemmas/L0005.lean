@@ -305,7 +305,7 @@ private lemma FDVal_ne_iff (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1)
         decide
     · simp only [hodd, ↓reduceIte]
       have hnot_eq :
-          (!L0005.FDVal k S (n / 2) ≠ !L0005.FDVal k S' (n / 2)) ↔
+          ((!L0005.FDVal k S (n / 2)) ≠ (!L0005.FDVal k S' (n / 2))) ↔
           (L0005.FDVal k S (n / 2) ≠ L0005.FDVal k S' (n / 2)) := by
         cases L0005.FDVal k S (n / 2) <;>
           cases L0005.FDVal k S' (n / 2) <;> decide
