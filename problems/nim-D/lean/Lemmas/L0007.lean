@@ -26,7 +26,8 @@ private lemma v2_and_oddPart_of_decomp {n e b : ℕ} (hb : b % 2 = 1) (hn : n = 
     simp only [v2, hn]
     rw [padicValNat.mul (pow_ne_zero e (by decide)) (Nat.ne_of_gt hb_pos), hve, hvb, add_zero]
   refine ⟨hv, ?_⟩
-  simp only [oddPart, hv, hn]
+  simp only [oddPart]
+  rw [hv, hn]
   exact Nat.mul_div_right b (Nat.pos_pow_of_pos e (show 0 < (2 : ℕ) by decide))
 
 private lemma exists_two_pow_mul_odd (n : ℕ) (hn : 0 < n) :
