@@ -57,11 +57,13 @@ private def subtypeImageHomeomorph {X : Type u} [TopologicalSpace X]
     ↥t ≃ₜ ↥((Subtype.val : ↥B → X) '' t) where
   toFun x := ⟨x.1.1, ⟨x.1, x.2, rfl⟩⟩
   invFun y :=
-    ⟨⟨y.1, by rcases y.2 with ⟨z, _, hz⟩; exact hz ▸ z.2⟩,
+    let hyB : y.1 ∈ B := by rcases y.2 with ⟨z, _, hz⟩; exact hz ▸ z.2
+    ⟨⟨y.1, hyB⟩,
      by
        rcases y.2 with ⟨z, hz1, hz2⟩
-       have hz : (⟨y.1, hz2 ▸ z.2⟩ : ↥B) = z := Subtype.ext hz2.symm
-       exact hz ▸ hz1⟩
+       have hz : (⟨y.1, hyB⟩ : ↥B) = z := Subtype.ext hz2.symm
+       rw [hz]
+       exact hz1⟩
   left_inv _ := Subtype.ext (Subtype.ext rfl)
   right_inv _ := Subtype.ext rfl
   continuous_toFun := (continuous_subtype_val.comp continuous_subtype_val).subtype_mk _
@@ -86,7 +88,8 @@ private lemma isClosed_image_subtypeVal {X : Type u} [TopologicalSpace X]
 private lemma discreteTopology_of_homeomorph {X Y : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
     (hX : DiscreteTopology X) : DiscreteTopology Y := by
-  rw [discreteTopology_iff_isOpen_singleton] at hX ⊢
+  rw [discreteTopology_iff_isOpen_singleton X] at hX
+  rw [discreteTopology_iff_isOpen_singleton Y]
   intro y
   have h : e '' {e.symm y} = {y} := by
     ext z
@@ -132,7 +135,7 @@ private lemma normalSpace_of_homeomorph {X Y : Type u}
     intro y hy1 hy2
     rcases hy1 with ⟨x1, hx1, rfl⟩
     rcases hy2 with ⟨x2, hx2, hx2eq⟩
-    exact huv hx1 (e.injective hx2eq.symm ▸ hx2)
+    exact huv hx1 (e.injective hx2eq ▸ hx2)
 
 private lemma t4Space_of_homeomorph {X Y : Type u}
     [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y)
@@ -171,7 +174,7 @@ private lemma countablyParacompactSpace_of_homeomorph {X Y : Type u}
       rcases hb with ⟨z, hzW, hzT⟩
       rcases hzW with ⟨w1, hw1, rfl⟩
       rcases hzT with ⟨w2, hw2, hw⟩
-      exact ⟨w1, hw1, (e.injective hw.symm) ▸ hw2⟩
+      exact ⟨w1, hw1, (e.injective hw) ▸ hw2⟩
   · intro b
     rcases hWref b with ⟨n, hn⟩
     refine ⟨n, ?_⟩
@@ -256,11 +259,12 @@ private lemma isOmega1CwH_of_homeomorph {X Y : Type u}
   · intro y1 y2 hne
     have hne' : eD.symm y1 ≠ eD.symm y2 := fun h => hne (eD.symm.injective h)
     have hdisj := hpair hne'
+    dsimp only at hdisj ⊢
     rw [Set.disjoint_left] at hdisj ⊢
     intro z hz1 hz2
     rcases hz1 with ⟨x1, hx1, rfl⟩
     rcases hz2 with ⟨x2, hx2, hx2eq⟩
-    exact hdisj hx1 (e.injective hx2eq.symm ▸ hx2)
+    exact hdisj hx1 (e.injective hx2eq ▸ hx2)
 
 /-! ### S1–S2: 閉離散部分集合の遺伝性 -/
 
@@ -293,7 +297,7 @@ private lemma isClosed_and_discrete_of_subset {X : Type u} [TopologicalSpace X]
     rw [hSeq]
     exact hDclosed.inter hFclosed
   have hSdisc : DiscreteTopology ↥S := by
-    rw [discreteTopology_iff_isOpen_singleton]
+    rw [discreteTopology_iff_isOpen_singleton ↥S]
     intro s
     have hd_open : IsOpen ({(⟨s.1, hSD s.2⟩ : ↥D)} : Set ↥D) := hDopen_sing ⟨s.1, hSD s.2⟩
     rcases isOpen_induced_iff.mp hd_open with ⟨U, hUopen, hUeq⟩
@@ -306,7 +310,7 @@ private lemma isClosed_and_discrete_of_subset {X : Type u} [TopologicalSpace X]
     constructor
     · intro h
       have h' : (⟨t.1, hSD t.2⟩ : ↥D) = ⟨s.1, hSD s.2⟩ := Set.mem_singleton_iff.mp h
-      exact Subtype.ext (congrArg Subtype.val h')
+      exact Subtype.ext (congrArg (Subtype.val : ↥D → X) h')
     · intro h
       subst h
       exact Set.mem_singleton _
@@ -573,7 +577,7 @@ private lemma concl2_of_hyp {M : Type u} [TopologicalSpace M]
       have hxin : ∀ r : ℕ, x.1 ∈ Ms (n0 + r) := by
         intro r
         induction r with
-        | zero => simpa using x.2
+        | zero => simp only [Nat.add_zero]; exact x.2
         | succ r ih =>
           apply (hWspec r).2.2 x.1 ih
           intro j
@@ -779,6 +783,7 @@ private lemma concl3_of_hyp {M : Type u} [TopologicalSpace M]
         rw [← (hVspec x).2] at hmem; exact hmem
       · intro x y hne
         have hd := hUpair (fun h => hne (eD.injective h))
+        dsimp only at hd ⊢
         rw [Set.disjoint_left] at hd ⊢
         intro z hz1 hz2
         have hz1' : (⟨z, subset_closure hz1.2⟩ : ↥(closure (W n))) ∈ U (eD x) := by
@@ -802,7 +807,7 @@ private lemma concl3_of_hyp {M : Type u} [TopologicalSpace M]
           Disjoint (O k1 ⟨d1.1, h1⟩) (O k2 ⟨d2.1, h2⟩) := by
         intro k1 k2 hk h1 h2
         subst hk
-        exact (hOspec k1).2 (fun h => hne (Subtype.ext (congrArg Subtype.val h)))
+        exact (hOspec k1).2 (fun h => hne (Subtype.ext (congrArg (Subtype.val : ↥(Dn k1) → M) h)))
       exact hOeq (idx d1) (idx d2) heq (hidx d1) (hidx d2)
     · exact (hWpair heq).mono
         ((hOspec (idx d1)).1 ⟨d1.1, hidx d1⟩).2.2
@@ -819,7 +824,7 @@ private lemma concl3_of_hyp {M : Type u} [TopologicalSpace M]
   have hD0_le : Cardinal.mk ↥(Dn n0) ≤ Cardinal.aleph 1 :=
     (Cardinal.mk_le_of_injective
       (f := fun x : ↥(Dn n0) => (⟨x.1, x.2.1⟩ : ↥D))
-      (fun _ _ h => Subtype.ext (congrArg Subtype.val h))).trans hDcard
+      (fun _ _ h => Subtype.ext (congrArg (Subtype.val : ↥D → M) h))).trans hDcard
   have hDcl_le : Cardinal.mk ↥Dcl ≤ Cardinal.aleph 1 := by
     rw [Cardinal.mk_congr eD.toEquiv]; exact hD0_le
   have hDcl_gt : ¬ Cardinal.mk ↥Dcl ≤ Cardinal.aleph0 := by
