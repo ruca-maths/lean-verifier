@@ -1123,8 +1123,8 @@ private lemma S13_m_false {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (ht�
   have hHm : HPred k m t m := by
     have hEu := hE m (by omega) (by omega)
     split_ifs at hEu with h1 h2
-    · exact hEu.2 (by simp [hPm, show m ≠ m - 1 by omega, show m ≠ k - 1 by omega, show m ≠ k by omega])
-    · exact hEu.2 hPm
+    · subst h1; exact hEu.2 (by simp [hPm, show m ≠ m - 1 by omega, show m ≠ k - 1 by omega, show m ≠ k by omega])
+    · subst h2; exact hEu.2 hPm
     · have hne : m ≠ 2 * m - sVal t := by
         have hlt : sVal t < m := by
           rw [sVal_eq_two_pow t ht1]
@@ -1183,7 +1183,7 @@ private lemma S14_low_v2_eq_S0 {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) 
           have hEu := hE (m + j) (by omega) (by omega)
           split_ifs at hEu with h1 h2
           · omega
-          · rw [hEu]; exact hnot_P
+          · subst h2; rw [hEu]; exact hnot_P
           · rw [hEu]; exact fun h => hnot_P h.1
         have hSt_mj : SSeq k m t (m + j) = false := by
           by_contra hne
@@ -1357,7 +1357,7 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
             have hH_mj_f : ¬ HPred k m t (m + j) := by
               split_ifs at hEt_mj with h1 h2
               · exact absurd h1 ht_one
-              · rw [hEt_mj]; exact hnot_P_mj
+              · subst h2; rw [hEt_mj]; exact hnot_P_mj
               · rw [hEt_mj]; exact fun h => hnot_P_mj h.1
             simp [hne_t1, hH_u_iff, hH_mj_f, hu_eq_spec]
         · have hb1_lt : b + 1 < M := by omega
@@ -1381,14 +1381,18 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
             split_ifs at hEt_mj with h1 h2
             · subst h1
               have hne_m1 : m + j ≠ m - 1 := by omega
-              have hne_k : m + j ≠ k := by omega
+              have hne_k : m + j ≠ k := by
+                intro heq
+                have : v2 (m + j) = 0 := by rw [heq]; exact v2_odd (by omega)
+                rw [hvmj] at this
+                omega
               have hne_k1 : m + j ≠ k - 1 := by
                 intro heq
                 have : u = 2 * m - sVal 2 := by
                   simp [hst1]; omega
                 exact hu_ne_spec this
               simp [hEt_mj, hne_m1, hne_k, hne_k1]
-            · exact hEt_mj
+            · subst h2; exact hEt_mj
             · have hne_spec : m + j ≠ 2 * m - sVal t := by
                 intro heq
                 have hlt : sVal t < m := by
@@ -1455,7 +1459,11 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
             split_ifs at hEt_mj with h1 h2
             · subst h1
               have hne_m1 : m + j ≠ m - 1 := by omega
-              have hne_k : m + j ≠ k := by omega
+              have hne_k : m + j ≠ k := by
+                intro heq
+                have : v2 (m + j) = 0 := by rw [heq]; exact v2_odd (by omega)
+                rw [hvmj] at this
+                omega
               have hne_k1 : m + j ≠ k - 1 := by
                 intro heq
                 have : v2 (m + j) = 1 := by
@@ -1464,7 +1472,7 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
                 rw [hvmj] at this
                 omega
               exact hEt_mj.2 (by simp [hP_mj_t, hne_m1, hne_k, hne_k1])
-            · exact hEt_mj.2 hP_mj_t
+            · subst h2; exact hEt_mj.2 hP_mj_t
             · have hne_spec : m + j ≠ 2 * m - sVal t := by
                 intro heq
                 have hlt : sVal t < m := by
@@ -1530,7 +1538,11 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
             split_ifs at hEt_mj with h1 h2
             · subst h1
               have hne_m1 : m + j ≠ m - 1 := by omega
-              have hne_k : m + j ≠ k := by omega
+              have hne_k : m + j ≠ k := by
+                intro heq
+                have : v2 (m + j) = 0 := by rw [heq]; exact v2_odd (by omega)
+                rw [hvmj] at this
+                omega
               have hne_k1 : m + j ≠ k - 1 := by
                 intro heq
                 have : v2 (m + j) = 1 := by
@@ -1539,7 +1551,7 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
                 rw [hvmj] at this
                 omega
               rw [hEt_mj]; simp [hnot_P_mj, hne_m1, hne_k, hne_k1]
-            · rw [hEt_mj]; exact hnot_P_mj
+            · subst h2; rw [hEt_mj]; exact hnot_P_mj
             · rw [hEt_mj]; exact fun h => hnot_P_mj h.1
           have hmain : HPred k m (t + 1) u ↔ PPred (t + 1) u := by
             rw [hH_u_iff, hH_j_eq]
