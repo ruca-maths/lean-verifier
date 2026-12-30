@@ -1351,15 +1351,18 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
               simp [hst1] at hu_eq_spec; omega
             have hH_mj : HPred k m 1 (m + j) := by
               simp only [↓reduceIte] at hEt_mj
-              rw [hEt_mj]; simp [hnot_P_mj, hmj_k1]
-            simp [hH_u_iff, hH_mj, hP_u_t]
+              rw [hEt_mj]
+              exact ⟨fun h => absurd h hnot_P_mj, fun h => absurd hmj_k1 h.2.1⟩
+            rw [if_pos rfl]
+            exact ⟨fun _ => hP_u_t, fun _ => hH_u_iff.2 hH_mj⟩
           · have hne_t1 : t + 1 ≠ 2 := by omega
             have hH_mj_f : ¬ HPred k m t (m + j) := by
-              split_ifs at hEt_mj with h1 h2
-              · exact absurd h1 ht_one
+              simp only [ht_one, ↓reduceIte] at hEt_mj
+              split_ifs at hEt_mj with h2
               · subst h2; rw [hEt_mj]; exact hnot_P_mj
               · rw [hEt_mj]; exact fun h => hnot_P_mj h.1
-            simp [hne_t1, hH_u_iff, hH_mj_f, hu_eq_spec]
+            simp only [hne_t1, ↓reduceIte]
+            exact ⟨fun h => absurd (hH_u_iff.1 h) hH_mj_f, fun h => absurd hu_eq_spec h.2⟩
         · have hb1_lt : b + 1 < M := by omega
           have hu_ne_spec : u ≠ 2 * m - sVal (t + 1) := by
             intro heq
