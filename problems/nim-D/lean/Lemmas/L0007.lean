@@ -1230,7 +1230,9 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
         intro ⟨hdvd, _⟩
         rw [hst1, dvd_two_pow_iff_le_v2 (by omega)] at hdvd
         omega
-      split_ifs <;> simp [hnot_H, hnot_P]
+      split_ifs with ht2
+      · rw [ht2] at hnot_H hnot_P; simp [hnot_H, hnot_P]
+      · simp [hnot_H, hnot_P]
     · push_neg at hlow
       have hdvd_u : sVal (t + 1) ∣ u := by
         rw [hst1, dvd_two_pow_iff_le_v2 (by omega)]; exact hlow
@@ -1400,7 +1402,11 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
                 rw [hvmj, hvj_eq, hvs] at hvmj_eq
                 omega
               simp [hEt_mj, hne_spec]
-          split_ifs <;> simp [hH_u_iff, hHE_eq, hP_eq, hu_ne_spec]
+          have hmain : HPred k m (t + 1) u ↔ PPred (t + 1) u :=
+            hH_u_iff.trans (hHE_eq.trans hP_eq)
+          split_ifs with ht2
+          · rw [ht2] at hmain; exact hmain
+          · exact hmain.trans ⟨fun h => ⟨h, hu_ne_spec⟩, fun h => h.1⟩
       · by_cases he_odd : e % 2 = 1
         · have hS0_u_f : SSeq k m 0 u = false := by
             rw [hS0_u, hvu_eq]; simp; omega
@@ -1416,7 +1422,9 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
               rw [hst1]; exact Nat.pow_lt_pow_right (by decide) (by omega)
             omega
           have hH_j_eq : HPred k m (t + 1) j ↔ PPred (t + 1) u := by
-            split_ifs at hih_j <;> simp [hih_j, hP_j_eq, hj_ne_spec]
+            split_ifs at hih_j with ht2
+            · rw [← ht2] at hih_j; exact hih_j.trans hP_j_eq
+            · exact (hih_j.trans ⟨fun h => h.1, fun h => ⟨h, hj_ne_spec⟩⟩).trans hP_j_eq
           have hu_ne_spec : u ≠ 2 * m - sVal (t + 1) := by
             intro heq
             have hvs : v2 (2 * m - sVal (t + 1)) = 2 * t := by
@@ -1470,11 +1478,12 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
                 rw [hvmj] at this
                 omega
               exact hEt_mj.2 ⟨hP_mj_t, hne_spec⟩
-          split_ifs <;> simp [hH_u_iff, hH_j_eq, hu_ne_spec]
-          all_goals
-            constructor
-            · exact fun h => h.1
-            · exact fun h => ⟨h, himp h⟩
+          have hmain : HPred k m (t + 1) u ↔ PPred (t + 1) u := by
+            rw [hH_u_iff, hH_j_eq]
+            exact ⟨fun h => h.1, fun h => ⟨h, himp h⟩⟩
+          split_ifs with ht2
+          · rw [ht2] at hmain; exact hmain
+          · exact hmain.trans ⟨fun h => ⟨h, hu_ne_spec⟩, fun h => h.1⟩
         · have hS0_u_t : SSeq k m 0 u = true := by
             rw [hS0_u, hvu_eq]; simp; omega
           have hS0_j_f : SSeq k m 0 j = false := by
@@ -1489,7 +1498,9 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
               rw [hst1]; exact Nat.pow_lt_pow_right (by decide) (by omega)
             omega
           have hH_j_eq : HPred k m (t + 1) j ↔ PPred (t + 1) u := by
-            split_ifs at hih_j <;> simp [hih_j, hP_j_eq, hj_ne_spec]
+            split_ifs at hih_j with ht2
+            · rw [← ht2] at hih_j; exact hih_j.trans hP_j_eq
+            · exact (hih_j.trans ⟨fun h => h.1, fun h => ⟨h, hj_ne_spec⟩⟩).trans hP_j_eq
           have hu_ne_spec : u ≠ 2 * m - sVal (t + 1) := by
             intro heq
             have hvs : v2 (2 * m - sVal (t + 1)) = 2 * t := by
@@ -1530,13 +1541,16 @@ private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : 
               rw [hEt_mj]; simp [hnot_P_mj, hne_m1, hne_k, hne_k1]
             · rw [hEt_mj]; exact hnot_P_mj
             · rw [hEt_mj]; exact fun h => hnot_P_mj h.1
-          split_ifs <;> simp [hH_u_iff, hH_j_eq, hu_ne_spec]
-          all_goals
+          have hmain : HPred k m (t + 1) u ↔ PPred (t + 1) u := by
+            rw [hH_u_iff, hH_j_eq]
             constructor
             · rintro (h | h)
               · exact h
               · by_contra hnot; exact himp hnot h
-            · intro h; left; exact h
+            · intro h; exact Or.inl h
+          split_ifs with ht2
+          · rw [ht2] at hmain; exact hmain
+          · exact hmain.trans ⟨fun h => ⟨h, hu_ne_spec⟩, fun h => h.1⟩
 
 private lemma S16_all_E {ℓ : ℕ} (hℓ : 2 ≤ ℓ) :
     ∀ t : ℕ, 1 ≤ t → t ≤ ℓ →
