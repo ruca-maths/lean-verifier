@@ -1191,6 +1191,7 @@ private lemma S14_low_v2_eq_S0 {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) 
           exact hnot_H (by simp [HPred, hS0_mj, hne])
         simp [hS0_u, hS0_j, hSt_mj, hv_eq, hj_odd]
 
+set_option maxHeartbeats 800000 in
 private lemma S15_step {ℓ t : ℕ} (hℓ : 2 ≤ ℓ) (ht1 : 1 ≤ t) (htlt : t < ℓ)
     (hE : ECond (2 ^ (2 * ℓ + 1) - 1) (2 ^ (2 * ℓ)) t) :
     ECond (2 ^ (2 * ℓ + 1) - 1) (2 ^ (2 * ℓ)) (t + 1) := by
@@ -1580,7 +1581,17 @@ private lemma S17_period_S {ℓ : ℕ} (hℓ : 2 ≤ ℓ) :
       exact (dvd_two_pow_iff_le_v2 (by omega)).2 hlt
     have hum : u = m := by
       rcases hdvd with ⟨q, hq⟩
-      have : q = 1 := by omega
+      have : q = 1 := by
+        have hpos : 1 ≤ m * q := by omega
+        have hlt2 : m * q < 2 * m := by omega
+        have hq0 : q ≠ 0 := by
+          intro h0; rw [h0, Nat.mul_zero] at hpos; omega
+        have hq_le : q ≤ 1 := by
+          by_contra h
+          have h2 : 2 ≤ q := by omega
+          have : m * 2 ≤ m * q := Nat.mul_le_mul_left m h2
+          omega
+        omega
       subst this; simpa using hq
     subst hum
     have hS0_m : SSeq k m 0 m = true := by
@@ -1597,8 +1608,15 @@ private lemma S17_period_S {ℓ : ℕ} (hℓ : 2 ≤ ℓ) :
       omega
     have hvj : v2 j = 2 * ℓ - 1 := by rw [hj_eq, v2_pow_two]
     have hS_j : SSeq k m (ℓ + 1) j = false := by
+      have hj1 : 1 ≤ j := by
+        rw [hj_eq]
+        exact Nat.one_le_pow _ _ (by omega)
+      have hjk : j ≤ 2 ^ (2 * ℓ + 1) - 1 := by
+        have hpow : 2 ^ (2 * ℓ + 1) = 2 * m := by
+          simp only [m, pow_succ']
+        omega
       have := S14_low_v2_eq_S0 hℓ (by omega) le_rfl
-        (by rwa [hk_eq]) (by rwa [hk_eq]) (by omega) (by rwa [hk_eq]; omega) (by omega)
+        (by rwa [hk_eq]) (by rwa [hk_eq]) (u := j) hj1 hjk (by rw [hvj]; omega)
       rw [hk_eq] at this
       rw [this, S0_eq_v2_even hm rfl (by omega) (by omega), hvj]
       simp [show (2 * ℓ - 1) % 2 = 1 by omega]
@@ -1847,7 +1865,9 @@ theorem L0007 : L0007.Stmt := by
       omega
     omega
   have hP0_eq : P0 k = 0 :=
-    Nat.eq_zero_of_le_zero (Nat.sInf_le (by rw [hT0_eq]; exact hper_T))
+    Nat.eq_zero_of_le_zero (Nat.sInf_le (by
+      change 0 ∈ {p | IsPeriodFrom (W k) p (T0 k)}
+      rw [hT0_eq]; exact hper_T))
   refine ⟨hK1, hP0_eq, hT0_eq, ?_⟩
   rw [hP0_eq, hT0_eq, zero_add]
   have hset : (Finset.Ico 0 T).filter (fun n => W k n = true) =
