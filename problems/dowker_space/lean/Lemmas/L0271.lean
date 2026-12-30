@@ -225,7 +225,7 @@ theorem L0271 : L0271.Stmt.{u} := by
       by_cases hi : i.1 < k
       · by_cases hj : j.1 < k
         · simp only [g', dif_pos hi, dif_pos hj]
-          exact hg.2.2.2 ⟨i.1, hi⟩ ⟨j.1, hj⟩ (fun heq => hij (Fin.ext (congrArg Fin.val heq)))
+          exact hg.2.2.2 ⟨i.1, hi⟩ ⟨j.1, hj⟩ (fun heq => hij (Fin.ext (congrArg (fun x : Fin k => x.1) heq)))
         · simp only [g', dif_pos hi, dif_neg hj]
           ext z
           simp only [Set.mem_inter_iff, Set.mem_empty_iff_false, iff_false]
@@ -271,18 +271,18 @@ theorem L0271 : L0271.Stmt.{u} := by
   have hO_lt : ∀ {i n : ℕ} (h : i < n),
       O i = (seq (n + 1)).1 ⟨i, Nat.lt_trans h (Nat.lt_succ_self n)⟩ := by
     intro i n h
-    exact (hseq_mono (Nat.succ_le_of_lt h) ⟨i, Nat.lt_succ_self i⟩).symm
+    exact (hseq_mono (Nat.succ_le_succ (Nat.le_of_lt h)) ⟨i, Nat.lt_succ_self i⟩).symm
   have hO_open : ∀ n : ℕ, IsOpen (O n) := fun n => (seq (n + 1)).2.1 ⟨n, Nat.lt_succ_self n⟩
   have hO_sub_B : ∀ n : ℕ, B n ⊆ O n := fun n => (seq (n + 1)).2.2.1 ⟨n, Nat.lt_succ_self n⟩
   have hO_cl_disj : ∀ n m : ℕ, n ≠ m → closure (O n) ∩ closure (O m) = ∅ := by
     intro n m hnm
     rcases Nat.lt_or_gt_of_ne hnm with hlt | hgt
     · rw [hO_lt hlt]
-      exact (seq (m + 1)).2.2.2 ⟨n, Nat.lt_trans hlt (Nat.lt_succ_self m)⟩ ⟨m, Nat.lt_succ_self m⟩
-        (fun heq => hnm (congrArg Fin.val heq))
+      exact (seq (m + 1)).2.2.2.2 ⟨n, Nat.lt_trans hlt (Nat.lt_succ_self m)⟩ ⟨m, Nat.lt_succ_self m⟩
+        (fun heq => hnm (congrArg (fun x : Fin (m + 1) => x.1) heq))
     · rw [Set.inter_comm, hO_lt hgt]
-      exact (seq (n + 1)).2.2.2 ⟨m, Nat.lt_trans hgt (Nat.lt_succ_self n)⟩ ⟨n, Nat.lt_succ_self n⟩
-        (fun heq => hnm (congrArg Fin.val heq).symm)
+      exact (seq (n + 1)).2.2.2.2 ⟨m, Nat.lt_trans hgt (Nat.lt_succ_self n)⟩ ⟨n, Nat.lt_succ_self n⟩
+        (fun heq => hnm (congrArg (fun x : Fin (n + 1) => x.1) heq).symm)
   have hO_disj : ∀ n m : ℕ, n ≠ m → O n ∩ O m = ∅ := by
     intro n m hnm
     ext z
@@ -426,7 +426,7 @@ theorem L0271 : L0271.Stmt.{u} := by
           fun n => (hFwitness.1 n).preimage hι_cont
         have hFR_anti : ∀ n : ℕ,
             (Subtype.val : ↥R → Z) ⁻¹' F (n + 1) ⊆ (Subtype.val : ↥R → Z) ⁻¹' F n :=
-          fun n _ hx => hFwitness.2.1 n hx
+          fun n x hx => hFwitness.2.1 n (show ι x ∈ F_W (n + 1) from hx)
         have hFR_empty : (⋂ n : ℕ, (Subtype.val : ↥R → Z) ⁻¹' F n) = ∅ := by
           ext x
           simp only [Set.mem_iInter, Set.mem_preimage, Set.mem_empty_iff_false, iff_false]
