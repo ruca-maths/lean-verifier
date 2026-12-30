@@ -211,7 +211,7 @@ private lemma nfDeriv_one_eq_closure (Y : Type u) [TopologicalSpace Y] :
         left_inv := fun z => by ext; rfl
         right_inv := fun _ => rfl
         continuous_toFun := continuous_subtype_val
-        continuous_invFun := Continuous.subtype_mk continuous_id _ }
+        continuous_invFun := Continuous.subtype_mk continuous_id (fun z => by rw [h0]; exact Set.mem_univ z) }
     have hmap : e '' { z : ↥(L0268.nfDeriv Y 0) |
         ¬ L0268.IsFirstCountableAt ↥(L0268.nfDeriv Y 0) z } ⊆
         { z : Y | ¬ L0268.IsFirstCountableAt Y z } := by
@@ -225,7 +225,7 @@ private lemma nfDeriv_one_eq_closure (Y : Type u) [TopologicalSpace Y] :
         invFun := Subtype.val
         left_inv := fun _ => rfl
         right_inv := fun z => by ext; rfl
-        continuous_toFun := Continuous.subtype_mk continuous_id _
+        continuous_toFun := Continuous.subtype_mk continuous_id (fun z => by rw [h0]; exact Set.mem_univ z)
         continuous_invFun := continuous_subtype_val }
     refine ⟨e x, ?_, rfl⟩
     have hmap : e '' { z : Y | ¬ L0268.IsFirstCountableAt Y z } ⊆
@@ -330,8 +330,24 @@ private lemma countable_Iio_of_lt_aleph_one_ord {γ : Ordinal.{u}}
     rw [show (1 : Ordinal.{u}) = Order.succ 0 by rw [← Ordinal.add_one_eq_succ, zero_add],
       Cardinal.aleph_succ, Cardinal.aleph_zero]
   have hle : γ.card ≤ Cardinal.aleph0 := Order.lt_succ_iff.mp (hsucc ▸ hcard)
-  rw [← Cardinal.mk_le_aleph0_iff, Cardinal.mk_Iio_ordinal]
-  exact hle
+  have hcnt_of_le : ∀ o : Ordinal.{u}, o.card ≤ Cardinal.aleph0 → Countable (Set.Iio o) := by
+    intro o
+    refine Ordinal.inductionOn o ?_
+    intro α r _ hle'
+    rw [Ordinal.card_type] at hle'
+    have hcnt : Countable α := Cardinal.mk_le_aleph0_iff.mp hle'
+    obtain ⟨g, hg⟩ := hcnt.exists_injective_nat
+    refine ⟨⟨fun x => g (Classical.choose (Ordinal.typein_surj r x.2)), ?_⟩⟩
+    intro x y hxy
+    have h1 : Classical.choose (Ordinal.typein_surj r x.2) =
+        Classical.choose (Ordinal.typein_surj r y.2) := hg hxy
+    have h2 : Ordinal.typein r (Classical.choose (Ordinal.typein_surj r x.2)) =
+        Ordinal.typein r (Classical.choose (Ordinal.typein_surj r y.2)) :=
+      congrArg (Ordinal.typein r) h1
+    rw [Classical.choose_spec (Ordinal.typein_surj r x.2),
+      Classical.choose_spec (Ordinal.typein_surj r y.2)] at h2
+    exact Subtype.ext h2
+  exact hcnt_of_le γ hle
 
 private lemma aleph_one_lt_aleph_two : Cardinal.aleph.{u} 1 < Cardinal.aleph.{u} 2 := by
   have hsucc : Cardinal.aleph.{u} 2 = Order.succ (Cardinal.aleph.{u} 1) := by
@@ -492,7 +508,7 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
   -- Step 4: `0 < γ`, so `Set.Iio γ` is nonempty and countable, yielding a surjection `ℕ → Set.Iio γ`.
   have hγ_pos : 0 < γ := by
     by_contra hnotpos
-    have hγ0 : γ = 0 := le_antisymm (le_of_not_gt hnotpos) (zero_le γ)
+    have hγ0 : γ = 0 := le_antisymm (le_of_not_gt hnotpos) (Ordinal.zero_le γ)
     rw [hγ0] at hγ_cp
     have e0 : ↥(L0268.nfDeriv ↥W₀ 0) ≃ₜ ↥W₀ :=
       { toFun := Subtype.val
@@ -500,10 +516,11 @@ private lemma part1 (X : Type u) [TopologicalSpace X]
         left_inv := fun _ => Subtype.ext rfl
         right_inv := fun _ => rfl
         continuous_toFun := continuous_subtype_val
-        continuous_invFun := Continuous.subtype_mk continuous_id _ }
+        continuous_invFun := Continuous.subtype_mk continuous_id (fun y => by rw [nfDeriv_zero]; exact Set.mem_univ y) }
     exact hW₀_dowker.2 (cp_of_homeomorph e0 hγ_cp)
   have hIio_cnt : Countable ↥(Set.Iio γ) := countable_Iio_of_lt_aleph_one_ord hmin_lt
   obtain ⟨g, hg⟩ := hIio_cnt.exists_injective_nat
+  classical
   let f : ℕ → ↥(Set.Iio γ) := fun n =>
     if h : ∃ x : ↥(Set.Iio γ), g x = n then Classical.choose h else ⟨0, hγ_pos⟩
   have hf_surj : Function.Surjective f := by
