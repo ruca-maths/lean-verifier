@@ -805,7 +805,7 @@ theorem L0272 : L0272.Stmt.{u} := by
           have hOγ := Classical.choose_spec (hΦ_ex (W γ)) hWγ_D
           have hWγ_sub_W0 : W γ ⊆ W0 := by
             by_cases hγ0 : γ = 0
-            · rw [hγ0, hW_zero]; exact Set.Subset.rfl
+            · rw [hγ0, hW_zero]
             · rw [← hW_zero]
               exact (ih γ hγ_lt (lt_trans hγ_lt hα_lt)).2 0 (Ordinal.pos_iff_ne_zero.mpr hγ0)
           haveI : NormalSpace (↥(closure (O γ n) ∩ W γ)) :=
