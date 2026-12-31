@@ -4,7 +4,7 @@
   "protocol": "v2",
   "status": "AUTO_FROZEN",
   "frozen_at": "2026-12-28T18:45:00+09:00",
-  "updated_at": "2026-12-31T11:32:00+09:00",
+  "updated_at": "2026-12-31T16:24:00+09:00",
   "frozen_by": "lead-003 (INIT Stage A3); L0001 in lead-010; L0003 in lead-012; L0001a2 (replaces L0001Stmt naming) in lead-014; L0002 in lead-015; L0004 in lead-025; L0004a2 (replaces L0004 omega scope) in lead-026; L0007 in lead-034; L0005 in lead-049; L0006 in lead-058; L0008 in lead-066",
   "selected_candidate": "Cand1",
   "fidelity_verdict": "一致",
@@ -24,6 +24,7 @@
     "lean/Statements/L0007.lean": "PENDING",
     "lean/Statements/L0005.lean": "PENDING",
     "lean/Statements/L0006.lean": "PENDING",
-    "lean/Statements/L0008.lean": "PENDING"
+    "lean/Statements/L0008.lean": "PENDING",
+    "lean/Statements/L0009.lean": "PENDING"
   }
 }
