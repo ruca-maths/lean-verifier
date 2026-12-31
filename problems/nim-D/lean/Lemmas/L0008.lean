@@ -48,7 +48,8 @@ private lemma minPeriod_dvd {α : Type*} {f : ℕ → α}
     by_contra hr_ne
     have hr_pos : 0 < c % minPeriod f := Nat.pos_of_ne_zero hr_ne
     have hr_lt : c % minPeriod f < minPeriod f := Nat.mod_lt c hT_pos
-    have hdiv : minPeriod f * (c / minPeriod f) + c % minPeriod f = c := Nat.div_add_mod c (minPeriod f)
+    have hdiv : minPeriod f * (c / minPeriod f) + c % minPeriod f = c :=
+      Nat.div_add_mod c (minPeriod f)
     have hr_per : IsPeriodFrom f (max p (minPreperiod f)) (c % minPeriod f) := by
       intro n hn
       have h1 : f (n + c % minPeriod f + (c / minPeriod f) * minPeriod f) = f (n + c % minPeriod f) :=
@@ -223,13 +224,17 @@ private lemma exists_block (rk : ℕ → ℕ) (i : ℕ) :
       simp only [iSeq]
       omega
 
-/-! ### 主定理 `L0008` -/
+/-! ### 主定理 `L0008` の分割補題 -/
 
-theorem L0008 : L0008.Stmt := by
-  intro k hk hk8
-  rcases L0006 with ⟨hL6_1, _, hL6_3⟩
-  rcases hL6_1 k hk hk8 with ⟨hFE_inI, hS0_inI, hFirstZero⟩
-  -- Step 1: I_k 上の自己写像 Φ とラン列 (Z, rk) を構成する
+-- Step 1–2: I_k 上の自己写像 Φ からラン列 (Z, rk) と終局周期性を構成する
+private lemma exists_run_seq_periodic
+    (k : ℕ) (hk : 9 ≤ k)
+    (hFE_inI : ∀ s : Fin k → Bool, L0006.InI k (L0004a2.FE k s))
+    (hS0_inI : L0006.InI k (L0006.S0 k))
+    (hFirstZero : ∀ s : Fin k → Bool, L0006.InI k s → ∃ r : ℕ, L0008.IsFirstZero k hk s r) :
+    ∃ (Z : ℕ → (Fin k → Bool)) (rk : ℕ → ℕ),
+      L0008.IsRunSeq k hk Z rk ∧
+      (∃ p t : ℕ, 0 < t ∧ IsPeriodFrom rk p t) := by
   let R : Subtype (L0006.InI k) → ℕ :=
     fun s => Classical.choose (hFirstZero s.val s.property)
   have hR : ∀ s : Subtype (L0006.InI k), L0008.IsFirstZero k hk s.val (R s) :=
@@ -245,7 +250,6 @@ theorem L0008 : L0008.Stmt := by
     change (Φ^[t + 1] ⟨L0006.S0 k, hS0_inI⟩).val =
       L0004a2.FE k ((L0004a2.FD k)^[R (Zs t)] (Zs t).val)
     rw [Function.iterate_succ_apply' Φ t ⟨L0006.S0 k, hS0_inI⟩]
-  -- Step 2: 鳩の巣原理により rk の終局周期性と minPeriod rk > 0 を得る
   have hrep : ∃ a b : ℕ, a < b ∧ Zs a = Zs b := by
     obtain ⟨a, b, hab, heq⟩ := Finite.exists_ne_map_eq_of_infinite Z
     rcases lt_or_gt_of_ne hab with hlt | hgt
@@ -274,22 +278,22 @@ theorem L0008 : L0008.Stmt := by
     have hsplit : t = a₀ + (t - a₀) := by omega
     rw [hsplit]
     exact congrArg R (hZs_per_add (t - a₀))
-  have hrk_per_ex : ∃ p t : ℕ, 0 < t ∧ IsPeriodFrom rk p t := ⟨a₀, b₀ - a₀, he₀_pos, hrk_per_ae⟩
-  set er := minPeriod rk
-  set Pr := minPreperiod rk
-  have her_pos : 0 < er := minPeriod_pos hrk_per_ex
-  have hrk_per : IsPeriodFrom rk Pr er := isPeriodFrom_minPreperiod_minPeriod hrk_per_ex
-  -- Step 3: L0006 第 3 部から n, S を取り出し、iSeq rk と (Z, rk) を対応付ける
-  obtain ⟨n, hn_mono, hW_iff, hS_step, _, _, _, _⟩ := hL6_3 k hk hk8
-  let S : ℕ → (Fin k → Bool) :=
-    fun i idx => decide (L k (n i + (idx.val + 1)) = Label.single (idx.val + 1))
-  have hn0 : n 0 = 0 := by
-    obtain ⟨i, hi⟩ := (hW_iff 0).mp (W_zero k)
-    have hle : n 0 ≤ n i := hn_mono.monotone (Nat.zero_le i)
-    omega
-  have hS0 : S 0 = L0006.S0 k := by
-    funext idx
-    simp [S, L0006.S0, hn0]
+  exact ⟨Z, rk, hRun, a₀, b₀ - a₀, he₀_pos, hrk_per_ae⟩
+
+-- Step 3: iSeq rk と (Z, rk) を対応付け、ギャップ長の二択と特徴付けを得る
+private lemma gap_cases_and_iff
+    (k : ℕ) (hk : 9 ≤ k)
+    (Z : ℕ → (Fin k → Bool)) (rk : ℕ → ℕ)
+    (hRun : L0008.IsRunSeq k hk Z rk)
+    (n : ℕ → ℕ) (S : ℕ → (Fin k → Bool))
+    (hS0 : S 0 = L0006.S0 k)
+    (hS_step : ∀ i : ℕ,
+      (S i ⟨(k + 1) / 2 - 1, by omega⟩ = true →
+        n (i + 1) - n i = k + 2 ∧ S (i + 1) = L0004a2.FD k (S i)) ∧
+      (S i ⟨(k + 1) / 2 - 1, by omega⟩ = false →
+        n (i + 1) - n i = k + 1 ∧ S (i + 1) = L0004a2.FE k (S i))) :
+    (∀ i : ℕ, n (i + 1) - n i = k + 1 ∨ n (i + 1) - n i = k + 2) ∧
+    (∀ i : ℕ, n (i + 1) - n i = k + 1 ↔ ∃ t : ℕ, i = iSeq rk t + rk t) := by
   have hgap_cases : ∀ i : ℕ, n (i + 1) - n i = k + 1 ∨ n (i + 1) - n i = k + 2 := by
     intro i
     cases hb : S i ⟨(k + 1) / 2 - 1, by omega⟩
@@ -327,8 +331,8 @@ theorem L0008 : L0008.Stmt := by
     intro t
     induction t with
     | zero =>
-      change S 0 = L0006.S0 k
-      exact hS0
+      change S 0 = Z 0
+      rw [hS0, hRun.1]
     | succ t ih =>
       have hphase := hFD_phase (iSeq rk t) (Z t) (rk t) ih (hRun.2.1 t).2.1
       have hSend := (hphase (rk t) (le_refl _)).1
@@ -363,11 +367,29 @@ theorem L0008 : L0008.Stmt := by
         exact ⟨t, by omega⟩
     · rintro ⟨t, rfl⟩
       exact (hgap_block t (rk t) (le_refl _)).2 rfl
-  -- Step 4: 下界 N(k) ≤ q ≤ ((k+1)/2) * er
-  set P := iSeq rk Pr
-  set Q := iSeq rk (Pr + er)
-  set q := (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1)
-  set L := n Q - n P
+  exact ⟨hgap_cases, hgap_iff⟩
+
+-- Step 4: 下界 L0006.N k ≤ q ≤ ((k+1)/2) * er と W k の終局周期性
+private lemma lower_bound_and_period_W
+    (k : ℕ) (hk : 9 ≤ k)
+    (rk : ℕ → ℕ) (Pr er : ℕ)
+    (her_pos : 0 < er)
+    (hrk_per : IsPeriodFrom rk Pr er)
+    (hrk_bound : ∀ t : ℕ, rk t ≤ (k - 1) / 2)
+    (n : ℕ → ℕ) (hn_mono : StrictMono n)
+    (hW_iff : ∀ x : ℕ, W k x = true ↔ ∃ i : ℕ, n i = x)
+    (hgap_cases : ∀ i : ℕ, n (i + 1) - n i = k + 1 ∨ n (i + 1) - n i = k + 2)
+    (hgap_iff : ∀ i : ℕ, n (i + 1) - n i = k + 1 ↔ ∃ t : ℕ, i = iSeq rk t + rk t) :
+    let q := (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1)
+    0 < q ∧
+    q ≤ ((k + 1) / 2) * er ∧
+    (∃ d : ℕ, 1 ≤ d ∧ q = d * L0006.N k) ∧
+    IsPeriodFrom (W k) (P0 k) (T0 k) ∧
+    L0006.N k ≤ q := by
+  let P := iSeq rk Pr
+  let Q := iSeq rk (Pr + er)
+  let q := (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1)
+  let L := n Q - n P
   have hQ_eq : Q = P + q := iSeq_add_eq_sum rk Pr er
   have hq_ge_er : er ≤ q := by
     calc er = (Finset.Ico Pr (Pr + er)).sum (fun _ => 1) := by
@@ -378,7 +400,7 @@ theorem L0008 : L0008.Stmt := by
   have hq_le : q ≤ ((k + 1) / 2) * er := by
     calc (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1)
         ≤ (Finset.Ico Pr (Pr + er)).sum (fun _ => (k + 1) / 2) :=
-          Finset.sum_le_sum (fun t _ => by have := (hRun.2.1 t).1; omega)
+          Finset.sum_le_sum (fun t _ => by have := hrk_bound t; omega)
       _ = ((k + 1) / 2) * er := by
           simp [Finset.sum_const, Nat.card_Ico, smul_eq_mul, Nat.mul_comm]
   have hL_pos : 0 < L := by
@@ -469,31 +491,33 @@ theorem L0008 : L0008.Stmt := by
         push_neg at hlt
         have := hn_mono hlt
         omega
-      have hW1 : W k (x + L) = true := (hW_iff (x + L)).mpr ⟨i + q, by rw [hn_per_q i hi_ge, hi]⟩
+      have hW1 : W k (x + L) = true :=
+        (hW_iff (x + L)).mpr ⟨i + q, by rw [hn_per_q i hi_ge, hi]⟩
       rw [hW1, hWx]
-    · have hWx_f : W k x = false := by cases h : W k x <;> simp_all
-      by_contra hne
-      have hW1 : W k (x + L) = true := by cases h : W k (x + L) <;> simp_all
-      obtain ⟨j, hj⟩ := (hW_iff (x + L)).mp hW1
-      have hj_ge : Q ≤ j := by
-        by_contra hlt
-        push_neg at hlt
-        have := hn_mono hlt
-        have hle : n P ≤ n Q := hn_mono.monotone (by omega)
-        omega
-      have hj_eq : j = (j - q) + q := by omega
-      have hjm_ge : P ≤ j - q := by omega
-      have hnj : n (j - q) = x := by
-        have := hn_per_q (j - q) hjm_ge
-        rw [← hj_eq, hj] at this
-        omega
-      have hWx_t : W k x = true := (hW_iff x).mpr ⟨j - q, hnj⟩
-      rw [hWx_t] at hWx_f
-      cases hWx_f
+    · have hWx_f : W k x = false := Bool.eq_false_iff.mpr hWx
+      cases hW1 : W k (x + L) with
+      | false => rw [hWx_f]
+      | true =>
+        obtain ⟨j, hj⟩ := (hW_iff (x + L)).mp hW1
+        have hj_ge : Q ≤ j := by
+          by_contra hlt
+          push_neg at hlt
+          have := hn_mono hlt
+          have hle : n P ≤ n Q := hn_mono.monotone (by omega)
+          omega
+        have hj_eq : j = (j - q) + q := by omega
+        have hjm_ge : P ≤ j - q := by omega
+        have hnj : n (j - q) = x := by
+          have := hn_per_q (j - q) hjm_ge
+          rw [← hj_eq, hj] at this
+          omega
+        have hWx_t : W k x = true := (hW_iff x).mpr ⟨j - q, hnj⟩
+        rw [hWx_t] at hWx_f
+        cases hWx_f
   have hW_per_ex : ∃ p t : ℕ, 0 < t ∧ IsPeriodFrom (W k) p t := ⟨n P, L, hL_pos, hW_per_L⟩
   have hT0_per : IsPeriodFrom (W k) (P0 k) (T0 k) := isPeriodFrom_minPreperiod_minPeriod hW_per_ex
   have hT0_dvd_L : T0 k ∣ L := minPeriod_dvd hW_per_ex hL_pos hW_per_L
-  set d := L / T0 k
+  let d := L / T0 k
   have hL_eq : L = d * T0 k := (Nat.div_mul_cancel hT0_dvd_L).symm
   have hd_pos : 1 ≤ d := by
     by_contra h0
@@ -521,7 +545,28 @@ theorem L0008 : L0008.Stmt := by
   have hN_le_q : L0006.N k ≤ q := by
     rw [hq_eq_dN]
     exact Nat.le_mul_of_pos_left (L0006.N k) hd_pos
-  -- Step 5: 上界 er ≤ N(k)
+  exact ⟨hq_pos, hq_le, ⟨d, hd_pos, hq_eq_dN⟩, hT0_per, hN_le_q⟩
+
+-- Step 5: 上界 er ≤ L0006.N k
+private lemma upper_bound_er_le_N
+    (k : ℕ)
+    (rk : ℕ → ℕ) (Pr er : ℕ)
+    (her_pos : 0 < er)
+    (hrk_per : IsPeriodFrom rk Pr er)
+    (hrk_per_ex : ∃ p t : ℕ, 0 < t ∧ IsPeriodFrom rk p t)
+    (n : ℕ → ℕ) (hn_mono : StrictMono n)
+    (hW_iff : ∀ x : ℕ, W k x = true ↔ ∃ i : ℕ, n i = x)
+    (hgap_iff : ∀ i : ℕ, n (i + 1) - n i = k + 1 ↔ ∃ t : ℕ, i = iSeq rk t + rk t)
+    (d : ℕ) (hd_pos : 1 ≤ d)
+    (hq_eq_dN : (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1) = d * L0006.N k)
+    (hq_pos : 0 < (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1))
+    (hT0_per : IsPeriodFrom (W k) (P0 k) (T0 k)) :
+    er ≤ L0006.N k := by
+  let P := iSeq rk Pr
+  let q := (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1)
+  have hW_bool_per : ∀ x : ℕ, P0 k ≤ x → ((W k (x + T0 k) = true) ↔ (W k x = true)) := by
+    intro x hx
+    rw [hT0_per x hx]
   let i_star := max (P0 k) P
   have hn_per_N : ∀ i : ℕ, i_star ≤ i → n (i + L0006.N k) = n i + T0 k := by
     intro i hi
@@ -650,10 +695,10 @@ theorem L0008 : L0008.Stmt := by
       have hlt : iSeq rk t < iSeq rk (t + c) := iSeq_strictMono rk (by omega)
       omega
     have hlast1_G : G last1 := by
-      refine (hgap_iff last1).mpr ⟨t + c - 1, ?_⟩
-      have heq : t + c = (t + c - 1) + 1 := by omega
-      change iSeq rk (t + c) - 1 = iSeq rk (t + c - 1) + rk (t + c - 1)
-      rw [heq]
+      obtain ⟨m, hm⟩ : ∃ m : ℕ, t + c = m + 1 := ⟨t + c - 1, by omega⟩
+      refine (hgap_iff last1).mpr ⟨m, ?_⟩
+      show iSeq rk (t + c) - 1 = iSeq rk m + rk m
+      rw [hm]
       simp only [iSeq]
       omega
     have hlast2_ge : iSeq rk t ≤ last2 := by omega
@@ -666,9 +711,9 @@ theorem L0008 : L0008.Stmt := by
         have hlt1 : iSeq rk (t - 1) < iSeq rk t := iSeq_strictMono rk (by omega)
         omega
       have hprev_G : G (iSeq rk t - 1) := by
-        refine (hgap_iff (iSeq rk t - 1)).mpr ⟨t - 1, ?_⟩
-        have heq : t = (t - 1) + 1 := by omega
-        rw [heq]
+        obtain ⟨m, hm⟩ : ∃ m : ℕ, t = m + 1 := ⟨t - 1, by omega⟩
+        refine (hgap_iff (iSeq rk t - 1)).mpr ⟨m, ?_⟩
+        rw [hm]
         simp only [iSeq]
         omega
       have hshift_G : G (iSeq rk t - 1 + L0006.N k) := (hG_per (iSeq rk t - 1) htm1_ge).mpr hprev_G
@@ -723,7 +768,37 @@ theorem L0008 : L0008.Stmt := by
     omega
   have her_dvd_c : er ∣ c := minPeriod_dvd hrk_per_ex hc_pos hrk_per_c
   have her_le_c : er ≤ c := Nat.le_of_dvd hc_pos her_dvd_c
-  have her_le_N : er ≤ L0006.N k := le_trans her_le_c hc_le_N
+  exact le_trans her_le_c hc_le_N
+
+/-! ### 主定理 `L0008` -/
+
+theorem L0008 : L0008.Stmt := by
+  intro k hk hk8
+  rcases L0006 with ⟨hL6_1, _, hL6_3⟩
+  rcases hL6_1 k hk hk8 with ⟨hFE_inI, hS0_inI, hFirstZero⟩
+  obtain ⟨Z, rk, hRun, hrk_per_ex⟩ :=
+    exists_run_seq_periodic k hk hFE_inI hS0_inI hFirstZero
+  have her_pos : 0 < minPeriod rk := minPeriod_pos hrk_per_ex
+  have hrk_per : IsPeriodFrom rk (minPreperiod rk) (minPeriod rk) :=
+    isPeriodFrom_minPreperiod_minPeriod hrk_per_ex
+  obtain ⟨n, hn_mono, hW_iff, hS_step, _, _, _, _⟩ := hL6_3 k hk hk8
+  let S : ℕ → (Fin k → Bool) :=
+    fun i idx => decide (L k (n i + (idx.val + 1)) = Label.single (idx.val + 1))
+  have hn0 : n 0 = 0 := by
+    obtain ⟨i, hi⟩ := (hW_iff 0).mp (W_zero k)
+    have hle : n 0 ≤ n i := hn_mono.monotone (Nat.zero_le i)
+    omega
+  have hS0 : S 0 = L0006.S0 k := by
+    funext idx
+    simp [S, L0006.S0, hn0]
+  obtain ⟨hgap_cases, hgap_iff⟩ :=
+    gap_cases_and_iff k hk Z rk hRun n S hS0 hS_step
+  obtain ⟨hq_pos, hq_le, ⟨d, hd_pos, hq_eq_dN⟩, hT0_per, hN_le_q⟩ :=
+    lower_bound_and_period_W k hk rk (minPreperiod rk) (minPeriod rk) her_pos hrk_per
+      (fun t => (hRun.2.1 t).1) n hn_mono hW_iff hgap_cases hgap_iff
+  have her_le_N : minPeriod rk ≤ L0006.N k :=
+    upper_bound_er_le_N k rk (minPreperiod rk) (minPeriod rk) her_pos hrk_per hrk_per_ex
+      n hn_mono hW_iff hgap_iff d hd_pos hq_eq_dN hq_pos hT0_per
   exact ⟨Z, rk, hRun, hrk_per_ex, her_pos, her_le_N, hN_le_q, hq_le⟩
 
 end NimD
