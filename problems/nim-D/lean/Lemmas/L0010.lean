@@ -21,7 +21,7 @@ private theorem feVal_even {k : ℕ} {S : Fin k → Bool} {n : ℕ}
     (h0 : n ≠ 0) (heven : ¬ n % 2 = 1)
     (hlt : (k + 1) / 2 + n / 2 - 1 < k) :
     L0004a2.FEVal k S n =
-      (!(L0004a2.FEVal k S (n / 2))) && (!(S ⟨(k + 1) / 2 + n / 2 - 1, hlt⟩)) := by
+      ((!(L0004a2.FEVal k S (n / 2))) && (!(S ⟨(k + 1) / 2 + n / 2 - 1, hlt⟩))) := by
   rw [L0004a2.FEVal, dif_neg h0, if_neg heven, dif_pos hlt]
 
 private theorem isFirstZero_unique {k : ℕ} {hk : 9 ≤ k} {s : Fin k → Bool} {r1 r2 : ℕ}
@@ -223,6 +223,7 @@ private theorem mem_collectA {x : ℕ} {ls : List Label} {y : ℕ} :
         cases lbl with
         | top => exact List.mem_cons_of_mem _ hmem_rest
         | single q =>
+          dsimp only
           by_cases hq : q = x
           · rw [if_pos hq]; exact List.mem_cons_of_mem _ hmem_rest
           · rw [if_neg hq]; exact hmem_rest
