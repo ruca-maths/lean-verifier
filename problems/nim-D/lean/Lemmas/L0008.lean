@@ -552,6 +552,7 @@ private lemma upper_bound_er_le_N
     (k : ℕ)
     (rk : ℕ → ℕ) (Pr er : ℕ)
     (her_pos : 0 < er)
+    (her_eq : er = minPeriod rk)
     (hrk_per : IsPeriodFrom rk Pr er)
     (hrk_per_ex : ∃ p t : ℕ, 0 < t ∧ IsPeriodFrom rk p t)
     (n : ℕ → ℕ) (hn_mono : StrictMono n)
@@ -568,10 +569,12 @@ private lemma upper_bound_er_le_N
     intro x hx
     rw [hT0_per x hx]
   let i_star := max (P0 k) P
+  have hP0_le_istar : P0 k ≤ i_star := le_max_left _ _
+  have hP_le_istar : P ≤ i_star := le_max_right _ _
   have hn_per_N : ∀ i : ℕ, i_star ≤ i → n (i + L0006.N k) = n i + T0 k := by
     intro i hi
     have hni_ge_P0 : P0 k ≤ n i := by
-      have := hn_mono.id_le i
+      have hid : i ≤ n i := hn_mono.id_le i
       omega
     have hWi : W k (n i) = true := (hW_iff (n i)).mpr ⟨i, rfl⟩
     have hWiT : W k (n i + T0 k) = true := by rw [hT0_per (n i) hni_ge_P0, hWi]
@@ -611,9 +614,11 @@ private lemma upper_bound_er_le_N
       ((Finset.Ico I (I + d * L0006.N k)).filter G).card = d * c :=
     fun I hI => card_filter_Ico_add_mul G hG_per I hI d
   let t_star := max i_star Pr
+  have hi_le_tstar : i_star ≤ t_star := le_max_left _ _
+  have hPr_le_tstar : Pr ≤ t_star := le_max_right _ _
   have hc_pos : 0 < c := by
     have hI_ge : i_star ≤ iSeq rk t_star := by
-      have := (iSeq_strictMono rk).id_le t_star
+      have hid : t_star ≤ iSeq rk t_star := (iSeq_strictMono rk).id_le t_star
       omega
     have hdc : d * c = ((Finset.Ico (iSeq rk t_star) (iSeq rk t_star + q)).filter G).card := by
       rw [hq_eq_dN, hG_mul (iSeq rk t_star) hI_ge]
@@ -630,7 +635,8 @@ private lemma upper_bound_er_le_N
       rw [hrk_eq]
       have hmem : Pr + rm ∈ Finset.Ico Pr (Pr + er) := by
         simp only [Finset.mem_Ico]; omega
-      exact Finset.single_le_sum (fun _ _ => Nat.zero_le _) hmem
+      change rk (Pr + rm) + 1 ≤ (Finset.Ico Pr (Pr + er)).sum (fun t => rk t + 1)
+      exact Finset.single_le_sum (f := fun t => rk t + 1) (fun _ _ => Nat.zero_le _) hmem
     have hmemG : iSeq rk t_star + rk t_star ∈
         (Finset.Ico (iSeq rk t_star) (iSeq rk t_star + q)).filter G := by
       simp only [Finset.mem_filter, Finset.mem_Ico, G]
@@ -678,7 +684,7 @@ private lemma upper_bound_er_le_N
   have hiSeq_per_c : ∀ t : ℕ, t_star + 1 ≤ t → iSeq rk (t + c) = iSeq rk t + L0006.N k := by
     intro t ht
     have hIt_ge : i_star ≤ iSeq rk t := by
-      have := (iSeq_strictMono rk).id_le t
+      have hid : t ≤ iSeq rk t := (iSeq_strictMono rk).id_le t
       omega
     have h1 : ((Finset.Ico (iSeq rk t) (iSeq rk (t + c))).filter G).card = c :=
       hG_iSeq_add t c
@@ -706,7 +712,7 @@ private lemma upper_bound_er_le_N
       have htm1_ge : i_star ≤ iSeq rk t - 1 := by
         have ht1 : t_star ≤ t - 1 := by omega
         have hle1 : i_star ≤ iSeq rk (t - 1) := by
-          have := (iSeq_strictMono rk).id_le (t - 1)
+          have hid : t - 1 ≤ iSeq rk (t - 1) := (iSeq_strictMono rk).id_le (t - 1)
           omega
         have hlt1 : iSeq rk (t - 1) < iSeq rk t := iSeq_strictMono rk (by omega)
         omega
@@ -719,7 +725,7 @@ private lemma upper_bound_er_le_N
       have hshift_G : G (iSeq rk t - 1 + L0006.N k) := (hG_per (iSeq rk t - 1) htm1_ge).mpr hprev_G
       have hidx : iSeq rk t - 1 + L0006.N k = last2 := by
         have hpos : 0 < iSeq rk t := by
-          have := (iSeq_strictMono rk).id_le t
+          have hid : t ≤ iSeq rk t := (iSeq_strictMono rk).id_le t
           omega
         omega
       rw [← hidx]
@@ -766,7 +772,9 @@ private lemma upper_bound_er_le_N
     rw [hidx] at hb
     simp only [iSeq] at hb
     omega
-  have her_dvd_c : er ∣ c := minPeriod_dvd hrk_per_ex hc_pos hrk_per_c
+  have her_dvd_c : er ∣ c := by
+    rw [her_eq]
+    exact minPeriod_dvd hrk_per_ex hc_pos hrk_per_c
   have her_le_c : er ≤ c := Nat.le_of_dvd hc_pos her_dvd_c
   exact le_trans her_le_c hc_le_N
 
@@ -797,7 +805,7 @@ theorem L0008 : L0008.Stmt := by
     lower_bound_and_period_W k hk rk (minPreperiod rk) (minPeriod rk) her_pos hrk_per
       (fun t => (hRun.2.1 t).1) n hn_mono hW_iff hgap_cases hgap_iff
   have her_le_N : minPeriod rk ≤ L0006.N k :=
-    upper_bound_er_le_N k rk (minPreperiod rk) (minPeriod rk) her_pos hrk_per hrk_per_ex
+    upper_bound_er_le_N k rk (minPreperiod rk) (minPeriod rk) her_pos rfl hrk_per hrk_per_ex
       n hn_mono hW_iff hgap_iff d hd_pos hq_eq_dN hq_pos hT0_per
   exact ⟨Z, rk, hRun, hrk_per_ex, her_pos, her_le_N, hN_le_q, hq_le⟩
 
