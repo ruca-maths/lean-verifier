@@ -453,7 +453,8 @@ private theorem fMap_mem (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1) (j : ℕ)
     mVal k + 1 ≤ fMap k j ∧ fMap k j ≤ k := by
   have hu_odd : oddPart j % 2 = 1 := oddPart_mod_two j (by unfold mVal at hm; omega)
   have hu_le : oddPart j ≤ j := oddPart_le j
-  unfold fMap mVal at hm ⊢
+  unfold fMap
+  unfold mVal at hm ⊢
   omega
 
 private theorem fMap_inj (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1) (j₁ j₂ : ℕ)
@@ -524,10 +525,10 @@ private theorem FDVal_pow_two_mul_oddPart (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 
       unfold fMap mVal at hmem
       omega
     rw [dif_pos hidx]
-    change !(S ⟨fMap k j - 1, _⟩) = xor (S ⟨fMap k j - 1, _⟩) true
-    cases S ⟨fMap k j - 1, by
-      have hmem := fMap_mem k hk hk8 j hm hj
-      omega⟩ <;> rfl
+    simp only [decide_true]
+    have hidx' : fMap k j - 1 < k := hidx
+    change Bool.not (S ⟨fMap k j - 1, hidx'⟩) = xor (S ⟨fMap k j - 1, hidx'⟩) true
+    cases S ⟨fMap k j - 1, hidx'⟩ <;> rfl
   | succ s ih =>
     have hs_le : s ≤ v2 j := by omega
     have hrec := ih hs_le
@@ -549,7 +550,11 @@ private theorem FDVal_pow_two_mul_oddPart (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 
         congr 1
         omega
       have hj_eq : j = 2 ^ (v2 j - (s + 1)) * ((k + 1) / 2 - 1) := by
-        rw [← pow_v2_mul_oddPart j, hpow_split, mul_assoc, ← hx_def, heq]
+        calc
+          j = 2 ^ v2 j * oddPart j := (pow_v2_mul_oddPart j).symm
+          _ = (2 ^ (v2 j - (s + 1)) * 2 ^ (s + 1)) * oddPart j := by rw [hpow_split]
+          _ = 2 ^ (v2 j - (s + 1)) * (2 ^ (s + 1) * oddPart j) := by rw [mul_assoc]
+          _ = 2 ^ (v2 j - (s + 1)) * ((k + 1) / 2 - 1) := by rw [← hx_def, heq]
       by_cases hdiff : v2 j - (s + 1) = 0
       · rw [hdiff] at hj_eq
         simp at hj_eq
@@ -609,31 +614,37 @@ private theorem xSeq_stop (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 = 1) :
     by_contra hall
     push_neg at hall
     have hinj : Set.InjOn (xSeq k) (Finset.range ((k - 1) / 2) : Set ℕ) := by
+      have haux : ∀ t₁ t₂ : ℕ, t₁ < (k - 1) / 2 → t₂ < (k - 1) / 2 →
+          xSeq k t₁ = xSeq k t₂ → t₁ = t₂ := by
+        intro t₁
+        induction t₁ with
+        | zero =>
+          intro t₂ ht₁ ht₂ heq
+          cases t₂ with
+          | zero => rfl
+          | succ t₂' =>
+            have hmem := hall t₂' (by omega)
+            have hf := fMap_mem k hk hk8 (xSeq k t₂') hmem.1 hmem.2
+            simp only [xSeq] at heq
+            omega
+        | succ t₁' ih =>
+          intro t₂ ht₁ ht₂ heq
+          cases t₂ with
+          | zero =>
+            have hmem := hall t₁' (by omega)
+            have hf := fMap_mem k hk hk8 (xSeq k t₁') hmem.1 hmem.2
+            simp only [xSeq] at heq
+            omega
+          | succ t₂' =>
+            have hm₁ := hall t₁' (by omega)
+            have hm₂ := hall t₂' (by omega)
+            simp only [xSeq] at heq
+            have heq' := fMap_inj k hk hk8 _ _ hm₁.1 hm₁.2 hm₂.1 hm₂.2 heq
+            congr 1
+            exact ih t₂' (by omega) (by omega) heq'
       intro t₁ ht₁ t₂ ht₂ heq
       simp only [Finset.mem_coe, Finset.mem_range] at ht₁ ht₂
-      induction t₁ generalizing t₂ with
-      | zero =>
-        cases t₂ with
-        | zero => rfl
-        | succ t₂' =>
-          have hmem := hall t₂' (by omega)
-          have hf := fMap_mem k hk hk8 (xSeq k t₂') hmem.1 hmem.2
-          simp only [xSeq] at heq
-          omega
-      | succ t₁' ih =>
-        cases t₂ with
-        | zero =>
-          have hmem := hall t₁' (by omega)
-          have hf := fMap_mem k hk hk8 (xSeq k t₁') hmem.1 hmem.2
-          simp only [xSeq] at heq
-          omega
-        | succ t₂' =>
-          have hm₁ := hall t₁' (by omega)
-          have hm₂ := hall t₂' (by omega)
-          simp only [xSeq] at heq
-          have heq' := fMap_inj k hk hk8 _ _ hm₁.1 hm₁.2 hm₂.1 hm₂.2 heq
-          congr 1
-          exact ih t₂' (by omega) (by omega) heq'
+      exact haux t₁ t₂ ht₁ ht₂ heq
     have hsub : (Finset.range ((k - 1) / 2)).image (xSeq k) ⊆ Finset.Ico (mVal k) (k - 1) := by
       intro y hy
       rcases Finset.mem_image.mp hy with ⟨t, ht, rfl⟩
