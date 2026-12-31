@@ -467,6 +467,7 @@ private lemma lower_bound_and_period_W
     have hd : i = P + (i - P) := by omega
     generalize i - P = m at hd
     subst hd
+    clear hi
     induction m with
     | zero =>
       simp only [Nat.add_zero]
@@ -479,8 +480,7 @@ private lemma lower_bound_and_period_W
       have hle2 : n (P + m + q) ≤ n (P + m + q + 1) := hn_mono.monotone (by omega)
       have heq1 : P + (m + 1) = P + m + 1 := by omega
       have heq2 : P + (m + 1) + q = P + m + q + 1 := by omega
-      rw [heq1, heq2]
-      have ihm := ih (by omega)
+      rw [heq2, heq1]
       omega
   have hW_per_L : IsPeriodFrom (W k) (n P) L := by
     intro x hx
@@ -520,10 +520,11 @@ private lemma lower_bound_and_period_W
   let d := L / T0 k
   have hL_eq : L = d * T0 k := (Nat.div_mul_cancel hT0_dvd_L).symm
   have hd_pos : 1 ≤ d := by
-    by_contra h0
-    have hd0 : d = 0 := by omega
-    rw [hd0, Nat.zero_mul] at hL_eq
-    omega
+    cases hd : d with
+    | zero =>
+      rw [hd, Nat.zero_mul] at hL_eq
+      omega
+    | succ m => exact Nat.succ_le_succ (Nat.zero_le m)
   have hW_bool_per : ∀ x : ℕ, P0 k ≤ x → ((W k (x + T0 k) = true) ↔ (W k x = true)) := by
     intro x hx
     rw [hT0_per x hx]
@@ -621,6 +622,7 @@ private lemma upper_bound_er_le_N
       have hid : t_star ≤ iSeq rk t_star := (iSeq_strictMono rk).id_le t_star
       omega
     have hdc : d * c = ((Finset.Ico (iSeq rk t_star) (iSeq rk t_star + q)).filter G).card := by
+      dsimp only [q]
       rw [hq_eq_dN, hG_mul (iSeq rk t_star) hI_ge]
     let rm := (t_star - Pr) % er
     have hrm_lt : rm < er := Nat.mod_lt (t_star - Pr) her_pos
