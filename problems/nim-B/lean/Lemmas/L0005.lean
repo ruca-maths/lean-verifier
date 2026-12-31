@@ -52,7 +52,7 @@ private theorem checkL0005_spec (h : List Label) (hok : checkL0005 h = true) :
       | none => simp [h1, h2] at hok
       | some l2 =>
           cases l1 <;> cases l2 <;> simp [h1, h2] at hok
-          exact ⟨h1, h2⟩
+          exact ⟨rfl, rfl⟩
 
 private theorem l0005_ok : checkL0005 (labelRevHist 55 396) = true := rfl
 
@@ -62,9 +62,13 @@ theorem L0005 : L0005.Stmt := by
     labelRevHist_drop 55 396 58 (by omega)
   rw [hdrop] at h58_head
   have hwin58 : win 55 58 = false := by
-    simp [win_eq_isTopHead, isTopHead, h58_head]
+    rw [win_eq_isTopHead]
+    unfold isTopHead
+    simp [h58_head]
   have hwin396 : win 55 396 = true := by
-    simp [win_eq_isTopHead, isTopHead, h396_head]
+    rw [win_eq_isTopHead]
+    unfold isTopHead
+    simp [h396_head]
   refine ⟨?_, rfl⟩
   rw [hwin58, hwin396]
   decide
