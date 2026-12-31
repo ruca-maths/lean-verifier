@@ -72,7 +72,6 @@ private theorem oddPart_le (n : ℕ) : oddPart n ≤ n := by
           (ih (n / 2) (Nat.div_lt_self (Nat.pos_of_ne_zero h0) (by decide)))
           (Nat.div_le_self n 2)
       · rw [if_neg h2]
-        exact le_rfl
 
 private theorem oddPart_pos (n : ℕ) (hn : 0 < n) : 0 < oddPart n := by
   have := oddPart_mod_two n hn
@@ -106,7 +105,7 @@ private theorem oddPart_eq_imp_ge_two_mul (a b : ℕ) (ha : 0 < a) (hab : a < b)
     have hge : 2 ^ v2 b ≤ 2 ^ v2 a := Nat.le_of_not_lt hnot
     have hmul : 2 ^ v2 b * oddPart a ≤ 2 ^ v2 a * oddPart a := Nat.mul_le_mul_right _ hge
     rw [heq, hb_eq] at hmul
-    rw [ha_eq] at hmul
+    rw [← heq, ha_eq] at hmul
     omega
   have hv_lt : v2 a < v2 b := by
     by_contra hnot
@@ -193,7 +192,7 @@ private theorem mem_collectA_iff (x : ℕ) (l : List Label) (y : ℕ) :
         | top => simp [collectA]
         | bot => simp at hlbl
         | single q =>
-          have hq : q = x := by simpa using hlbl
+          have hq : q = y := by simpa using hlbl
           simp [collectA, hq]
       | succ d =>
         have hd' : d < rest.length := by simpa using hd
@@ -525,7 +524,6 @@ private theorem FDVal_pow_two_mul_oddPart (k : ℕ) (hk : 9 ≤ k) (hk8 : k % 8 
       unfold fMap mVal at hmem
       omega
     rw [dif_pos hidx]
-    simp only [decide_true]
     have hidx' : fMap k j - 1 < k := hidx
     change Bool.not (S ⟨fMap k j - 1, hidx'⟩) = xor (S ⟨fMap k j - 1, hidx'⟩) true
     cases S ⟨fMap k j - 1, hidx'⟩ <;> rfl
