@@ -22,8 +22,8 @@ private lemma nfDeriv_limit (W : Type u) [TopologicalSpace W]
     (α : Ordinal.{u}) (hα : Ordinal.IsLimit α) :
     L0268.nfDeriv W α =
       ⋂ (β : Ordinal.{u}) (_ : β < α), L0268.nfDeriv W β := by
-  change Ordinal.limitRecOn α _ _ _ = _
-  rw [Ordinal.limitRecOn_limit α _ _ _ hα]
+  unfold L0268.nfDeriv
+  exact Ordinal.limitRecOn_limit α _ _ _ hα
 
 private lemma isClosed_subtype_image_of_isClosed {W : Type u} [TopologicalSpace W]
     {s : Set W} (hs : IsClosed s) {F : Set ↥s} (hF : IsClosed F) :
@@ -170,7 +170,7 @@ private lemma open_subset_nfDeriv_one_subset_all {W : Type u} [TopologicalSpace 
   intro α
   refine Ordinal.limitRecOn α ?_ ?_ ?_
   · intro h1
-    exact absurd h1 (not_le_of_gt (Ordinal.zero_lt_one))
+    exact absurd h1 (not_le_of_gt (zero_lt_one : (0 : Ordinal.{u}) < 1))
   · intro γ ih _
     by_cases hγ0 : γ = 0
     · subst hγ0
@@ -249,8 +249,7 @@ private lemma firstCountableOpenUnion_eq_compl_nfDeriv_one
       have hy_fc : L0268.IsFirstCountableAt W y.1 := by
         by_contra hnot
         apply y.2
-        rw [nfDeriv_one]
-        exact subset_closure hnot
+        exact (Set.ext_iff.mp (nfDeriv_one W) y.1).mpr (subset_closure hnot)
       exact (isFirstCountableAt_iff_of_open_subset
         (nfDeriv_isClosed_and_antitone W (1 : Ordinal.{u})).1.isOpen_compl
         Set.Subset.rfl y.2).mpr hy_fc
