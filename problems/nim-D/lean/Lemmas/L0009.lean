@@ -17,7 +17,6 @@ private theorem fdVal_odd {k : ℕ} {S : Fin k → Bool} {n : ℕ}
   rw [dif_neg h0]
   dsimp only
   rw [if_neg hk, if_neg hm1, if_pos hodd]
-  dsimp only
   rw [dif_pos hlt]
 
 private theorem fdVal_even {k : ℕ} {S : Fin k → Bool} {n : ℕ}
@@ -59,7 +58,7 @@ private theorem isFirstZero_two_of_inI (k : ℕ) (hk : 17 ≤ k) (hmod : k % 32 
     change L0004a2.FDVal k (L0004a2.FD k Z) ((k + 1) / 2 - 1 + 1) = false
     rw [hm_eq]
     rw [fdVal_odd (by omega) (by omega) (by omega) (by omega) (by omega)]
-    change !(L0004a2.FDVal k Z ((k + 1) / 2 + ((k + 1) / 2 + 1) / 2 - 1 + 1)) = false
+    change (!(L0004a2.FDVal k Z ((k + 1) / 2 + ((k + 1) / 2 + 1) / 2 - 1 + 1))) = false
     have hmid1 :
         (k + 1) / 2 + ((k + 1) / 2 + 1) / 2 - 1 + 1 = (k + 1) / 2 + ((k + 1) / 2 + 1) / 2 := by
       omega
