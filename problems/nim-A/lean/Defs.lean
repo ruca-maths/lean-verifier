@@ -33,21 +33,25 @@ def labelAt (k : ℕ) : ℕ → Label
       ((Finset.Icc 1 (min (n + 1) k)).attach.filter (fun ⟨x, hx⟩ =>
         have hx' : 1 ≤ x ∧ x ≤ min (n + 1) k := Finset.mem_Icc.mp hx
         have : n + 1 - x < n + 1 := by omega
-        match labelAt k (n + 1 - x) with
+        (match labelAt k (n + 1 - x) with
         | Label.top => true
         | Label.single q => decide (q = x)
-        | Label.bot => false)).image Subtype.val
+        | Label.bot => false : Bool))).image Subtype.val
     labelOfFinset A
 termination_by n => n
+decreasing_by
+  · omega
+  · have := (Finset.mem_Icc.mp a.2).1
+    omega
 
 /-- SPEC: n ≥ 1 に対する集合 A_k(n) = { x ∈ {1, ..., min(n, k)} | L_k(n - x) ∈ {⊤, x} }。
 n = 0 のときは空集合。 -/
 def moveSet (k n : ℕ) : Finset ℕ :=
   (Finset.Icc 1 (min n k)).filter (fun x =>
-    match labelAt k (n - x) with
+    (match labelAt k (n - x) with
     | Label.top => true
     | Label.single q => decide (q = x)
-    | Label.bot => false)
+    | Label.bot => false : Bool))
 
 /-- SPEC: 初期勝敗列 W_k : ℤ_{≥0} → {0, 1}。
 L_k(n) = ⊤ のとき 1、それ以外のとき 0。 -/
