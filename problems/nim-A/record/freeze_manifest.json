@@ -7,7 +7,7 @@
   "confidence": 0.98,
   "recommended_candidate": "Cand2",
   "files": {
-    "lean/Defs.lean": "cacdd7fa2cbde8cfd9670b19decc519ebe5b745ddc64017babb3e08be58a18f6",
+    "lean/Defs.lean": "5fe595e1b91bc07a39ce6095885d4efe0e5bcbc52a5f00e6a291b3b417d467bb",
     "lean/Problem.lean": "18266351e51818ba7414325514af16229f08e6eff37139ae52c96dd77ed48f6b",
     "lean/Check.lean": "8f3556e4eab029f85c9fec8948326c3fff64904ef44df07861cfdfb7a4fcd407",
     "lean/CheckNeg.lean": "055f5809627996b14072cbd713712cc3e237ef6132354248b3c1e33edb6cea3c",
