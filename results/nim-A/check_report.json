@@ -1,21 +1,23 @@
 {
-  "timestamp_utc": "2026-12-29T15:27:17.593583+00:00",
+  "timestamp_utc": "2027-01-01T18:37:53.768022+00:00",
   "problem": "nim-A",
-  "ns": "NimA",
+  "ns": "nim-A",
   "mode": "lemma",
   "versions": {
     "lean": "Lean (version 4.14.0, x86_64-unknown-linux-gnu, commit 410fab728470, Release)",
     "mathlib_tag": "v4.14.0"
   },
-  "freeze_ok": true,
-  "freeze_errors": [],
+  "freeze_ok": false,
+  "freeze_errors": [
+    "TAMPERED frozen file: lean/Defs.lean"
+  ],
   "forbidden_hits": [],
   "build_targets": [
-    "NimA.Defs",
-    "NimA.Problem",
-    "NimA.DefsTest",
-    "NimA.Statements.L0007",
-    "NimA.Lemmas.L0007"
+    "nim-A.Defs",
+    "nim-A.Problem",
+    "nim-A.DefsTest",
+    "nim-A.Statements.L0007",
+    "nim-A.Lemmas.L0007"
   ],
   "build_exit_code": 1,
   "lemmas_verified": [],
@@ -23,6 +25,6 @@
   "axioms": {},
   "axioms_ok": false,
   "status": "FAIL",
-  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 62 ms\nCompleted successfully!\n✖ [5698/5701] Building NimA.Defs\ntrace: .> LEAN_PATH=././.lake/packages/Cli/.lake/build/lib:././.lake/packages/batteries/.lake/build/lib:././.lake/packages/Qq/.lake/build/lib:././.lake/packages/aesop/.lake/build/lib:././.lake/packages/proofwidgets/.lake/build/lib:././.lake/packages/importGraph/.lake/build/lib:././.lake/packages/LeanSearchClient/.lake/build/lib:././.lake/packages/plausible/.lake/build/lib:././.lake/packages/mathlib/.lake/build/lib:././.lake/build/lib LD_LIBRARY_PATH= /home/runner/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean -DautoImplicit=false ././././NimA/Defs.lean -R ./././. -o ././.lake/build/lib/NimA/Defs.olean -i ././.lake/build/lib/NimA/Defs.ilean -c ././.lake/build/ir/NimA/Defs.c --json\nerror: ././././NimA/Defs.lean:33:7: failed to synthesize\n  DecidablePred fun x =>\n    match x with\n    | ⟨x, hx⟩ =>\n      let_fun hx' := ⋯;\n      let_fun this := ⋯;\n      match labelAt k (n + 1 - x) with\n      | Label.top => true = true\n      | Label.single q => decide (q = x) = true\n      | Label.bot => false = true\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nwarning: ././././NimA/Defs.lean:41:0: unused `termination_by`, function is not recursive\nerror: ././././NimA/Defs.lean:46:2: failed to synthesize\n  DecidablePred fun x =>\n    match labelAt k (n - x) with\n    | Label.top => true = true\n    | Label.single q => decide (q = x) = true\n    | Label.bot => false = true\nAdditional diagnostic information may be available using the `set_option diagnostics true` command.\nerror: Lean exited with code 1\n✔ [5701/5701] Built NimA.Lemmas.L0007\nSome required builds logged failures:\n- NimA.Defs\n",
-  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n  0      0   0      0   0      0      0      0           00:01              0\n\n  0      0   0      0   0      0      0      0           00:01              0\n100  1.03M 100  1.03M   0      0 623.4k      0   00:01   00:01              0\n100  1.03M 100  1.03M   0      0 623.4k      0   00:01   00:01              0\n100  1.03M 100  1.03M   0      0 623.3k      0   00:01   00:01              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 311 file(s) [attempted 311/5685 = 5%]\nDownloaded: 702 file(s) [attempted 702/5685 = 12%]\nDownloaded: 1099 file(s) [attempted 1099/5685 = 19%]\nDownloaded: 1480 file(s) [attempted 1480/5685 = 26%]\nDownloaded: 1868 file(s) [attempted 1868/5685 = 32%]\nDownloaded: 2254 file(s) [attempted 2254/5685 = 39%]\nDownloaded: 2642 file(s) [attempted 2642/5685 = 46%]\nDownloaded: 3016 file(s) [attempted 3016/5685 = 53%]\nDownloaded: 3383 file(s) [attempted 3383/5685 = 59%]\nDownloaded: 3757 file(s) [attempted 3757/5685 = 66%]\nDownloaded: 4118 file(s) [attempted 4118/5685 = 72%]\nDownloaded: 4481 file(s) [attempted 4481/5685 = 78%]\nDownloaded: 4846 file(s) [attempted 4846/5685 = 85%]\nDownloaded: 5192 file(s) [attempted 5192/5685 = 91%]\nDownloaded: 5557 file(s) [attempted 5557/5685 = 97%]\nDownloaded: 5681 file(s) [attempted 5681/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: build failed\n"
+  "stdout_tail": "installing leantar 0.1.14\nAttempting to download 5685 file(s)\nDecompressing 5685 file(s)\nUnpacked in 73 ms\nCompleted successfully!\n",
+  "stderr_tail": "info: math_research_ws: no previous manifest, creating one from scratch\ninfo: toolchain not updated; already up-to-date\ninfo: mathlib: running post-update hooks\n  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current\n                                 Dload  Upload  Total   Spent   Left   Speed\n\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n  0      0   0      0   0      0      0      0                              0\n\n  0      0   0      0   0      0      0      0                              0\n100  1.03M 100  1.03M   0      0  5.43M      0                              0\n100  1.03M 100  1.03M   0      0  5.43M      0                              0\n100  1.03M 100  1.03M   0      0  5.42M      0                              0\n\n\nDownloaded: 1 file(s) [attempted 1/5685 = 0%]\nDownloaded: 94 file(s) [attempted 94/5685 = 1%]\nDownloaded: 221 file(s) [attempted 221/5685 = 3%]\nDownloaded: 370 file(s) [attempted 370/5685 = 6%]\nDownloaded: 522 file(s) [attempted 522/5685 = 9%]\nDownloaded: 672 file(s) [attempted 672/5685 = 11%]\nDownloaded: 817 file(s) [attempted 817/5685 = 14%]\nDownloaded: 971 file(s) [attempted 971/5685 = 17%]\nDownloaded: 1125 file(s) [attempted 1125/5685 = 19%]\nDownloaded: 1272 file(s) [attempted 1272/5685 = 22%]\nDownloaded: 1420 file(s) [attempted 1420/5685 = 24%]\nDownloaded: 1571 file(s) [attempted 1571/5685 = 27%]\nDownloaded: 1723 file(s) [attempted 1723/5685 = 30%]\nDownloaded: 1874 file(s) [attempted 1874/5685 = 32%]\nDownloaded: 2027 file(s) [attempted 2027/5685 = 35%]\nDownloaded: 2172 file(s) [attempted 2172/5685 = 38%]\nDownloaded: 2321 file(s) [attempted 2321/5685 = 40%]\nDownloaded: 2472 file(s) [attempted 2472/5685 = 43%]\nDownloaded: 2625 file(s) [attempted 2625/5685 = 46%]\nDownloaded: 2779 file(s) [attempted 2779/5685 = 48%]\nDownloaded: 2925 file(s) [attempted 2925/5685 = 51%]\nDownloaded: 3079 file(s) [attempted 3079/5685 = 54%]\nDownloaded: 3232 file(s) [attempted 3232/5685 = 56%]\nDownloaded: 3388 file(s) [attempted 3388/5685 = 59%]\nDownloaded: 3532 file(s) [attempted 3532/5685 = 62%]\nDownloaded: 3683 file(s) [attempted 3683/5685 = 64%]\nDownloaded: 3835 file(s) [attempted 3835/5685 = 67%]\nDownloaded: 3986 file(s) [attempted 3986/5685 = 70%]\nDownloaded: 4137 file(s) [attempted 4137/5685 = 72%]\nDownloaded: 4284 file(s) [attempted 4284/5685 = 75%]\nDownloaded: 4435 file(s) [attempted 4435/5685 = 78%]\nDownloaded: 4588 file(s) [attempted 4588/5685 = 80%]\nDownloaded: 4740 file(s) [attempted 4740/5685 = 83%]\nDownloaded: 4889 file(s) [attempted 4889/5685 = 85%]\nDownloaded: 5033 file(s) [attempted 5033/5685 = 88%]\nDownloaded: 5182 file(s) [attempted 5182/5685 = 91%]\nDownloaded: 5329 file(s) [attempted 5329/5685 = 93%]\nDownloaded: 5482 file(s) [attempted 5482/5685 = 96%]\nDownloaded: 5633 file(s) [attempted 5633/5685 = 99%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%]\nDownloaded: 5685 file(s) [attempted 5685/5685 = 100%] (100% success)\nerror: unknown target `nim-A.Defs`\n"
 }
