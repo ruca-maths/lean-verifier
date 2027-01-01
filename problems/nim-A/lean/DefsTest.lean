@@ -11,38 +11,31 @@ example : labelOfFinset ({1, 2} : Finset ℕ) = Label.bot := by decide
 
 /-! ## 2. 初期値チェック (k = 1) -/
 
-example : labelAt 1 0 = Label.top := by
-  rw [labelAt]
+unseal labelAt in
+example : labelAt 1 0 = Label.top := by decide
 
-example : labelAt 1 1 = Label.single 1 := by
-  rw [labelAt]
-  decide
+unseal labelAt in
+example : labelAt 1 1 = Label.single 1 := by decide
 
-example : labelAt 1 2 = Label.single 1 := by
-  rw [labelAt]
-  simp [labelAt]
-  decide
+unseal labelAt in
+example : labelAt 1 2 = Label.single 1 := by decide
 
-example : W 1 0 = 1 := by
-  simp [W, labelAt]
+unseal labelAt in
+example : W 1 0 = 1 := by decide
 
-example : W 1 1 = 0 := by
-  simp [W, labelAt]
-  decide
+unseal labelAt in
+example : W 1 1 = 0 := by decide
 
 /-! ## 3. 初期値チェック (k = 5) -/
 
-example : labelAt 5 0 = Label.top := by
-  rw [labelAt]
+unseal labelAt in
+example : labelAt 5 0 = Label.top := by decide
 
-example : labelAt 5 1 = Label.single 1 := by
-  rw [labelAt]
-  decide
+unseal labelAt in
+example : labelAt 5 1 = Label.single 1 := by decide
 
-example : labelAt 5 2 = Label.bot := by
-  rw [labelAt]
-  simp [labelAt]
-  decide
+unseal labelAt in
+example : labelAt 5 2 = Label.bot := by decide
 
 /-! ## 4. K_1 の非空性および MainStatement の仮定を満たす例 (k = 5 ∈ K_1 \ {1}) -/
 
