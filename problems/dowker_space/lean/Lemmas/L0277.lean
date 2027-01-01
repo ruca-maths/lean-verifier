@@ -76,7 +76,10 @@ private lemma isFirstCountableAt_of_double_subtype
     L0268.IsFirstCountableAt ↥A z := by
   let ι : ↥A → ↥B := fun w => ⟨w.1.1, hsub w.2⟩
   have hι_cont : Continuous ι :=
-    (continuous_subtype_val.comp continuous_subtype_val).subtype_mk (fun w => hsub w.2)
+    ⟨fun _ hV => by
+      rcases isOpen_induced_iff.mp hV with ⟨U, hU_open, rfl⟩
+      exact (hU_open.preimage (continuous_subtype_val : Continuous (Subtype.val : ↥Y → X))).preimage
+        (continuous_subtype_val : Continuous (Subtype.val : ↥A → ↥Y))⟩
   rcases hfc with ⟨Bfun, hB_open, hB_base⟩
   refine ⟨fun n => ι ⁻¹' Bfun n, ?_, ?_⟩
   · intro n
@@ -112,7 +115,10 @@ private lemma nfDeriv_subset_preimage
     rcases hy with ⟨z, hz_cl, rfl⟩
     let ι : ↥(L0268.nfDeriv ↥Y β) → ↥(L0268.nfDeriv X β) := fun w => ⟨w.1.1, ih w.2⟩
     have hι_cont : Continuous ι :=
-      (continuous_subtype_val.comp continuous_subtype_val).subtype_mk (fun w => ih w.2)
+      ⟨fun _ hV => by
+        rcases isOpen_induced_iff.mp hV with ⟨U, hU_open, rfl⟩
+        exact (hU_open.preimage (continuous_subtype_val : Continuous (Subtype.val : ↥Y → X))).preimage
+          (continuous_subtype_val : Continuous (Subtype.val : ↥(L0268.nfDeriv ↥Y β) → ↥Y))⟩
     refine ⟨ι z, ?_, rfl⟩
     rw [mem_closure_iff] at hz_cl ⊢
     intro V hV_open hιzV
