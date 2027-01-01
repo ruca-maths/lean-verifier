@@ -1,0 +1,14 @@
+{
+  "namespace": "nim_block_map",
+  "status": "PENDING",
+  "frozen_at": null,
+  "run": 4,
+  "candidate": "CandA-v2",
+  "fidelity_verdict": "一致",
+  "fidelity_confidence": 0.96,
+  "files": {
+    "lean/Defs.lean": "PENDING",
+    "lean/Problem.lean": "PENDING"
+  },
+  "notes": "Colab CI (Lean 4.14.0 / Mathlib v4.14.0) の PASS を確認後、SHA-256 を記録し AUTO_FROZEN へ昇格する。"
+}
