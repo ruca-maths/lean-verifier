@@ -40,12 +40,14 @@ private lemma preimage_firstCountableOpenUnion_subset
   rcases hx with ⟨U, ⟨hU_open, hU_fc⟩, hxU⟩
   refine ⟨e ⁻¹' U, ⟨hU_open.preimage e.continuous, ?_⟩, hxU⟩
   let eVU : ↥U ≃ₜ ↥(e ⁻¹' U) :=
-    { toFun := fun y => ⟨e.symm y.1, by simpa using y.2⟩
+    { toFun := fun y => ⟨e.symm y.1, by simp [y.2]⟩
       invFun := fun z => ⟨e z.1, z.2⟩
       left_inv := fun y => Subtype.ext (e.apply_symm_apply y.1)
       right_inv := fun z => Subtype.ext (e.symm_apply_apply z.1)
-      continuous_toFun := (e.symm.continuous.comp continuous_subtype_val).subtype_mk _
-      continuous_invFun := (e.continuous.comp continuous_subtype_val).subtype_mk _ }
+      continuous_toFun :=
+        (e.symm.continuous.comp continuous_subtype_val).subtype_mk (fun y => by simp [y.2])
+      continuous_invFun :=
+        (e.continuous.comp continuous_subtype_val).subtype_mk (fun z => z.2) }
   exact isFirstCountableSpace_of_homeomorph eVU hU_fc
 
 private lemma preimage_firstCountableOpenUnion_eq
@@ -55,8 +57,9 @@ private lemma preimage_firstCountableOpenUnion_eq
   apply Set.Subset.antisymm
   · exact preimage_firstCountableOpenUnion_subset e
   · intro x hx
-    have h := preimage_firstCountableOpenUnion_subset e.symm (by simpa using hx)
-    simpa using h
+    have hx' : e x ∈ e.symm ⁻¹' L0273.firstCountableOpenUnion X := by
+      simp [hx]
+    exact preimage_firstCountableOpenUnion_subset e.symm hx'
 
 private lemma preimage_closure_eq
     {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
