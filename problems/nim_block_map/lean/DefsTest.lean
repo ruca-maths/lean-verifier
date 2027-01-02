@@ -4,10 +4,10 @@ set_option autoImplicit false
 
 namespace nim_block_map
 
-example : IsOddK 3 := by decide
-example : IsOddK 5 := by decide
-example : ¬ IsOddK 1 := by decide
-example : ¬ IsOddK 4 := by decide
+example : IsOddK 3 := ⟨by decide, by decide⟩
+example : IsOddK 5 := ⟨by decide, by decide⟩
+example : ¬ IsOddK 1 := fun ⟨h, _⟩ => absurd h (by decide)
+example : ¬ IsOddK 4 := fun ⟨_, h⟩ => absurd h (by decide)
 
 example : hParam 3 = 2 := rfl
 example : hParam 5 = 3 := rfl
