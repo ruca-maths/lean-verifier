@@ -1342,18 +1342,24 @@ private theorem L0012_part3 {r p q s m k : ℕ}
     L0012_part3b_5m4 hr hp2 hp_even hq1 hq_odd hs1 hs16 hm hk hm_ge16 hm_ge16q hm_even
       hL_eq_2m1 S hS_inI
   have hFE_m : L0004a2.FE k T ⟨m - 1, hm_sub_lt⟩ = true := by
+    rcases hm_div4 with ⟨t, ht⟩
+    have hm_div2 : m / 2 = 2 * t := by omega
+    have hm_div4_eq : m / 2 / 2 = t := by rw [hm_div2]; omega
     change L0004a2.FEVal k T (m - 1 + 1) = true
     have hsub : m - 1 + 1 = m := by omega
     rw [hsub]
+    have hm_ne : m ≠ 0 := by omega
+    have hm_not_odd : ¬ m % 2 = 1 := by omega
     have hlt1 : (k + 1) / 2 + m / 2 - 1 < k := by omega
-    rw [feVal_even (by omega) (by omega) hlt1]
-    have hm_mod4 : m % 4 = 0 := Nat.mod_eq_zero_of_dvd hm_div4
+    rw [feVal_even (n := m) hm_ne hm_not_odd hlt1]
+    have hm2_ne : m / 2 ≠ 0 := by omega
+    have hm2_not_odd : ¬ (m / 2) % 2 = 1 := by rw [hm_div2]; omega
     have hlt2 : (k + 1) / 2 + m / 2 / 2 - 1 < k := by omega
-    rw [feVal_even (by omega) (by omega) hlt2]
+    rw [feVal_even (n := m / 2) hm2_ne hm2_not_odd hlt2]
     have hfin1 : (⟨(k + 1) / 2 + m / 2 - 1, hlt1⟩ : Fin k) = ⟨3 * m / 2 - 1, by omega⟩ :=
       Fin.ext (by omega)
     have hfin2 : (⟨(k + 1) / 2 + m / 2 / 2 - 1, hlt2⟩ : Fin k) = ⟨5 * m / 4 - 1, by omega⟩ :=
-      Fin.ext (by omega)
+      Fin.ext (by rw [hm_div4_eq]; omega)
     rw [hfin1, hfin2, hT_3m2, hT_5m4]
     simp
   exact ⟨hfd_true, hfd_false, ⟨inOmega1_FE k T, ⟨hm_sub_lt, hFE_m⟩⟩⟩
@@ -1512,9 +1518,12 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
       have := hb.2.2.1 (i % (p + 1)) hle
       rwa [← hdiv] at this
     · intro heqj
+      have hi_eq : (i / (p + 1)) * (p + 1) + p = i := by
+        calc
+          (i / (p + 1)) * (p + 1) + p = (i / (p + 1)) * (p + 1) + i % (p + 1) := by rw [heqj]
+          _ = i := hdiv.symm
       have := hb.2.2.2
-      rw [← heqj, ← hdiv] at this
-      exact this
+      rwa [hi_eq] at this
   have hn_unique : ∀ n : ℕ → ℕ,
       StrictMono n → n 0 = 0 →
       (∀ x : ℕ, W k x = true ↔ ∃ i : ℕ, n i = x) →
