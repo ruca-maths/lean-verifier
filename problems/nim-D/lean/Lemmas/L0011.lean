@@ -421,7 +421,6 @@ theorem L0011 : L0011.Stmt := by
   have hS0_omega : L0011.InOmega k v (L0006.S0 k) := by
     intro j _
     unfold L0006.S0
-    dsimp only
     rw [decide_eq_true_eq, ← v2_eq_padicValNat (j.val + 1)]
     exact (L_char k (j.val + 1) (by omega) (by omega)).2
   -- (2) X ∈ Ω_v(k) → X mIdx = true ∧ FD k X mIdx = false ∧ FE k (FD k X) ∈ Ω_v(k)
