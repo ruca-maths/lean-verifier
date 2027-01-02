@@ -415,11 +415,14 @@ private theorem fdVal_pow2_mul {m k : ℕ} (hk : k = 2 * m - 1) (hm_even : m % 2
       rw [Nat.pow_succ]
       ring
     have hpos : 0 < 2 ^ e * v := Nat.mul_pos (Nat.pos_pow_of_pos e (by decide)) (by omega)
-    have hle_prev : 2 ^ e * v ≤ k := by omega
-    have hne0 : 2 ^ (e + 1) * v ≠ 0 := by omega
-    have hnek : 2 ^ (e + 1) * v ≠ k := by omega
-    have hnem : 2 ^ (e + 1) * v ≠ (k + 1) / 2 - 1 := by omega
-    have hne_odd : ¬ (2 ^ (e + 1) * v) % 2 = 1 := by omega
+    have hle_prev : 2 ^ e * v ≤ k := by rw [hpow] at hu_le; omega
+    have hne0 : 2 ^ (e + 1) * v ≠ 0 := by rw [hpow]; omega
+    have hnek : 2 ^ (e + 1) * v ≠ k := by
+      intro heq
+      rw [hpow] at heq
+      omega
+    have hnem : 2 ^ (e + 1) * v ≠ (k + 1) / 2 - 1 := by rw [hpow]; omega
+    have hne_odd : ¬ (2 ^ (e + 1) * v) % 2 = 1 := by rw [hpow]; omega
     rw [fdVal_even hne0 hnek hnem hne_odd]
     have hdiv : 2 ^ (e + 1) * v / 2 = 2 ^ e * v := by
       rw [hpow, Nat.mul_div_right _ (by decide)]
@@ -1335,10 +1338,12 @@ private theorem L0012_part3 {r p q s m k : ℕ}
   obtain ⟨hfd_true, hfd_false⟩ :=
     L0012_part3a hp2 hq_odd hs_odd hm hk hm_ge16 hm_even hL_eq_2m1 S hS_inI hm_sub_lt hS_m
   let T : Fin k → Bool := (L0004a2.FD k)^[p] S
-  have hT_3m2 : T ⟨3 * m / 2 - 1, by omega⟩ = false :=
+  have h3m2_lt : 3 * m / 2 - 1 < k := by omega
+  have h5m4_lt : 5 * m / 4 - 1 < k := by omega
+  have hT_3m2 : T ⟨3 * m / 2 - 1, h3m2_lt⟩ = false :=
     L0012_part3b_3m2 hr hp2 hp_even hq1 hq_odd hs1 hm hk hm_ge16 hm_ge16q hm_even hm_div4
       hL_eq_2m1 S hS_inI
-  have hT_5m4 : T ⟨5 * m / 4 - 1, by omega⟩ = true :=
+  have hT_5m4 : T ⟨5 * m / 4 - 1, h5m4_lt⟩ = true :=
     L0012_part3b_5m4 hr hp2 hp_even hq1 hq_odd hs1 hs16 hm hk hm_ge16 hm_ge16q hm_even
       hL_eq_2m1 S hS_inI
   have hFE_m : L0004a2.FE k T ⟨m - 1, hm_sub_lt⟩ = true := by
@@ -1356,9 +1361,9 @@ private theorem L0012_part3 {r p q s m k : ℕ}
     have hm2_not_odd : ¬ (m / 2) % 2 = 1 := by rw [hm_div2]; omega
     have hlt2 : (k + 1) / 2 + m / 2 / 2 - 1 < k := by omega
     rw [feVal_even (n := m / 2) hm2_ne hm2_not_odd hlt2]
-    have hfin1 : (⟨(k + 1) / 2 + m / 2 - 1, hlt1⟩ : Fin k) = ⟨3 * m / 2 - 1, by omega⟩ :=
+    have hfin1 : (⟨(k + 1) / 2 + m / 2 - 1, hlt1⟩ : Fin k) = ⟨3 * m / 2 - 1, h3m2_lt⟩ :=
       Fin.ext (by dsimp only; omega)
-    have hfin2 : (⟨(k + 1) / 2 + m / 2 / 2 - 1, hlt2⟩ : Fin k) = ⟨5 * m / 4 - 1, by omega⟩ :=
+    have hfin2 : (⟨(k + 1) / 2 + m / 2 / 2 - 1, hlt2⟩ : Fin k) = ⟨5 * m / 4 - 1, h5m4_lt⟩ :=
       Fin.ext (by dsimp only; rw [hm_div4_eq]; omega)
     rw [hfin1, hfin2, hT_3m2, hT_5m4]
     simp
@@ -1429,7 +1434,8 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
             rw [hfin]; exact htrue_j
           have hstep : Sseq (j + 1) = L0004a2.FD k (Sseq j) :=
             ((htrans j (Nat.zero_le _)).1 hcond).2
-          rw [hstep, hS_j, ← Function.iterate_succ_apply']
+          rw [hstep, hS_j]
+          exact (Function.iterate_succ_apply' (L0004a2.FD k) j (Sseq 0)).symm
       have hgap_d : ∀ j : ℕ, j ≤ p - 1 → n0 (j + 1) - n0 j = k + 2 := by
         intro j hjp
         have hS_j := hiter j (by omega)
@@ -1488,7 +1494,8 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
           have hstep : Sseq (((b + 1) * (p + 1) + j) + 1) =
               L0004a2.FD k (Sseq ((b + 1) * (p + 1) + j)) :=
             ((htrans ((b + 1) * (p + 1) + j) (Nat.zero_le _)).1 hcond).2
-          rw [hidx, hstep, hS_j, ← Function.iterate_succ_apply']
+          rw [hidx, hstep, hS_j]
+          exact (Function.iterate_succ_apply' (L0004a2.FD k) j (Sseq ((b + 1) * (p + 1)))).symm
       have hgap_d : ∀ j : ℕ, j ≤ p - 1 →
           n0 ((b + 1) * (p + 1) + j + 1) - n0 ((b + 1) * (p + 1) + j) = k + 2 := by
         intro j hjp
