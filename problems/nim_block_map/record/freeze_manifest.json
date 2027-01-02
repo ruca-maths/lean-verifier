@@ -1,14 +1,15 @@
 {
   "namespace": "nim_block_map",
-  "status": "PENDING",
-  "frozen_at": null,
-  "run": 4,
+  "status": "AUTO_FROZEN",
+  "frozen_at": "2027-01-02T10:10:19+09:00",
+  "ci_timestamp_utc": "2027-01-02T00:36:24.719136+00:00",
+  "run": 6,
   "candidate": "CandA-v2",
   "fidelity_verdict": "一致",
   "fidelity_confidence": 0.96,
   "files": {
-    "lean/Defs.lean": "PENDING",
-    "lean/Problem.lean": "PENDING"
+    "lean/Defs.lean": "7a5bdd9040e43c8854a873e215f7b2ac0e3fc396fcb3687c6b412b84697af89d",
+    "lean/Problem.lean": "4afc99fbaf176744a9ff71b61024e9aa1413189f89befde4c2d8a9eb91e9bb6e"
   },
-  "notes": "Colab CI (Lean 4.14.0 / Mathlib v4.14.0) の PASS を確認後、SHA-256 を記録し AUTO_FROZEN へ昇格する。"
+  "notes": "Colab CI (Lean 4.14.0 / Mathlib v4.14.0) にて build_exit_code=0, status=PASS, freeze_ok=true, axioms_ok=true を確認し、SHA-256 を記録して AUTO_FROZEN に昇格。"
 }
