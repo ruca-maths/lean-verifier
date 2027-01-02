@@ -1347,6 +1347,7 @@ private theorem L0012_part3 {r p q s m k : ℕ}
     rw [hsub]
     have hlt1 : (k + 1) / 2 + m / 2 - 1 < k := by omega
     rw [feVal_even (by omega) (by omega) hlt1]
+    have hm_mod4 : m % 4 = 0 := Nat.mod_eq_zero_of_dvd hm_div4
     have hlt2 : (k + 1) / 2 + m / 2 / 2 - 1 < k := by omega
     rw [feVal_even (by omega) (by omega) hlt2]
     have hfin1 : (⟨(k + 1) / 2 + m / 2 - 1, hlt1⟩ : Fin k) = ⟨3 * m / 2 - 1, by omega⟩ :=
@@ -1629,7 +1630,7 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
         omega
       calc
         W k (x + d') = W k (x + d' + (d / T0Val) * T0Val) := (hper_mul _ _).symm
-        _ = W k (x + d) := by rw [← Nat.add_assoc, ← hdiv_d]
+        _ = W k (x + d) := by rw [Nat.add_assoc, ← hdiv_d]
         _ = W k x := hp0_per x hx
     have hd'_zero : d' = 0 := by
       by_contra hne
@@ -1651,6 +1652,7 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
           rw [hn0_block (p0 + 1)]
           have : (p0 + 1) * T0Val = x0 + T0Val := by dsimp only [x0]; ring
           omega)
+      have hr_exp : (p0 + 1) * (p + 1) = p0 * (p + 1) + (p + 1) := by ring
       let r0 : ℕ := j - p0 * (p + 1)
       have hr0_ge : 1 ≤ r0 := by omega
       have hr0_le : r0 ≤ p := by omega
