@@ -449,7 +449,7 @@ private theorem fd_iter_step {m k : ℕ} (hk : k = 2 * m - 1) (hm_even : m % 2 =
   have hlt : (2 * m + 1 + v) / 2 - 1 < k := by omega
   rw [fdVal_pow2_mul hk hm_even hm_ge _ e v hv_odd hu_le hv_ne_m hv_ne_k hlt]
   have hfin : (⟨(2 * m + 1 + v) / 2 - 1, hlt⟩ : Fin k) = ⟨u' - 1, by omega⟩ :=
-    Fin.ext (by omega)
+    Fin.ext (by dsimp only; omega)
   rw [hfin]
 
 private theorem three_dvd_pow4_sub_one (j : ℕ) : 3 ∣ 4 ^ j - 1 := by
@@ -734,7 +734,7 @@ private theorem L0012_part3a {r p q s m k : ℕ}
       rw [decide_eq_true_eq]; omega
     rw [hdec] at hstep
     have hfin : (⟨2 ^ (2 * r) * q - 1, by rw [← hm]; omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-      Fin.ext (by rw [← hm])
+      Fin.ext (by dsimp only; rw [← hm])
     rw [hfin] at hstep
     simpa using hstep
   have hfd_true : ∀ j : ℕ, j ≤ p - 1 →
@@ -905,7 +905,7 @@ private theorem L0012_part3b_3m2 {r p q s m k : ℕ}
   have hdec : decide ((2 * r - 1 + 1) % 2 = 1) = false := by
     rw [decide_eq_false_iff_not]; omega
   have hfin : (⟨2 ^ (2 * r - 1) * (3 * q) - 1, by rw [← h3m2_eq]; omega⟩ : Fin k) =
-      ⟨3 * m / 2 - 1, by omega⟩ := Fin.ext (by rw [← h3m2_eq])
+      ⟨3 * m / 2 - 1, by omega⟩ := Fin.ext (by dsimp only; rw [← h3m2_eq])
   have hp_eq : p = (p - 1) + 1 := by omega
   rw [hp_eq, ← hfin, hT_step, hdec, Bool.false_xor]
   rw [hw_val (p - 1) 1 (by omega) (by omega) (by omega)]
@@ -950,7 +950,7 @@ private theorem L0012_part3b_5m4_p2 {r q s m k u1 : ℕ}
       (by dsimp only [u2, v1]; omega)
       (by dsimp only [u2, v1]; omega)
     have hfin1 : (⟨2 ^ 4 * v1 - 1, by rw [← hu1_pow]; omega⟩ : Fin k) = ⟨u1 - 1, by omega⟩ :=
-      Fin.ext (by rw [← hu1_pow])
+      Fin.ext (by dsimp only; rw [← hu1_pow])
     have hS_u2 := inI_val_of_le_one hS_inI (e := 0) (v := u2) hu2_odd (by omega)
       (by dsimp only [u2, v1]; omega)
     have hS_u2' : S ⟨u2 - 1, by dsimp only [u2, v1]; omega⟩ = true := by simpa using hS_u2
@@ -974,7 +974,7 @@ private theorem L0012_part3b_5m4_p2 {r q s m k u1 : ℕ}
       (by dsimp only [u2, v1]; omega)
       (by dsimp only [u2, v1]; omega)
     have hfin1 : (⟨2 ^ 3 * v1 - 1, by rw [← hu1_pow]; omega⟩ : Fin k) = ⟨u1 - 1, by omega⟩ :=
-      Fin.ext (by rw [← hu1_pow])
+      Fin.ext (by dsimp only; rw [← hu1_pow])
     have hS_u2 : S ⟨u2 - 1, by dsimp only [u2, v1]; omega⟩ = false :=
       hS_inI.2 ⟨u2 - 1, by dsimp only [u2, v1]; omega⟩ (by
         change (u2 - 1 + 1) % 4 = 2
@@ -1201,7 +1201,7 @@ private theorem L0012_part3b_5m4_p4 {r p q s m k u1 : ℕ}
       (hvv_step 1 (by omega) (by omega))
       (by omega) (by omega)
     have hfin : (⟨2 ^ 2 * vv 1 - 1, by rw [hu1_pow]; omega⟩ : Fin k) = ⟨u1 - 1, by omega⟩ :=
-      Fin.ext (by rw [hu1_pow])
+      Fin.ext (by dsimp only; rw [hu1_pow])
     rw [hp_m1, ← hfin, hstep]
     simp
   rw [hstep_u1]
@@ -1226,7 +1226,7 @@ private theorem L0012_part3b_5m4_p4 {r p q s m k u1 : ℕ}
       (by dsimp only [uA, vA]; omega)
       (by dsimp only [uA, vA]; omega)
     have hfinA : (⟨2 ^ 3 * vA - 1, by rw [← hA4]; omega⟩ : Fin k) = ⟨2 * A - 1, by omega⟩ :=
-      Fin.ext (by rw [← hA4])
+      Fin.ext (by dsimp only; rw [← hA4])
     have hS_uA := inI_val_of_le_one hS_inI (e := 0) (v := uA) huA_odd (by omega)
       (by dsimp only [uA, vA]; omega)
     have hS_uA' : S ⟨uA - 1, by dsimp only [uA, vA]; omega⟩ = true := by simpa using hS_uA
@@ -1250,7 +1250,7 @@ private theorem L0012_part3b_5m4_p4 {r p q s m k u1 : ℕ}
       (by dsimp only [uA, vA]; omega)
       (by dsimp only [uA, vA]; omega)
     have hfinA : (⟨2 ^ 2 * vA - 1, by rw [← hA2]; omega⟩ : Fin k) = ⟨2 * A - 1, by omega⟩ :=
-      Fin.ext (by rw [← hA2])
+      Fin.ext (by dsimp only; rw [← hA2])
     have hS_uA : S ⟨uA - 1, by dsimp only [uA, vA]; omega⟩ = false :=
       hS_inI.2 ⟨uA - 1, by dsimp only [uA, vA]; omega⟩ (by
         change (uA - 1 + 1) % 4 = 2
@@ -1301,7 +1301,7 @@ private theorem L0012_part3b_5m4 {r p q s m k : ℕ}
   have hdec0 : decide ((2 * r - 2 + 1) % 2 = 1) = true := by
     rw [decide_eq_true_eq]; omega
   have hfin0 : (⟨2 ^ (2 * r - 2) * (5 * q) - 1, by rw [← h5m4_eq]; omega⟩ : Fin k) =
-      ⟨5 * m / 4 - 1, by omega⟩ := Fin.ext (by rw [← h5m4_eq])
+      ⟨5 * m / 4 - 1, by omega⟩ := Fin.ext (by dsimp only; rw [← h5m4_eq])
   have hp_eq : p = (p - 1) + 1 := by omega
   rw [hp_eq, ← hfin0, hT_step0, hdec0, Bool.true_xor]
   suffices hgoal : ((L0004a2.FD k)^[p - 1] S) ⟨u1 - 1, by omega⟩ = false by
@@ -1357,9 +1357,9 @@ private theorem L0012_part3 {r p q s m k : ℕ}
     have hlt2 : (k + 1) / 2 + m / 2 / 2 - 1 < k := by omega
     rw [feVal_even (n := m / 2) hm2_ne hm2_not_odd hlt2]
     have hfin1 : (⟨(k + 1) / 2 + m / 2 - 1, hlt1⟩ : Fin k) = ⟨3 * m / 2 - 1, by omega⟩ :=
-      Fin.ext (by omega)
+      Fin.ext (by dsimp only; omega)
     have hfin2 : (⟨(k + 1) / 2 + m / 2 / 2 - 1, hlt2⟩ : Fin k) = ⟨5 * m / 4 - 1, by omega⟩ :=
-      Fin.ext (by rw [hm_div4_eq]; omega)
+      Fin.ext (by dsimp only; rw [hm_div4_eq]; omega)
     rw [hfin1, hfin2, hT_3m2, hT_5m4]
     simp
   exact ⟨hfd_true, hfd_false, ⟨inOmega1_FE k T, ⟨hm_sub_lt, hFE_m⟩⟩⟩
@@ -1425,10 +1425,11 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
           have hcond : Sseq j ⟨(k + 1) / 2 - 1, by omega⟩ = true := by
             rw [hS_j]
             have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-              Fin.ext (by omega)
+              Fin.ext (by dsimp only; omega)
             rw [hfin]; exact htrue_j
-          have ht := (htrans j (Nat.zero_le _)).1 hcond
-          rw [ht.2, hS_j, ← Function.iterate_succ_apply']
+          have hstep : Sseq (j + 1) = L0004a2.FD k (Sseq j) :=
+            ((htrans j (Nat.zero_le _)).1 hcond).2
+          rw [hstep, hS_j, ← Function.iterate_succ_apply']
       have hgap_d : ∀ j : ℕ, j ≤ p - 1 → n0 (j + 1) - n0 j = k + 2 := by
         intro j hjp
         have hS_j := hiter j (by omega)
@@ -1436,7 +1437,7 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
         have hcond : Sseq j ⟨(k + 1) / 2 - 1, by omega⟩ = true := by
           rw [hS_j]
           have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-            Fin.ext (by omega)
+            Fin.ext (by dsimp only; omega)
           rw [hfin]; exact htrue_j
         exact ((htrans j (Nat.zero_le _)).1 hcond).1
       have hgap_e : n0 (p + 1) - n0 p = k + 1 := by
@@ -1445,7 +1446,7 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
         have hcond : Sseq p ⟨(k + 1) / 2 - 1, by omega⟩ = false := by
           rw [hS_p]
           have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-            Fin.ext (by omega)
+            Fin.ext (by dsimp only; omega)
           rw [hfin]; exact hfalse_p
         exact ((htrans p (Nat.zero_le _)).2 hcond).1
       simpa using ⟨h0, hiter, hgap_d, hgap_e⟩
@@ -1458,12 +1459,14 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
         rw [hS_bp]
         obtain ⟨_, hfalse_p⟩ := hp3_b.2.1
         have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-          Fin.ext (by omega)
+          Fin.ext (by dsimp only; omega)
         rw [hfin]; exact hfalse_p
       have hS_next : Sseq ((b + 1) * (p + 1)) =
           L0004a2.FE k ((L0004a2.FD k)^[p] (Sseq (b * (p + 1)))) := by
         have hidx : (b + 1) * (p + 1) = (b * (p + 1) + p) + 1 := by ring
-        rw [hidx, ((htrans _ (Nat.zero_le _)).2 hcond_bp).2, hS_bp]
+        have hstep : Sseq ((b * (p + 1) + p) + 1) = L0004a2.FE k (Sseq (b * (p + 1) + p)) :=
+          ((htrans (b * (p + 1) + p) (Nat.zero_le _)).2 hcond_bp).2
+        rw [hidx, hstep, hS_bp]
       have hnext_omega : L0012.InOmega1Plus k m (Sseq ((b + 1) * (p + 1))) := by
         rw [hS_next]; exact hp3_b.2.2
       have hp3 := hpart3 (Sseq ((b + 1) * (p + 1))) hnext_omega
@@ -1479,10 +1482,13 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
           have hcond : Sseq ((b + 1) * (p + 1) + j) ⟨(k + 1) / 2 - 1, by omega⟩ = true := by
             rw [hS_j]
             have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-              Fin.ext (by omega)
+              Fin.ext (by dsimp only; omega)
             rw [hfin]; exact htrue_j
           have hidx : (b + 1) * (p + 1) + (j + 1) = ((b + 1) * (p + 1) + j) + 1 := by omega
-          rw [hidx, ((htrans _ (Nat.zero_le _)).1 hcond).2, hS_j, ← Function.iterate_succ_apply']
+          have hstep : Sseq (((b + 1) * (p + 1) + j) + 1) =
+              L0004a2.FD k (Sseq ((b + 1) * (p + 1) + j)) :=
+            ((htrans ((b + 1) * (p + 1) + j) (Nat.zero_le _)).1 hcond).2
+          rw [hidx, hstep, hS_j, ← Function.iterate_succ_apply']
       have hgap_d : ∀ j : ℕ, j ≤ p - 1 →
           n0 ((b + 1) * (p + 1) + j + 1) - n0 ((b + 1) * (p + 1) + j) = k + 2 := by
         intro j hjp
@@ -1491,7 +1497,7 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
         have hcond : Sseq ((b + 1) * (p + 1) + j) ⟨(k + 1) / 2 - 1, by omega⟩ = true := by
           rw [hS_j]
           have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-            Fin.ext (by omega)
+            Fin.ext (by dsimp only; omega)
           rw [hfin]; exact htrue_j
         exact ((htrans _ (Nat.zero_le _)).1 hcond).1
       have hgap_e : n0 ((b + 1) * (p + 1) + p + 1) - n0 ((b + 1) * (p + 1) + p) = k + 1 := by
@@ -1500,7 +1506,7 @@ private theorem L0012_part4 {p m k T0Val : ℕ}
         have hcond : Sseq ((b + 1) * (p + 1) + p) ⟨(k + 1) / 2 - 1, by omega⟩ = false := by
           rw [hS_p]
           have hfin : (⟨(k + 1) / 2 - 1, by omega⟩ : Fin k) = ⟨m - 1, hm_sub_lt⟩ :=
-            Fin.ext (by omega)
+            Fin.ext (by dsimp only; omega)
           rw [hfin]; exact hfalse_p
         exact ((htrans _ (Nat.zero_le _)).2 hcond).1
       exact ⟨hnext_omega, hiter, hgap_d, hgap_e⟩
